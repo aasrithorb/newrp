@@ -6,7 +6,7 @@ let links = {
     start: "/meet",
     dashboard: "/guides/a100-vs-h100-training-cost",
     sandboxes: "/guides/coding-agent-gpu-jobs",
-    docs: "/guides",
+    docs: "/docs",
     studio: "/studio",
     skill: Setup.V,
     llms: "./llms.txt",
@@ -166,7 +166,7 @@ let links = {
           ["Enterprise", "/enterprise"],
           ["Pricing", "/pricing"],
           ["Case studies", "/cases"],
-          ["Model guides", "/guides"],
+          ["Model guides", links.docs],
           ["Docs", links.docs],
           
         ],

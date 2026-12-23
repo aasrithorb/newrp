@@ -39,7 +39,7 @@ const pages = {
     ["Measure", "What would count as better?", "Discuss quality, time spent reviewing, and budget."],
     ["Plan", "What to try first", "Identify the smallest test that could answer your question."],
   ]),
-  "/studio": tour(".hp-guide-intro", "See Studio in action", "Build a workflow around the model your team reviewed. Try an example, check how the answer was produced, and save a revision.", [
+  "/guides/model-workflows": tour(".hp-guide-intro", "See Studio in action", "Build a workflow around the model your team reviewed. Try an example, check how the answer was produced, and save a revision.", [
     ["Enter an example", "Pump 4 reported fault E17", "Give the workflow an input that represents the work it should do."],
     ["Preview the result", "Equipment: Pump 4 · Fault: E17", "Check the returned fields and validation before connecting an application."],
     ["Inspect the trace", "Input → Model → Validation", "See which step returned the result and where a correction is needed."],
@@ -65,7 +65,7 @@ const fallbackGuide = ["Choose a starting point", "Follow a worked example", "Ch
 function contentFor(path) {
   if (path === "/") return null;
   if (path === "/chat" || path === "/intro") return pages["/meet"];
-  if (path === "/guides/fluid-vs-modal") return pages["/studio"];
+  if (path === "/guides/fluid-vs-modal") return pages["/guides/model-workflows"];
   if (pages[path]) return pages[path];
   if (path.startsWith("/legal/")) {
     const policy = path.slice("/legal/".length);
@@ -82,7 +82,7 @@ function contentFor(path) {
       [`Section ${i + 1}`, label, "Read the policy below for the full details."],
     ), "evidence");
   }
-  if (path.startsWith("/guides")) {
+  if (path === "/docs" || path.startsWith("/guides")) {
     const slug = path.split("/").pop();
     const steps = guideSteps[slug === "fluid-vs-runpod" ? "cerebellum-cloud" : slug] || fallbackGuide;
     return tour(".hp-guide-intro, .hp-library-lead", "How to use this guide", "Choose a step to see what to do. The worked examples below give you something concrete to check.", steps.map((step, i) =>

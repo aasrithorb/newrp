@@ -207,7 +207,7 @@ function CopySetup({ className: e = "" }) {
 }
 const x = [
   {label:"Email Hyperparameter", href:`mailto:${Content.contact.email.address}`, icon:<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>},
-  {label:"Hyperparameter guides", href:"/guides", icon:<Icons.Icon name="arrow" size={17}/>},
+  {label:"Hyperparameter guides", href:Content.links.docs, icon:<Icons.Icon name="arrow" size={17}/>},
 ];
 Layout = {
   Btn: Button,
@@ -381,7 +381,7 @@ Layout = {
           <a href={Content.links.docs} className="hp-nav-link" {...newTabProps(Content.links.docs)}>
             {"Docs"}
           </a>
-          <a href={Content.links.studio} className="hp-nav-link" {...newTabProps(Content.links.studio)}>
+          <a href={Content.links.studio} className="hp-nav-link" aria-current={j("studio")} {...newTabProps(Content.links.studio)}>
             {"Studio"}
           </a>
           <Transition.SwitchLink href={n.about} className="hp-nav-link" aria-current={j("about")}>
@@ -440,7 +440,7 @@ Layout = {
               </a>
             </li>
             <li>
-              <a href={Content.links.studio} {...newTabProps(Content.links.studio)}>
+              <a href={Content.links.studio} aria-current={j("studio")} {...newTabProps(Content.links.studio)}>
                 {"Studio"}
               </a>
             </li>
@@ -455,7 +455,7 @@ Layout = {
               </Transition.SwitchLink>
             </li>
             <li>
-              <a href="/guides">
+              <a href={Content.links.docs}>
                 {"Model guides"}
               </a>
             </li>

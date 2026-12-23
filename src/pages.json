@@ -335,15 +335,17 @@
     ]
   },
   "/studio": {
-    "title": "Studio | Hyperparameter",
+    "title": "Studio | Build workflows around your model | Hyperparameter",
     "styles": [
       "fonts",
       "utilities",
       "theme",
       "demo",
       "global",
+      "site",
+      "mobile",
       "geist",
-      "guides"
+      "agent"
     ]
   },
   "/legal/privacy": {
@@ -432,6 +434,31 @@
   },
   "/guides/cerebellum-cloud": {
     "title": "Cerebellum Cloud | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/docs": {
+    "title": "Docs and guides | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "library"
+    ]
+  },
+  "/guides/model-workflows": {
+    "title": "Build model workflows in Studio | Hyperparameter",
     "styles": [
       "fonts",
       "utilities",

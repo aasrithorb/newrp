@@ -113,3 +113,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 gsap 3.15.1
 Standard 'no charge' license: https://gsap.com/standard-license.
 https://gsap.com/standard-license/
+
+Inter from Google Fonts
+SIL Open Font License 1.1
+Full license: public/fonts/inter-OFL.txt

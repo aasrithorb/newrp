@@ -1,3 +1,4 @@
+import { Studio } from "./Studio.jsx";
 import { SubpageWalkthrough } from "./SubpageWalkthrough.jsx";
 import { SubpageMotion } from "./SubpageMotion.jsx";
 import { LegalPage } from "./LegalPage.jsx";
@@ -41,7 +42,8 @@ const routes = {
   "/about": About.default,
   "/enterprise": Enterprise.default,
   "/pricing": Pricing.default,
-  "/studio": () => <Guide slug="model-workflows" />,
+  "/studio": Studio,
+  "/docs": () => <Guide slug="guides" />,
   "/guides/fluid-vs-modal": () => <Guide slug="model-workflows" />,
   "/guides/fluid-vs-runpod": () => <Guide slug="cerebellum-cloud" />,
   "/cases": Cases.default,
