@@ -1,3 +1,4 @@
+import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
 import { useState } from "react";
 import { Benchmarks } from "./Markdown.jsx";
 import { Content } from "./Content.jsx";
@@ -17,21 +18,20 @@ function ChapterDiagram({ name, stages }) {
   </figure>;
 }
 
-const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 function CapacityPlanner() {
   const [gpu, setGpu] = useState(1);
   const [hours, setHours] = useState(12);
-  const [rate, setRate] = useState(0.59);
+  const [rate, setRate] = useState(gpuReferenceRates[0].usdPerHour);
   return <section className="hypr-capacity" aria-labelledby="capacity-title">
     <div>
       <h3 id="capacity-title">Plan a training budget</h3>
-      <p>Estimate compute spend for a batch of runs. Use the approved package for the run’s actual estimate.</p>
+      <p>Multiply GPU count by the hours each GPU runs and the hourly rate. For example, two GPUs running six hours each at $0.59 per hour cost an estimated $7.08.</p>
     </div>
     <div className="hypr-capacity-controls">
-      <label>GPU count<input type="number" min="0" step="1" value={gpu} onChange={e => setGpu(Math.max(0, Number(e.target.value)))}/></label>
+      <label>GPU count<input type="number" min="0" step="1" value={gpu} onChange={e => setGpu(Math.max(0, Math.trunc(Number(e.target.value))))}/></label>
       <label>Hours per GPU<input type="number" min="0" step="0.25" value={hours} onChange={e => setHours(Math.max(0, Number(e.target.value)))}/></label>
       <label>Rate per hour (USD)<input type="number" min="0" step="0.01" value={rate} onChange={e => setRate(Math.max(0, Number(e.target.value)))}/></label>
-      <output aria-live="polite"><strong>{usd.format(gpu * hours * rate)}</strong><span>Estimated total</span></output>
+      <output aria-live="polite"><strong>{estimateGpuCost(gpu * hours, rate)}</strong><span>Estimated total</span></output>
     </div>
   </section>;
 }
@@ -48,7 +48,7 @@ function EvaluationExample() {
   return <section id="benchmarks" className="hypr-evaluation" aria-labelledby="evaluation-title">
     <div>
       <h2 className="hb-h2" id="evaluation-title">Read a paired comparison</h2>
-      <p>These example scores show how a team can compare a baseline and a tuned model on the same held-out examples.</p>
+      <p>Each fictional example has 100 held-out inputs. The score is the share that pass the same task-specific check. The difference is shown in percentage points.</p>
       <label>Example task <select value={selected} onChange={e => setSelected(Number(e.target.value))}>
         {comparisons.map((item, index) => <option key={item.name} value={index}>{item.name}</option>)}
       </select></label>

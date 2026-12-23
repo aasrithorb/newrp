@@ -58,6 +58,7 @@ function App() {
   }, [path]);
   return (
     <>
+      {path !== "/" && <div className="hypr-read-progress" aria-hidden="true" />}
       {Page ? (
         <Page key={path} />
       ) : articles[path.split("/").pop()] ? (

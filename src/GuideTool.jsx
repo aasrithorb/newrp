@@ -1,13 +1,16 @@
 import { useState } from "react";
 
-const prices = { T4: 0.59, L4: 0.80, A10G: 1.10, A100: 3.73 };
+import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
+
+const prices = Object.fromEntries(gpuReferenceRates.map(({ chip, usdPerHour }) => [chip, usdPerHour]));
 
 function Budget({ compare }) {
   const [hours, setHours] = useState(2);
   const [gpu, setGpu] = useState("T4");
-  const amount = value => "$" + (hours * value).toFixed(2);
+  const amount = rate => estimateGpuCost(hours, rate);
   return <section className={compare ? "_6vqRkq_inputs" : "cph_RW_tool"}>
     <h3>{compare ? "Compare reference costs" : "Estimate the training budget"}</h3>
+    <p>GPU-hours are GPU count × runtime in hours. These reference estimates exclude other charges.</p>
     <div className="cph_RW_settings">
       <label>Estimated GPU hours <input type="number" min="0" max="8760" step="0.25" value={hours}
         onChange={event => setHours(Math.min(8760, Math.max(0, Number(event.target.value))))}/></label>
@@ -27,7 +30,7 @@ function RequestBuilder() {
   const [limit, setLimit] = useState(64);
   return <section className="_4mgDKW_builder"><h3>Build a playground request</h3>
     <div className="_4mgDKW_grid"><label>Prompt<textarea aria-label="Prompt" value={prompt} maxLength={65536} onChange={e => setPrompt(e.target.value)}/></label>
-      <label>Maximum output tokens<input type="number" min="1" max="2048" value={limit} onChange={e => setLimit(Math.max(1, Math.min(2048, Number(e.target.value))))}/></label></div>
+      <label>Maximum output tokens<input type="number" min="1" max="2048" value={limit} onChange={e => setLimit(Math.max(1, Math.min(2048, Math.trunc(Number(e.target.value)))))}/></label></div>
     <div className="_4mgDKW_snippet"><p>POST /api/projects/&#123;project_id&#125;/playground</p>
       <pre>{prompt.trim() ? JSON.stringify({prompt, max_tokens:limit}, null, 2) : "Enter a prompt to build the request."}</pre></div>
     <p>Preview only. Send the payload from your application with the deployed project’s bearer key.</p>

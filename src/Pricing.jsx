@@ -1,3 +1,4 @@
+import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
 import * as JSX from "react/jsx-runtime";
 import * as React from "react";
 import { IconFactory } from "./IconFactory.jsx";
@@ -56,12 +57,7 @@ let a = IconFactory.f("box", [
   ]);
 const referenceCard = {
   version: 1, minimumMinutes: 0, cpus: [],
-  gpus: [
-    {chip: "T4", memoryGb: 16, usdPerHour: 0.59},
-    {chip: "L4", memoryGb: 24, usdPerHour: 0.80},
-    {chip: "A10G", memoryGb: 24, usdPerHour: 1.10},
-    {chip: "A100", memoryGb: 40, usdPerHour: 3.73},
-  ],
+  gpus: gpuReferenceRates,
 };
 function y({ card: e }) {
   return (
@@ -71,14 +67,13 @@ function y({ card: e }) {
           {"Compare GPU costs"}
         </h2>
         <p className="hb-sec-intro">
-          Compare the reference cost of one GPU for the same duration. Your training package contains the estimate for your actual configuration.
+          A GPU-hour is one GPU running for one hour. Multiply the GPU count by the elapsed hours and the reference hourly rate. The approved training package shows the estimate for its exact configuration.
         </p>
       </div>
       <div className="hb-pr-table">
         <table>
           <caption className="hb-sr">
-            {"Cost in US dollars for one GPU by running time, job rate card v"}
-            {e.version}
+            {"Estimated cost in US dollars for one GPU at each duration"}
           </caption>
           <thead>
             <tr>
@@ -96,14 +91,14 @@ function y({ card: e }) {
               <tr key={`${t.chip}-${t.memoryGb}`}>
                 <th scope="row">
                   {t.chip}
-                  {" job "}
+                  {" · "}
                   <span>
                     {t.memoryGb}
                     {" GB"}
                   </span>
                 </th>
                 {Rates.V.map((r) => (
-                  <td key={r}>{Rates.r(e, t, r)}</td>
+                  <td key={r}>{estimateGpuCost(r / 60, t.usdPerHour)}</td>
                 ))}
               </tr>
             ))}
@@ -174,31 +169,24 @@ let w = [
       minimumFractionDigits: s,
       maximumFractionDigits: s,
     })}`,
-  N = (e) => (e > 0 && e < 1e4 ? "< $0.01" : v(e / 1e6)),
   k = [
-    1, 15, 30, 45, 60, 120, 300, 600, 900, 1200, 1800, 2700, 3600, 5400, 7200, 10800, 14400, 21600, 28800,
+    0, 1, 15, 30, 45, 60, 120, 300, 600, 900, 1200, 1800, 2700, 3600, 5400, 7200, 10800, 14400, 21600, 28800,
     43200, 64800, 86400,
   ],
   P = [...k, 172800, 259200, 604800],
   C = k.indexOf(10800),
   G = (e, s) => `${e} ${s}${1 === e ? "" : "s"}`;
-function S(e) {
-  return e >= 1440 && e % 1440 == 0
-    ? G(e / 1440, "day")
-    : e >= 60 && e % 60 == 0
-      ? G(e / 60, "hour")
-      : G(e, "minute");
-}
 let $ = (e) => `${e.chip}-${e.memoryGb}`;
 function M(e) {
   let s = Rates.U(e.chip);
   return null === s ? e.chip : G(s, "vCPU");
 }
 function U(e) {
+  if (!e) return "0 min";
   return e >= 86400 && e % 86400 == 0
     ? G(e / 86400, "day")
     : e >= 3600
-      ? G(e / 3600, "hour")
+      ? [G(Math.floor(e / 3600), "hour"), e % 3600 ? U(e % 3600) : ""].filter(Boolean).join(" ")
       : e % 60
         ? e < 60
           ? `${e} sec`
@@ -236,14 +224,14 @@ function F({ label: e, name: r, value: a, max: n, step: i = 1, onChange: l, time
     </div>
   );
 }
-function T({ micros: e, detail: t, label: r }) {
+function T({ cost, detail: t, label: r }) {
   return (
     <div className="hb-pr-total" aria-live="polite" aria-atomic="true">
       <div>
         {"Estimated cost"}
         <p>{t}</p>
       </div>
-      <output aria-label={r}>{N(e)}</output>
+      <output aria-label={r}>{cost}</output>
     </div>
   );
 }
@@ -251,12 +239,13 @@ function A() {
   const [training, setTraining] = React.useState(C);
   const [evaluation, setEvaluation] = React.useState(k.indexOf(1800));
   const seconds = k[training] + k[evaluation];
+  const { usdPerHour, memoryGb } = gpuReferenceRates[0];
   return <div className="hb-pr-card hb-pr-sandbox" role="group" aria-label="T4 budget estimate">
     <div className="hb-pr-card-top"><h2 className="hb-pr-card-title">Estimate a T4 run</h2><span>USD</span></div>
-    <div className="hb-pr-machine"><span>NVIDIA T4 · 16 GB</span><strong>$0.59 / hour</strong></div>
+    <div className="hb-pr-machine"><span>NVIDIA T4 · {memoryGb} GB</span><strong>{v(usdPerHour)} / hour</strong></div>
     <F label="Training time" name="Training time" value={training} max={k.length-1} times={k} onChange={setTraining}/>
     <F label="Evaluation time" name="Evaluation time" value={evaluation} max={k.length-1} times={k} onChange={setEvaluation}/>
-    <T label="Estimated GPU budget" micros={Math.round(seconds * 590000 / 3600)} detail="Combined time at the T4 reference rate"/>
+    <T label="Estimated GPU budget" cost={estimateGpuCost(seconds / 3600, usdPerHour)} detail={`${U(seconds)} combined at ${v(usdPerHour)} per GPU-hour`}/>
   </div>;
 }
 function E({ card: e, hidden: r }) {
@@ -284,8 +273,7 @@ function E({ card: e, hidden: r }) {
     y = n.find((e) => $(e) === c) ?? e.gpus[0],
     j = null !== Rates.U(y.chip),
     f = j ? 1 : h,
-    g = P[p] / 60,
-    N = Rates.microdollars(f, y.usdPerHour, g),
+    estimatedCost = estimateGpuCost(f * P[p] / 3600, y.usdPerHour),
     k = j ? `${M(y)}, ${y.memoryGb} GB, no GPU` : `${f} \xd7 ${y.chip} ${y.memoryGb} GB`;
   return (
     <div className="hb-pr-rates" hidden={r}>
@@ -380,7 +368,7 @@ function E({ card: e, hidden: r }) {
             {" for available GPU counts before you launch."}
           </p>
         )}
-        <T label="Estimated job cost" micros={N} detail={`${k} \xb7 ${U(P[p])} estimated`} />
+        <T label="Estimated job cost" cost={estimatedCost} detail={`${k} \xb7 ${U(P[p])} estimated`} />
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { gpuReferenceRates } from "./GpuReference.js";
 import * as JSX from "react/jsx-runtime";
 import * as React from "react";
 import { Tween } from "./Motion.jsx";
@@ -452,7 +453,6 @@ Clouds = {
   },
   MachineTable: function () {
     const e = Content.compute.support;
-    const referenceRates = [["T4", 0.59], ["L4", 0.80], ["A10G", 1.10], ["A100", 3.73]];
     return (
       <JSX.Fragment>
         <div className="hb-mach" role="table" aria-label="Machines and their rates">
@@ -463,13 +463,13 @@ Clouds = {
               </span>
             ))}
           </div>
-          {referenceRates.map(([name, rate]) => {
+          {gpuReferenceRates.map(({ chip: name, memoryGb, usdPerHour: rate }) => {
             return (
               <div key={name} className="hb-mach-row" role="row">
                 <span className="hb-mach-gpu" role="rowheader">
                   {name}
                 </span>
-                <span role="cell">Configured</span>
+                <span role="cell">{memoryGb} GB</span>
                 <span role="cell">—</span>
                 <span role="cell">—</span>
                 <span className="hb-mach-rate" role="cell">${rate.toFixed(2)}</span>
@@ -478,7 +478,7 @@ Clouds = {
           })}
         </div>
         <p className="hb-st-note">
-          {e.note} <a href="http://localhost:3000/pricing">{e.more}</a>
+          {e.note} <a href="/pricing">{e.more}</a>
         </p>
       </JSX.Fragment>
     );

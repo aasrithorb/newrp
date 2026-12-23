@@ -12,7 +12,7 @@ export const Cases = {
         <header className="hypr-cases-intro">
           <Layout.Label>Case studies</Layout.Label>
           <h1 className="hb-h1">What would you teach your model?</h1>
-          <p>From climate bulletins to research annotations, explore how to use Hyperparameter on the text your team works with.</p>
+          <p>From climate bulletins to research annotations, explore how to use Hyperparameter on the text your team works with. The sample outputs illustrate what to teach and check on a held-out set.</p>
         </header>
         <section className="hypr-case-grid" aria-label="Model workflow examples">
           {CaseData.e.map(workflow => <article className="hypr-case-card" id={workflow.id} key={workflow.id}>
