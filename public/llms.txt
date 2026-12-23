@@ -1,0 +1,25 @@
+# Hyperparameter
+
+- [A small model for the job you know best](/about): You know what a good answer looks like. Give Hyperparameter a few examples and a goal, then see how closely a fine-tuned model can match them.
+- [What would you teach your model?](/cases): Explore three example projects, each with a task you can define and a result you can check.
+- [Give your team a shared path to production](/enterprise): Data owners, reviewers and developers can work from the same project brief. Each approval points to the version the team actually reviewed.
+- [Know the budget before you train](/pricing): Inspect the training estimate and fund the workspace before approving a paid run.
+- [Talk to Hyperparameter](/contact): Tell us what goes into your model and what you need to get back.
+- [Meet the team](/events): Explore Hyperparameter with the people building it.
+- [Bring us your model idea](/meet): Choose a quick project conversation or a walkthrough of the training workflow.
+- [Talk through your first model](/chat): Bring one example input and your ideal output. We can use them to discuss the data and evaluation your task needs.
+- [See how a model gets to production](/intro): Walk through dataset review, training approval and a baseline comparison, then try a deployed model in the playground.
+- [Build your first task-specific model](/guides): Pick the step in front of you, from preparing examples to testing the endpoint.
+- [Approve and fine-tune](/guides/a100-vs-h100-training-cost): Review the exact training package and budget before a run starts.
+- [Inference API](/guides/cloud-gpu-cli): Use the project endpoint for an approved deployed model.
+- [Prepaid billing](/guides/cloud-gpu-price-comparison): Review available credit, run holds and settled charges.
+- [Project brief](/guides/coding-agent-gpu-jobs): Describe the job in plain language and define what success looks like.
+- [Model workflows](/guides/fluid-vs-modal): Compose an application around a model and inspect how it runs.
+- [Cerebellum Cloud](/guides/fluid-vs-runpod): Explore configured remote inference and endpoint routing.
+- [Evaluate the model](/guides/gpu-migration-benchmarks): Compare the trained model with its baseline on approved examples.
+- [Select a base model](/guides/l4-vs-l40s-vs-a100): Compare compatible models using the constraints that matter to your task.
+- [Prepare training data](/guides/llm-gpu-memory-calculator): Profile your examples, inspect data quality and preserve the source.
+- [Deploy and test](/guides/move-python-job-between-clouds): Serve an approved model version through a project endpoint.
+- [Approvals and evidence](/guides/pytorch-cuda-out-of-memory): Review the actual artifact each decision applies to.
+- [Model registry](/guides/resume-pytorch-training-checkpoint): Review trained adapters and the evidence behind each version.
+- [Workspaces and roles](/guides/spot-gpu-cost-calculator): Keep projects, apps, approvals and credit scoped to the right team.

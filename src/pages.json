@@ -1,0 +1,337 @@
+{
+  "/about": {
+    "title": "A small model for the job you know best | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/cases": {
+    "title": "What would you teach your model? | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "cases",
+      "mobile",
+      "geist",
+      "agent",
+      "caseExtras"
+    ]
+  },
+  "/chat": {
+    "title": "Talk through your first model | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "cases",
+      "bookings",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/contact": {
+    "title": "Talk to Hyperparameter | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "cases",
+      "bookings",
+      "contact",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/enterprise": {
+    "title": "Give your team a shared path to production | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "enterpriseSteps",
+      "product",
+      "enterprise",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/events": {
+    "title": "Meet the team | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/guides/a100-vs-h100-training-cost": {
+    "title": "Approve and fine-tune | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "training"
+    ]
+  },
+  "/guides/cloud-gpu-cli": {
+    "title": "Inference API | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "command"
+    ]
+  },
+  "/guides/cloud-gpu-price-comparison": {
+    "title": "Prepaid billing | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "compare"
+    ]
+  },
+  "/guides/coding-agent-gpu-jobs": {
+    "title": "Project brief | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/guides/fluid-vs-modal": {
+    "title": "Model workflows | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/guides/fluid-vs-runpod": {
+    "title": "Cerebellum Cloud | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/guides/gpu-migration-benchmarks": {
+    "title": "Evaluate the model | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/guides": {
+    "title": "Build your first task-specific model | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "library"
+    ]
+  },
+  "/guides/l4-vs-l40s-vs-a100": {
+    "title": "Select a base model | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/guides/llm-gpu-memory-calculator": {
+    "title": "Prepare training data | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "memory"
+    ]
+  },
+  "/guides/move-python-job-between-clouds": {
+    "title": "Deploy and test | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "move"
+    ]
+  },
+  "/guides/pytorch-cuda-out-of-memory": {
+    "title": "Approvals and evidence | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "oom"
+    ]
+  },
+  "/guides/resume-pytorch-training-checkpoint": {
+    "title": "Model registry | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/guides/spot-gpu-cost-calculator": {
+    "title": "Workspaces and roles | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides",
+      "spot"
+    ]
+  },
+  "/": {
+    "title": "Hyperparameter | Train a model for your task",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "walkthrough",
+      "product",
+      "agent",
+      "questions",
+      "scene"
+    ]
+  },
+  "/intro": {
+    "title": "See how a model gets to production | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "cases",
+      "bookings",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/meet": {
+    "title": "Bring us your model idea | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "cases",
+      "bookings",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/pricing": {
+    "title": "Know the budget before you train | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "pricing",
+      "geist",
+      "agent"
+    ]
+  }
+}
