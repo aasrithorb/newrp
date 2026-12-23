@@ -2531,6 +2531,18 @@ Home = {
               }
             />
             <StandaloneMotionStudy />
+            <section className="hypr-home-why" aria-labelledby="hypr-home-why-heading">
+              <div>
+                <h2 className="hb-h2" id="hypr-home-why-heading">Why Hyperparameter over Claude or GPT?</h2>
+                <p>Claude and GPT are good starting points for exploring a task. When your team needs to do the same job repeatedly and has examples of a good answer, Hyperparameter helps you train and test a smaller model for that job.</p>
+                <p>For example, show it past support tickets and the queues they belong to. Then check whether the trained model routes new tickets correctly before connecting it to your help desk.</p>
+              </div>
+              <ol>
+                <li><strong>Show it what good looks like.</strong> Upload examples and describe the output you want.</li>
+                <li><strong>Check whether training helped.</strong> Compare the tuned model with the starting model on examples held back from training.</li>
+                <li><strong>Use it in your workflow.</strong> Deploy an approved version behind an API, or use it in Studio.</li>
+              </ol>
+            </section>
             <Layout.Footer page="compute" />
             <div className="hb-band-wrap">
               <PixelField.FooterBand />

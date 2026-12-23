@@ -1631,3 +1631,21 @@ html[data-hb-switch=out] .hb-main{pointer-events:none}
 @keyframes hypr-study-orbit { 0%,100% { scale: .72; opacity: .25; } 45% { scale: 1.15; opacity: 1; } }
 @keyframes hypr-study-scan { 0%,65%,100% { opacity: .5; } 22% { opacity: 1; background: var(--signal); } }
 @keyframes hypr-study-queue { 0%,100% { translate: 0 11px; opacity: .45; } 42%,66% { translate: 0 -11px; opacity: 1; } }
+
+.hypr-home-why {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 5cqw, 72px);
+  margin: var(--hb-sec, 72px) var(--hb-m);
+  padding: clamp(20px, 4cqw, 54px);
+  border-block: 1px solid var(--hb-rule);
+  background: #f2f8f8;
+}
+.hypr-home-why h2 { max-width: 20ch; text-wrap: balance; }
+.hypr-home-why p { margin-top: 14px; max-width: 53ch; line-height: 1.55; }
+.hypr-home-why ol { display: grid; gap: 12px; align-content: center; margin: 0; padding-inline-start: 1.4em; }
+.hypr-home-why li { padding-inline-start: 4px; line-height: 1.5; }
+.hypr-home-why li::marker, .hypr-home-why strong { color: #07566a; }
+@media (max-width: 720px) {
+  .hypr-home-why { grid-template-columns: minmax(0, 1fr); }
+}
