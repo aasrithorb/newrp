@@ -1,4 +1,4 @@
 export const Setup = {
-  y: "Extract equipment IDs, fault codes, and incident times from maintenance reports.",
+  y: "Extract timestamps, locations, and suspected violations from reviewed traffic incident notes.",
   V: "/guides/coding-agent-gpu-jobs",
 };

@@ -50,7 +50,7 @@ let links = {
     line: Setup.y,
     lead: "Copy an example brief",
     setup: {
-      title: "Start with a project brief",
+      title: "Example use case",
       how: "Paste into the project assistant and adapt it to your task.",
       copy: "Copy prompt",
       copied: "Copied",
@@ -316,7 +316,7 @@ Content = {
   backers: {
     lead: "Explore",
     backers: [
-      { name: "Data Hub", href: "/guides/llm-gpu-memory-calculator", label: "Open Data Hub" },
+      { name: "Data Hub", href: "/guides/llm-gpu-memory-calculator", label: "Read the Data Hub guide" },
       { name: "Studio", href: links.studio, label: "Explore Studio" },
     ],
   },
