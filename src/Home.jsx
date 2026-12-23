@@ -1146,22 +1146,17 @@ async function ey(e) {
     });
 }
 function WhyHyperparameter({ headingId }) {
+  const comparisonTitle = `${headingId}-comparison`;
   return (
-    <section className="hypr-home-why" aria-labelledby={headingId}>
-      <div>
-        <h2 className="hp-h2" id={headingId}>Why Hyperparameter over Claude or GPT?</h2>
-        <p>Choose Hyperparameter when one repeatable job needs consistent outputs, a quality target you can test, and an approved model your team can deploy. Use your current Claude or GPT workflow as the baseline. Switch only if the tuned model meets the same quality bar at a lower total cost or with less manual review.</p>
-        <ul className="hypr-why-examples">
-          <li><strong>Manufacturing.</strong> Convert inspection notes into part numbers, defect codes, and tolerances. Compare missed critical defects and minutes of engineer review per batch.</li>
-          <li><strong>Energy.</strong> Reconcile work orders and outage logs into a verified timeline. Compare timestamp accuracy and flag conflicting records for operators.</li>
-          <li><strong>Finance.</strong> Extract covenant thresholds and effective dates from credit agreements and amendments. Compare each field to analyst-reviewed clauses before relying on the output.</li>
-        </ul>
-      </div>
-      <ol>
-        <li><strong>Run a fair comparison.</strong> Use the same unseen inputs and score both models against the same rules. For defect inspection, set a minimum for detecting critical defects before looking at cost.</li>
-        <li><strong>Calculate the break-even point.</strong> At 250,000 requests a month, a drop from $0.012 to $0.005 per request saves $1,750 a month in inference in this example. Switch on cost only if training, monitoring, and extra review together cost less than that, and the tuned model meets your quality target.</li>
-        <li><strong>Release with controls.</strong> Review the exact dataset and training package, record the approved model version, and deploy the eligible version behind a project endpoint. Keep its key on your server and check what your configured providers receive.</li>
-      </ol>
+    <section className="hypr-home-why" id={headingId} aria-labelledby={comparisonTitle}>
+      <h2 className="hp-h2" id={comparisonTitle}>Why Hyperparameter over Claude or GPT?</h2>
+      <p><strong>Build a model for the work your team does every day.</strong> Use your own examples and standards, then compare the result with your current Claude or GPT workflow.</p>
+      <ul className="hypr-why-reasons" role="list">
+        <li><h3><strong>Teach it your standards.</strong></h3><p>Use reviewed work from your team. An investment firm could teach a model to extract debt, cash flow, and risk changes from filings and write them in the firm’s research format.</p></li>
+        <li><h3><strong>Find out what it saves.</strong></h3><p>Compare the full cost of a repeatable task, including AI requests and the time people spend reviewing results. A smaller model can make sense at high volume.</p></li>
+        <li><h3><strong>Measure the difference.</strong></h3><p>Test both options on the same unseen examples. Compare factual accuracy, response time, and cost before deciding which to use.</p></li>
+        <li><h3><strong>Put the approved model to work.</strong></h3><p>Keep track of the version your team approved. Deploy it through an API or build a workflow around it in Studio.</p></li>
+      </ul>
     </section>
   );
 }

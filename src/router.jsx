@@ -41,6 +41,10 @@ const router = {
       "",
       onDisk ? location.href.split("#")[0] + hash : href,
     );
+    if (onDisk && previous !== url.pathname) {
+      location.reload();
+      return;
+    }
     update(url.pathname);
     if (previous === current)
       window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -86,8 +90,11 @@ document.addEventListener("click", (event) => {
   const url = new URL(href, onDisk ? "https://hyperparameter.invalid/" : document.baseURI);
   if (url.origin !== location.origin && !(onDisk && url.origin === "https://hyperparameter.invalid"))
     return;
-  if (!(url.pathname in pages)) return;
-  if (link.target === "_blank" && !onDisk) return;
+  const targetPath = url.pathname.replace(/\/$/, "") || "/";
+  if (!(targetPath in pages)) return;
+  if (link.target && link.target !== "_self" && !onDisk) return;
+  // Every route has its own HTML file. Keep navigation between pages native.
+  if (!onDisk && (targetPath !== pathname() || targetPath !== "/")) return;
   event.preventDefault();
   router.push(url.pathname + url.search + url.hash);
 });

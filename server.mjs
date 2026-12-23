@@ -22,7 +22,7 @@ createServer(async (req, res) => {
     const path = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
-    const file = resolve(root, extname(path) ? "." + path : "index.html");
+    const file = resolve(root, "." + path, extname(path) ? "" : "index.html");
     if (!file.startsWith(root + sep)) throw Error();
     const data = await readFile(file);
     res.writeHead(200, {

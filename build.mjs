@@ -57,5 +57,11 @@ await build({
     },
   ],
 });
-writeFileSync("dist/index.html", read("src/template.html"));
+const template = read("src/template.html");
+for (const [route, { title }] of Object.entries(pages)) {
+  const directory = "dist" + (route === "/" ? "" : route);
+  const escapedTitle = title.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(directory + "/index.html", template.replace(/<title>.*?<\/title>/, () => `<title>${escapedTitle}</title>`));
+}
 console.log("Built " + Object.keys(pages).length + " pages in dist/");

@@ -64,15 +64,17 @@ function App() {
   return (
     <>
       {path !== "/" && <div className="hypr-read-progress" aria-hidden="true" />}
-      {path.startsWith("/legal/") && pages[path] ? (
-        <LegalPage policy={path.split("/").pop()} />
-      ) : Page ? (
-        <Page key={path} />
-      ) : articles[path.split("/").pop()] ? (
-        <Guide slug={path.split("/").pop()} key={path} />
-      ) : (
-        <Home.default />
-      )}
+      <div key={path} style={{ display: "contents" }} data-hp-route={path}>
+        {path.startsWith("/legal/") && pages[path] ? (
+          <LegalPage policy={path.split("/").pop()} />
+        ) : Page ? (
+          <Page key={path} />
+        ) : articles[path.split("/").pop()] ? (
+          <Guide slug={path.split("/").pop()} key={path} />
+        ) : (
+          <Home.default />
+        )}
+      </div>
       <SubpageWalkthrough key={path} path={path} />
       <SubpageMotion path={path} />
       <Transition.PageSwitch />
