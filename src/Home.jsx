@@ -1146,6 +1146,26 @@ async function ey(e) {
       behavior: "instant",
     });
 }
+function WhyHyperparameter({ headingId }) {
+  return (
+    <section className="hypr-home-why" aria-labelledby={headingId}>
+      <div>
+        <h2 className="hb-h2" id={headingId}>Why Hyperparameter over Claude or GPT?</h2>
+        <p>Claude and GPT are good starting points for exploring a task. When your team needs to do the same job repeatedly and has examples of a good answer, Hyperparameter helps you train and test a smaller model for that job.</p>
+        <ul className="hypr-why-examples">
+          <li><strong>Manufacturing.</strong> Turn inspection notes into consistent defect records so a quality engineer can see which parts need a closer look.</li>
+          <li><strong>Energy.</strong> Pull equipment IDs, fault codes, and timestamps from outage reports so operators can verify what failed and when.</li>
+          <li><strong>Finance.</strong> Match invoice fields against purchase orders and flag mismatches for an analyst to review before payment.</li>
+        </ul>
+      </div>
+      <ol>
+        <li><strong>Show it what good looks like.</strong> Upload examples and describe the output you want.</li>
+        <li><strong>Check whether training helped.</strong> Compare the tuned model with the starting model on examples held back from training.</li>
+        <li><strong>Use it in your workflow.</strong> Deploy an approved version behind an API, or use it in Studio.</li>
+      </ol>
+    </section>
+  );
+}
 function Questions({ product: e = "jobs" }) {
   let [t, n] = React.useState(0),
     a = `hb-faq-h-${e}`;
@@ -2520,33 +2540,19 @@ Home = {
                 <JSX.Fragment>
                   <SandboxesSection />
                   <SandboxShowcase />
+                  <WhyHyperparameter headingId="hypr-home-why-heading" />
                   <Questions product="sandboxes" />
                 </JSX.Fragment>
               }
               jobs={
                 <JSX.Fragment>
                   <JobsSection />
+                  <WhyHyperparameter headingId="hypr-home-why-jobs-heading" />
                   <Questions product="jobs" />
                 </JSX.Fragment>
               }
             />
             <StandaloneMotionStudy />
-            <section className="hypr-home-why" aria-labelledby="hypr-home-why-heading">
-              <div>
-                <h2 className="hb-h2" id="hypr-home-why-heading">Why Hyperparameter over Claude or GPT?</h2>
-                <p>Claude and GPT are good starting points for exploring a task. When your team needs to do the same job repeatedly and has examples of a good answer, Hyperparameter helps you train and test a smaller model for that job.</p>
-                <ul className="hypr-why-examples">
-                  <li><strong>Manufacturing.</strong> Turn inspection notes into consistent defect records so a quality engineer can see which parts need a closer look.</li>
-                  <li><strong>Energy.</strong> Pull equipment IDs, fault codes, and timestamps from outage reports so operators can verify what failed and when.</li>
-                  <li><strong>Finance.</strong> Match invoice fields against purchase orders and flag mismatches for an analyst to review before payment.</li>
-                </ul>
-              </div>
-              <ol>
-                <li><strong>Show it what good looks like.</strong> Upload examples and describe the output you want.</li>
-                <li><strong>Check whether training helped.</strong> Compare the tuned model with the starting model on examples held back from training.</li>
-                <li><strong>Use it in your workflow.</strong> Deploy an approved version behind an API, or use it in Studio.</li>
-              </ol>
-            </section>
             <Layout.Footer page="compute" />
             <div className="hb-band-wrap">
               <PixelField.FooterBand />
