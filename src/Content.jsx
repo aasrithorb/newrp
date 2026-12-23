@@ -517,7 +517,7 @@ Content = {
   backers: {
     lead: "Explore",
     backers: [
-      { name: "Data Hub", href: workspace + "/data-hub", label: "Open Data Hub" },
+      { name: "Data Hub", href: "https://orbplatforms.com/data-hub", label: "Open Data Hub" },
       { name: "Studio", href: links.studio, label: "Explore Studio" },
     ],
   },
