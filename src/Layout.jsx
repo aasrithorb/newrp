@@ -206,7 +206,7 @@ function CopySetup({ className: e = "" }) {
   );
 }
 const x = [
-  {label:"Email Hyperparameter", href:"mailto:hello@hyperparameter.ai", icon:<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>},
+  {label:"Email Hyperparameter", href:`mailto:${Content.contact.email.address}`, icon:<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>},
   {label:"Hyperparameter guides", href:"/guides", icon:<Icons.Icon name="arrow" size={17}/>},
 ];
 Layout = {

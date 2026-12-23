@@ -1,3 +1,4 @@
+import { MotionPanel } from "./MotionPanel.jsx";
 import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
 import { useState } from "react";
 import { Benchmarks } from "./Markdown.jsx";
@@ -10,13 +11,6 @@ const sections = [
   { id: "sandboxes", data: Benchmarks.f.sandboxes, stages: ["Model revision", "Training package", "Adapter artifact"] },
   { id: "cloud", data: Benchmarks.f.cloud, stages: ["Baseline evaluation", "Registered version", "Project endpoint"] },
 ];
-
-function ChapterDiagram({ name, stages }) {
-  return <figure className="hypr-flow">
-    <figcaption>{name} workflow</figcaption>
-    <ol>{stages.map(stage => <li key={stage}>{stage}</li>)}</ol>
-  </figure>;
-}
 
 function CapacityPlanner() {
   const [gpu, setGpu] = useState(1);
@@ -77,9 +71,12 @@ export const Enterprise = {
               <Layout.Btn href={Content.links.paper} tone="grey">{hero.secondary}</Layout.Btn>
             </div>
           </div>
-          <nav aria-label="Enterprise workflow">
-            {sections.map(({ id, data }) => <a href={`#${id}`} key={id}>{data.name}<span aria-hidden="true">↓</span></a>)}
-          </nav>
+          <div className="hypr-enterprise-preview">
+            <MotionPanel story="enterprise" label="From source data to a live model" />
+            <nav aria-label="Enterprise workflow">
+              {sections.map(({ id, data }) => <a href={`#${id}`} key={id}>{data.name}<span aria-hidden="true">↓</span></a>)}
+            </nav>
+          </div>
         </header>
         <div className="hypr-chapters">
           {sections.map(({ id, data, stages }) => <section className="hypr-chapter" key={id} id={id} aria-labelledby={`enterprise-${id}`}>
@@ -90,7 +87,7 @@ export const Enterprise = {
               <dl className="hypr-chapter-specs">{data.specs.map(({ k, v }) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               {id === "spot" && <Layout.TextLink href="#benchmarks">Explore the evaluation example</Layout.TextLink>}
             </div>
-            <ChapterDiagram name={data.name} stages={stages} />
+            <MotionPanel story="enterprise" label={`${data.name} workflow`} steps={stages} />
             {id === "spot" && <CapacityPlanner />}
             {(data.features || data.uses) && <ul className="hypr-chapter-notes">
               {(data.features || data.uses).map(({ title, body }) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}

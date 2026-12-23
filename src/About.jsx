@@ -1,3 +1,4 @@
+import { MotionPanel } from "./MotionPanel.jsx";
 import * as React from "react";
 import { Content } from "./Content.jsx";
 import { Hooks } from "./Hooks.jsx";
@@ -23,9 +24,7 @@ export const About = {
             {u && (
               <div className="hb-split-visual is-field">
                 <div className="hb-sticky">
-                  <div className="hp-about-art" aria-hidden="true">
-                      <div /><div /><div />
-                    </div>
+                  <MotionPanel story="about" label="How a task becomes a model" />
                 </div>
               </div>
             )}
@@ -43,6 +42,7 @@ export const About = {
                   </span>
                 </h1>
                 <p className="hb-hero-sub">{Content.about.hero.lead}</p>
+                {!u && <MotionPanel story="about" label="How a task becomes a model" />}
               </div>
             </section>
           </div>

@@ -1,3 +1,4 @@
+import { MotionPanel } from "./MotionPanel.jsx";
 import { CaseData } from "./CaseData.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -10,9 +11,12 @@ export const Cases = {
       <Layout.Header page="cases" />
       <main className="hb-main" id="content">
         <header className="hypr-cases-intro">
+          <div>
           <Layout.Label>Case studies</Layout.Label>
           <h1 className="hb-h1">What would you teach your model?</h1>
           <p>From climate bulletins to research annotations, explore how to use Hyperparameter on the text your team works with. The sample outputs illustrate what to teach and check on a held-out set.</p>
+          </div>
+          <MotionPanel story="cases" label="How to read each example" />
         </header>
         <section className="hypr-case-grid" aria-label="Model workflow examples">
           {CaseData.e.map(workflow => <article className="hypr-case-card" id={workflow.id} key={workflow.id}>

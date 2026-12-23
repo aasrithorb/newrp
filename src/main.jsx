@@ -1,3 +1,4 @@
+import { MotionPanel } from "./MotionPanel.jsx";
 import { createRoot } from "react-dom/client";
 import { useLayoutEffect, useRef } from "react";
 
@@ -20,10 +21,23 @@ function Guide({ slug }) {
   const container = useRef();
   useLayoutEffect(() => {
     const slot = container.current.querySelector("#guide-tool");
-    if (!slot) return;
-    const root = createRoot(slot);
-    root.render(<GuideTool slug={slug} />);
-    return () => queueMicrotask(() => root.unmount());
+    const motion = container.current.querySelector("#guide-motion");
+    const toolRoot = slot && createRoot(slot);
+    const motionRoot = motion && createRoot(motion);
+    toolRoot?.render(<GuideTool slug={slug} />);
+    const stories = {
+      "fluid-vs-modal": "studio",
+      "gpu-migration-benchmarks": "evaluation",
+      "move-python-job-between-clouds": "deployment",
+      "cloud-gpu-cli": "deployment",
+      "a100-vs-h100-training-cost": "pricing",
+      "cloud-gpu-price-comparison": "pricing",
+    };
+    motionRoot?.render(<MotionPanel story={stories[slug] || "guides"} label="Workflow preview" />);
+    return () => queueMicrotask(() => {
+      toolRoot?.unmount();
+      motionRoot?.unmount();
+    });
   }, [slug]);
   return (
     <div

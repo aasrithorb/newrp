@@ -9,6 +9,7 @@ let t = "vhVJJM3j2NQ",
     label: "backup recording",
   };
 const workspace = "http://localhost:3000";
+const contactEmail = "aasrith@orbplatforms.com";
 const callUrl = "https://cal.com/aasrith-hpo/30min";
 let links = {
     start: workspace + "/login",
@@ -410,7 +411,7 @@ let links = {
   "lead": "Tell us what goes into your model and what you need to get back.",
   "email": {
     "kind": "Email",
-    "address": "hello@hyperparameter.ai",
+    "address": contactEmail,
     "line": "Product, workspace and billing questions",
     "write": "Write to us",
     "copy": "Copy",
@@ -637,7 +638,7 @@ Content = {
   "lead": "Explore Hyperparameter with the people building it.",
   "none": {
     "title": "No public dates yet",
-    "body": "No public event dates are listed yet. For a product walkthrough, contact demo@hyperparameter.ai."
+    "body": `No public event dates are listed yet. For a product walkthrough, contact ${contactEmail}.`
   },
   "close": "Bring your questions."
 },
