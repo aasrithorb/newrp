@@ -1,13 +1,4 @@
-import { Service } from "./Service.jsx";
-import { URLs } from "./URLs.jsx";
-export let Setup;
-let r = Service.f,
-  a = `${URLs.X}/SKILL.md`,
-  n = "Train a model to route support tickets.",
-  i = `curl -fsSL ${r}/install.sh | sh`;
-Setup = {
-  p: r,
-  C: i,
-  y: n,
-  V: a,
+export const Setup = {
+  y: "Extract equipment IDs, fault codes, and incident times from maintenance reports.",
+  V: "/guides/coding-agent-gpu-jobs",
 };

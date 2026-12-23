@@ -1,17 +1,13 @@
+import { ComputeComparison } from "./ComputeComparison.jsx";
 import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
 import * as JSX from "react/jsx-runtime";
 import * as React from "react";
 import { IconFactory } from "./IconFactory.jsx";
-import { Plans } from "./Plans.jsx";
 import { Rates } from "./Rates.jsx";
-import { PlanLinks } from "./PlanLinks.jsx";
-import { PlanText } from "./PlanText.jsx";
 import { Content } from "./Content.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { FontClasses } from "./FontClasses.jsx";
 import * as Links from "./router.jsx";
-import { URLs } from "./URLs.jsx";
-import { Motion } from "./Motion.jsx";
 import { Layout } from "./Layout.jsx";
 export let Pricing;
 let a = IconFactory.f("box", [
@@ -61,18 +57,18 @@ const referenceCard = {
 };
 function y({ card: e }) {
   return (
-    <section className="hb-pr-examples" id="gpu-costs" aria-labelledby="gpu-costs-heading">
-      <div className="hb-pr-head">
-        <h2 className="hb-h2" id="gpu-costs-heading">
+    <section className="hp-pr-examples" id="gpu-costs" aria-labelledby="gpu-costs-heading">
+      <div className="hp-pr-head">
+        <h2 className="hp-h2" id="gpu-costs-heading">
           {"Compare GPU costs"}
         </h2>
-        <p className="hb-sec-intro">
+        <p className="hp-sec-intro">
           A GPU-hour is one GPU running for one hour. Multiply the GPU count by the elapsed hours and the reference hourly rate. The approved training package shows the estimate for its exact configuration.
         </p>
       </div>
-      <div className="hb-pr-table">
+      <div className="hp-pr-table">
         <table>
-          <caption className="hb-sr">
+          <caption className="hp-sr">
             {"Estimated cost in US dollars for one GPU at each duration"}
           </caption>
           <thead>
@@ -121,7 +117,7 @@ function y({ card: e }) {
           </noscript>
         )}
       </div>
-      <p className="hb-sec-intro">
+      <p className="hp-sec-intro">
         <Links.default href="/guides/cloud-gpu-price-comparison">
           {"How prepaid billing works"}
         </Links.default>
@@ -138,7 +134,7 @@ function g({ parts: e }) {
     <JSX.Fragment>
       {e.map((e, r) => (
         <React.Fragment key={r}>
-          {"string" == typeof e ? e : <span className="hb-pr-keep">{e.keep}</span>}
+          {"string" == typeof e ? e : <span className="hp-pr-keep">{e.keep}</span>}
         </React.Fragment>
       ))}
     </JSX.Fragment>
@@ -197,15 +193,15 @@ function F({ label: e, name: r, value: a, max: n, step: i = 1, onChange: l, time
   let d = React.useId(),
     c = (e) => U(o ? o[e] : e);
   return (
-    <div className="hb-pr-time">
-      <label htmlFor={d} className="hb-pr-est-label">
+    <div className="hp-pr-time">
+      <label htmlFor={d} className="hp-pr-est-label">
         {e}
-        <span className="hb-pr-est-span">{c(a)}</span>
+        <span className="hp-pr-est-span">{c(a)}</span>
       </label>
       <input
         id={d}
         type="range"
-        className="hb-pr-range"
+        className="hp-pr-range"
         aria-label={r}
         aria-valuetext={c(a)}
         min={0}
@@ -217,7 +213,7 @@ function F({ label: e, name: r, value: a, max: n, step: i = 1, onChange: l, time
         }}
         onChange={(e) => l(Number(e.target.value))}
       />
-      <div className="hb-pr-bounds" aria-hidden="true">
+      <div className="hp-pr-bounds" aria-hidden="true">
         <span>{c(0)}</span>
         <span>{c(n)}</span>
       </div>
@@ -226,7 +222,7 @@ function F({ label: e, name: r, value: a, max: n, step: i = 1, onChange: l, time
 }
 function T({ cost, detail: t, label: r }) {
   return (
-    <div className="hb-pr-total" aria-live="polite" aria-atomic="true">
+    <div className="hp-pr-total" aria-live="polite" aria-atomic="true">
       <div>
         {"Estimated cost"}
         <p>{t}</p>
@@ -240,9 +236,9 @@ function A() {
   const [evaluation, setEvaluation] = React.useState(k.indexOf(1800));
   const seconds = k[training] + k[evaluation];
   const { usdPerHour, memoryGb } = gpuReferenceRates[0];
-  return <div className="hb-pr-card hb-pr-sandbox" role="group" aria-label="T4 budget estimate">
-    <div className="hb-pr-card-top"><h2 className="hb-pr-card-title">Estimate a T4 run</h2><span>USD</span></div>
-    <div className="hb-pr-machine"><span>NVIDIA T4 · {memoryGb} GB</span><strong>{v(usdPerHour)} / hour</strong></div>
+  return <div className="hp-pr-card hp-pr-sandbox" role="group" aria-label="T4 budget estimate">
+    <div className="hp-pr-card-top"><h2 className="hp-pr-card-title">Estimate a T4 run</h2><span>USD</span></div>
+    <div className="hp-pr-machine"><span>NVIDIA T4 · {memoryGb} GB</span><strong>{v(usdPerHour)} / hour</strong></div>
     <F label="Training time" name="Training time" value={training} max={k.length-1} times={k} onChange={setTraining}/>
     <F label="Evaluation time" name="Evaluation time" value={evaluation} max={k.length-1} times={k} onChange={setEvaluation}/>
     <T label="Estimated GPU budget" cost={estimateGpuCost(seconds / 3600, usdPerHour)} detail={`${U(seconds)} combined at ${v(usdPerHour)} per GPU-hour`}/>
@@ -276,11 +272,11 @@ function E({ card: e, hidden: r }) {
     estimatedCost = estimateGpuCost(f * P[p] / 3600, y.usdPerHour),
     k = j ? `${M(y)}, ${y.memoryGb} GB, no GPU` : `${f} \xd7 ${y.chip} ${y.memoryGb} GB`;
   return (
-    <div className="hb-pr-rates" hidden={r}>
-      <div className="hb-pr-card" role="group" aria-label="Job cost estimate">
-        <div className="hb-pr-card-top">
-          <h2 className="hb-pr-card-title">{"Job rates"}</h2>
-          <div className="hb-pr-seg" role="group" aria-label="Job rate unit">
+    <div className="hp-pr-rates" hidden={r}>
+      <div className="hp-pr-card" role="group" aria-label="Job cost estimate">
+        <div className="hp-pr-card-top">
+          <h2 className="hp-pr-card-title">{"Job rates"}</h2>
+          <div className="hp-pr-seg" role="group" aria-label="Job rate unit">
             {w.map((e) => (
               <button key={e.id} type="button" aria-pressed={o === e.id} onClick={() => d(e.id)}>
                 {e.label}
@@ -288,39 +284,39 @@ function E({ card: e, hidden: r }) {
             ))}
           </div>
         </div>
-        <div className="hb-pr-rows" role="radiogroup" aria-label="Machine for the estimate">
+        <div className="hp-pr-rows" role="radiogroup" aria-label="Machine for the estimate">
           {i.map((e) => (
             <React.Fragment key={e.label}>
-              <p className="hb-pr-group">
+              <p className="hp-pr-group">
                 <span>{e.label}</span>
                 <span>{e.note}</span>
               </p>
               {e.rows.map((t, r) => (
                 <label
                   key={$(t)}
-                  className="hb-pr-row"
+                  className="hp-pr-row"
                   style={{
                     "--i": e.from + r,
                   }}
                 >
                   <input
                     type="radio"
-                    className="hb-sr"
+                    className="hp-sr"
                     name={`${a}-chip`}
                     checked={$(t) === $(y)}
                     onChange={() => u($(t))}
                   />
-                  <span className="hb-pr-chip">
-                    <i className="hb-pr-dot" aria-hidden="true" />
+                  <span className="hp-pr-chip">
+                    <i className="hp-pr-dot" aria-hidden="true" />
                     {M(t)}
                   </span>
-                  <span className="hb-pr-mem">
+                  <span className="hp-pr-mem">
                     {t.memoryGb}
                     {" GB"}
                   </span>
-                  <span key={o} className="hb-pr-rate">
+                  <span key={o} className="hp-pr-rate">
                     {v((t.usdPerHour * x.seconds) / 3600, x.digits)}
-                    <span className="hb-sr">
+                    <span className="hp-sr">
                       {" per "}
                       {o}
                     </span>
@@ -330,14 +326,14 @@ function E({ card: e, hidden: r }) {
             </React.Fragment>
           ))}
         </div>
-        <div className="hb-pr-est">
-          <div className={`hb-pr-est-controls${j ? " is-cpu" : ""}`}>
+        <div className="hp-pr-est">
+          <div className={`hp-pr-est-controls${j ? " is-cpu" : ""}`}>
             {!j && (
-              <div className="hb-pr-est-field">
-                <span className="hb-pr-est-label" id={`${a}-gpus`}>
+              <div className="hp-pr-est-field">
+                <span className="hp-pr-est-label" id={`${a}-gpus`}>
                   {"GPUs"}
                 </span>
-                <div className="hb-pr-step" role="group" aria-labelledby={`${a}-gpus`}>
+                <div className="hp-pr-step" role="group" aria-labelledby={`${a}-gpus`}>
                   <button
                     type="button"
                     aria-label="One GPU fewer"
@@ -362,7 +358,7 @@ function E({ card: e, hidden: r }) {
           </div>
         </div>
         {!j && f > 1 && (
-          <p className="hb-pr-capacity">
+          <p className="hp-pr-capacity">
             {"Check "}
             <code>{"the training package"}</code>
             {" for available GPU counts before you launch."}
@@ -375,18 +371,18 @@ function E({ card: e, hidden: r }) {
 }
 function R({ id: e, name: t, toggle: r, price: a, lead: n, action: i, label: l, items: o }) {
   return (
-    <article className="hb-pr-plan" aria-labelledby={`hb-pr-${e}`}>
-      <div className="hb-pr-plan-top">
-        <h3 className="hb-pr-name" id={`hb-pr-${e}`}>
+    <article className="hp-pr-plan" aria-labelledby={`hp-pr-${e}`}>
+      <div className="hp-pr-plan-top">
+        <h3 className="hp-pr-name" id={`hp-pr-${e}`}>
           {t}
         </h3>
         {r}
       </div>
-      <div className="hb-pr-price">{a}</div>
-      <p className="hb-pr-plan-lead">{n}</p>
-      <div className="hb-pr-action">{i}</div>
-      <p className="hb-pr-includes">{l}</p>
-      <ul className="hb-pr-list">
+      <div className="hp-pr-price">{a}</div>
+      <p className="hp-pr-plan-lead">{n}</p>
+      <div className="hp-pr-action">{i}</div>
+      <p className="hp-pr-includes">{l}</p>
+      <ul className="hp-pr-list">
         {o.map((e) => (
           <li key={e}>
             <strong>{e}</strong>
@@ -400,10 +396,7 @@ function R({ id: e, name: t, toggle: r, price: a, lead: n, action: i, label: l, 
 Pricing = {
   default: function () {
     let e,
-      r = Hooks.useReducedMotion(),
-      l = Motion.useMediaQuery(Motion.desktop),
       d = React.useRef(null);
-    (Motion.useSmoothScroll(!r && l), Motion.useScrollReveals(d, !r), Motion.useScrollRefresh(d));
     let b = Hooks.useBookingLink(),
       x = referenceCard,
       [w, N] = React.useState("sandboxes");
@@ -425,27 +418,27 @@ Pricing = {
       C = b.href,
       [balanceView, setBalanceView] = React.useState("Available");
     return (
-      <div className={`hb hb-pr ${FontClasses.geist}`} ref={d}>
+      <div className={`hp hp-pr ${FontClasses.geist}`} ref={d}>
         <Layout.Header page="pricing" />
-        <main className="hb-main" id="content">
-          <section className="hb-pr-hero" aria-labelledby="hb-pr-h1">
-            <div className="hb-pr-intro">
-              <h1 className="hb-h1" id="hb-pr-h1">
+        <main className="hp-main" id="content">
+          <section className="hp-pr-hero" aria-labelledby="hp-pr-h1">
+            <div className="hp-pr-intro">
+              <h1 className="hp-h1" id="hp-pr-h1">
                 {"Estimate your "}
                 <span>{P ? "training budget" : "GPU cost"}</span>
               </h1>
-              <p className="hb-pr-lead">
+              <p className="hp-pr-lead">
                 {P
-                  ? "Start with a T4 and an estimated runtime. Adjust training and evaluation separately to see how much GPU time to budget."
-                  : "Compare GPUs at the reference hourly rates. Choose a chip, count and duration to see how your budget changes."}
+                  ? "Try a small training estimate. Change how long you spend teaching the model and how long you spend testing it to see the total."
+                  : "Compare what each rented chip costs per hour. The machine needs enough memory for the work, and the price of a run also depends on how long it takes."}
               </p>
-              <div className="hb-pr-cta">
+              <div className="hp-pr-cta">
                 <Layout.Btn href={C}>{b.label}</Layout.Btn>
-                <Layout.Btn href="/guides/cloud-gpu-price-comparison" tone="grey">Billing guide</Layout.Btn>
+                <Layout.Btn href="#provider-comparison" tone="grey">Compare providers</Layout.Btn>
               </div>
             </div>
             <div className="hp-price-workbench" aria-label="Training estimator">
-              <div className="hb-pr-seg hb-pr-products" role="group" aria-label="Product pricing">
+              <div className="hp-pr-seg hp-pr-products" role="group" aria-label="Product pricing">
                 <button type="button" id="sandboxes" aria-pressed={P} onClick={() => k("sandboxes")}>
                   {JSX.jsx(a, {
                     size: 17,
@@ -463,12 +456,12 @@ Pricing = {
                   {"GPU rates"}
                 </button>
               </div>
-            <div className="hb-pr-rates" hidden={!P}>
+            <div className="hp-pr-rates" hidden={!P}>
               <A />
             </div>
             <E card={x} hidden={P} />
             </div>
-            <dl className="hb-pr-facts" aria-label="Workspace billing">
+            <dl className="hp-pr-facts" aria-label="Workspace billing">
               <div><dt>Fund</dt><dd>Choose the active workspace and follow its payment instructions. Credit is posted after payment verification.</dd></div>
               <div><dt>Approve</dt><dd>Inspect the package, execution target and estimate. Paid training needs enough available credit for the required hold.</dd></div>
               <div><dt>Settle</dt><dd>Review the final charge in Billing. Unused credit from the hold returns to the workspace balance.</dd></div>
@@ -477,27 +470,28 @@ Pricing = {
           {JSX.jsx(y, {
             card: x,
           })}
-          <section className="hb-pr-plans" id="plans" aria-labelledby="hb-pr-plans-h">
-            <div className="hb-pr-head" data-reveal={true}>
+          <ComputeComparison />
+          <section className="hp-pr-plans" id="plans" aria-labelledby="hp-pr-plans-h">
+            <div className="hp-pr-head" data-reveal={true}>
               <Layout.Label>Workspace billing</Layout.Label>
-              <h2 className="hb-h2" id="hb-pr-plans-h">Follow your training budget</h2>
-              <p className="hb-sec-intro">Trace a paid run from the first estimate to the settled charge.</p>
+              <h2 className="hp-h2" id="hp-pr-plans-h">Follow your training budget</h2>
+              <p className="hp-sec-intro">Trace a paid run from the first estimate to the settled charge.</p>
             </div>
-            <div className="hb-pr-grid" data-reveal={true}>
-              <R id="prepare" name="Plan" price={<p className="hb-pr-figure">Estimate</p>} lead="Review the inputs before committing credit." action={<Layout.Btn to="/guides/a100-vs-h100-training-cost">Review training</Layout.Btn>} label="Check" items={["Execution provider","Training configuration","Expected runtime"]}/>
-              <R id="fund" name="Fund" toggle={<div className="hb-pr-interval" role="group" aria-label="Workspace balance">{["Available","Held"].map(label=><button key={label} type="button" aria-pressed={balanceView===label} onClick={()=>setBalanceView(label)}>{label}</button>)}</div>}
-                price={<p className="hb-pr-figure">{balanceView==="Held" ? "Reserved" : "Prepaid"}</p>}
-                lead={balanceView==="Held" ? "An approved run reserves part of the balance until the charge settles." : "Verified funds become available to projects in the active workspace."} action={<Layout.Btn href="http://localhost:3000/billing" tone="grey">Open billing</Layout.Btn>} label="Review" items={["Payment instructions","Verified funding","Available balance"]}/>
-              <R id="settle" name="Reconcile" price={<p className="hb-pr-figure">Settle</p>} lead="Inspect the billing activity when the run ends." action={<Layout.Btn to="/contact" tone="grey">Ask a question</Layout.Btn>} label="Inspect" items={["Run hold","Final charge","Released credit"]}/>
+            <div className="hp-pr-grid" data-reveal={true}>
+              <R id="prepare" name="Plan" price={<p className="hp-pr-figure">Estimate</p>} lead="Review the inputs before committing credit." action={<Layout.Btn to="/guides/a100-vs-h100-training-cost">Review training</Layout.Btn>} label="Check" items={["Execution provider","Training configuration","Expected runtime"]}/>
+              <R id="fund" name="Fund" toggle={<div className="hp-pr-interval" role="group" aria-label="Workspace balance">{["Available","Held"].map(label=><button key={label} type="button" aria-pressed={balanceView===label} onClick={()=>setBalanceView(label)}>{label}</button>)}</div>}
+                price={<p className="hp-pr-figure">{balanceView==="Held" ? "Reserved" : "Prepaid"}</p>}
+                lead={balanceView==="Held" ? "An approved run reserves part of the balance until the charge settles." : "Verified funds become available to projects in the active workspace."} action={<Layout.Btn href="/guides/cloud-gpu-price-comparison" tone="grey">Read the billing guide</Layout.Btn>} label="Review" items={["Payment instructions","Verified funding","Available balance"]}/>
+              <R id="settle" name="Reconcile" price={<p className="hp-pr-figure">Settle</p>} lead="Inspect the billing activity when the run ends." action={<Layout.Btn to="/contact" tone="grey">Ask a question</Layout.Btn>} label="Inspect" items={["Run hold","Final charge","Released credit"]}/>
             </div>
           </section>
-          <section className="hb-pr-faq" aria-labelledby="hb-pr-faq-h">
-            <div className="hb-pr-head" data-reveal={true}>
-              <h2 className="hb-h2" id="hb-pr-faq-h">
+          <section className="hp-pr-faq" aria-labelledby="hp-pr-faq-h">
+            <div className="hp-pr-head" data-reveal={true}>
+              <h2 className="hp-h2" id="hp-pr-faq-h">
                 {"Questions"}
               </h2>
             </div>
-            <dl className="hb-pr-qs" data-reveal={true}>
+            <dl className="hp-pr-qs" data-reveal={true}>
               {[
                 ["What does the calculator estimate?", ["GPU time at the displayed reference rate. The training package contains the estimate for the configured provider and recipe."]],
                 ["Who can approve a run?", ["Workspace permissions govern approvals. Review the exact package and budget before approving paid execution."]],

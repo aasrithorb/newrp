@@ -33,7 +33,7 @@ function ActionLink({ to: e, href: r, className: n, children: s }) {
 }
 function Button({ children: e, to: r, href: i, tone: n = "accent", className: s = "" }) {
   return (
-    <ActionLink to={r} href={i} className={`hb-btn hb-btn-${n} ${s}`}>
+    <ActionLink to={r} href={i} className={`hp-btn hp-btn-${n} ${s}`}>
       {e}
     </ActionLink>
   );
@@ -91,12 +91,12 @@ function ProductLink({ item: e, onClick: r, className: i, here: n }) {
       onClick={r}
       aria-current={n === e.id ? "true" : void 0}
     >
-      <span className="hb-sol-tile" aria-hidden="true">
+      <span className="hp-sol-tile" aria-hidden="true">
         <ProductIcon id={e.id} />
       </span>
-      <span className="hb-sol-text">
-        <span className="hb-sol-name">{e.name}</span>
-        <span className="hb-sol-line">{e.line}</span>
+      <span className="hp-sol-text">
+        <span className="hp-sol-name">{e.name}</span>
+        <span className="hp-sol-line">{e.line}</span>
       </span>
     </Transition.SwitchLink>
   );
@@ -139,7 +139,7 @@ function SolutionsMenu({ home: e }) {
     (
       <div
         ref={c}
-        className={`hb-sol${i ? " is-open" : ""}`}
+        className={`hp-sol${i ? " is-open" : ""}`}
         onPointerEnter={(e) => {
           "mouse" === e.pointerType && f(i && "click" === a.current ? "click" : "pointer");
         }}
@@ -156,7 +156,7 @@ function SolutionsMenu({ home: e }) {
         <button
           ref={u}
           type="button"
-          className="hb-nav-link hb-sol-btn"
+          className="hp-nav-link hp-sol-btn"
           aria-expanded={i}
           aria-controls={`${p}-panel`}
           onClick={() => (i && "click" === a.current ? m() : f("click"))}
@@ -168,15 +168,15 @@ function SolutionsMenu({ home: e }) {
           }}
         >
           {Content.solutions.label}
-          <span className="hb-sol-chev" aria-hidden="true">
+          <span className="hp-sol-chev" aria-hidden="true">
             <Icons.Icon name="chev" size={9} />
           </span>
         </button>
-        <div ref={h} id={`${p}-panel`} className="hb-sol-panel" hidden={!i}>
+        <div ref={h} id={`${p}-panel`} className="hp-sol-panel" hidden={!i}>
           <ul>
             {Content.solutions.items.map((e) => (
               <li key={e.id}>
-                <ProductLink item={e} className="hb-sol-item" onClick={m} here={o} />
+                <ProductLink item={e} className="hp-sol-item" onClick={m} here={o} />
               </li>
             ))}
           </ul>
@@ -188,18 +188,18 @@ function SolutionsMenu({ home: e }) {
 function CopySetup({ className: e = "" }) {
   let [r, i] = Hooks.useCopy();
   return (
-    <div className={`hb-copy ${e}`}>
-      <code className="hb-copy-text">{Content.agentSetup.line}</code>
+    <div className={`hp-copy ${e}`}>
+      <code className="hp-copy-text">{Content.agentSetup.line}</code>
       <button
         type="button"
-        className="hb-copy-btn"
+        className="hp-copy-btn"
         onClick={() => i(Content.agentSetup.line)}
         aria-label="Copy the setup line"
       >
         <Icons.Icon name={r ? "check" : "copy"} size={14} />
         <span aria-hidden="true">{r ? "Copied" : "Copy"}</span>
       </button>
-      <span className="hb-sr" role="status">
+      <span className="hp-sr" role="status">
         {r ? "Setup line copied" : ""}
       </span>
     </div>
@@ -213,13 +213,13 @@ Layout = {
   Btn: Button,
   Close: function ({ title: e, children: r }) {
     return (
-      <section className="hb-close" aria-labelledby="hb-close-h">
-        <div className="hb-close-rule" aria-hidden="true" />
-        <div className="hb-close-text" data-reveal={true}>
-          <h2 className="hb-h2" id="hb-close-h">
+      <section className="hp-close" aria-labelledby="hp-close-h">
+        <div className="hp-close-rule" aria-hidden="true" />
+        <div className="hp-close-text" data-reveal={true}>
+          <h2 className="hp-h2" id="hp-close-h">
             {e}
           </h2>
-          <div className="hb-close-actions">{r}</div>
+          <div className="hp-close-actions">{r}</div>
         </div>
       </section>
     );
@@ -242,17 +242,17 @@ Layout = {
         g.links,
       ];
     return (
-      <footer className="hb-footer">
+      <footer className="hp-footer">
         <Transition.SwitchLink
           href={r.compute}
-          className="hb-foot-logo"
+          className="hp-foot-logo"
           aria-label="Hyperparameter home"
         >
           <Brand.Lockup size={30} />
         </Transition.SwitchLink>
-        <div className="hb-foot-cols">
+        <div className="hp-foot-cols">
           {v.map((o, a) => (
-            <ul key={a} className="hb-foot-col">
+            <ul key={a} className="hp-foot-col">
               {o.map(([n, o]) => {
                 let a =
                   "/" === o
@@ -284,16 +284,16 @@ Layout = {
                 <li>
                   <AgentView.Button
                     page={"enterprise" === e ? "enterprise" : "compute"}
-                    className="hb-foot-agentview"
+                    className="hp-foot-agentview"
                   />
                 </li>
               )}
             </ul>
           ))}
-          <div className="hb-foot-agent">
+          <div className="hp-foot-agent">
             <p>{Content.agentSetup.lead}</p>
-            <CopySetup className="hb-copy-field" />
-            <ul className="hb-foot-social" aria-label="Contact links">
+            <CopySetup className="hp-copy-field" />
+            <ul className="hp-foot-social" aria-label="Contact links">
               {x.map((e) => (
                 <li key={e.label}>
                   <a href={e.href} aria-label={e.label} title={e.label} {...newTabProps(e.href)}>
@@ -304,7 +304,7 @@ Layout = {
             </ul>
           </div>
         </div>
-        <div className="hb-foot-bottom">
+        <div className="hp-foot-bottom">
           <p>{Content.footer.copyright}</p>
           <p>{Content.footer.by}</p>
         </div>
@@ -322,7 +322,7 @@ Layout = {
       C = React.useId();
     (Hooks.useButtonFeedback(k),
       React.useEffect(() => {
-        let e = i ? null : (k.current?.closest(".hb")?.querySelector(".hb-hero-lockup") ?? null),
+        let e = i ? null : (k.current?.closest(".hp")?.querySelector(".hp-hero-lockup") ?? null),
           t = () => {
             let t = window.scrollY > 2;
             (f(t), i || v(e ? e.getBoundingClientRect().bottom <= (k.current?.offsetHeight ?? 68) : t));
@@ -363,58 +363,58 @@ Layout = {
       E = () => x(false),
       j = (t) => (e === t ? "page" : void 0);
     return (
-      <header ref={k} className={`hb-header${l ? " is-scrolled" : ""}${i || m ? "" : " no-logo"}`}>
-        <Transition.SwitchLink href={n.compute} className="hb-logo" aria-label="Hyperparameter home">
-          <span className="hb-logo-mark">
+      <header ref={k} className={`hp-header${l ? " is-scrolled" : ""}${i || m ? "" : " no-logo"}`}>
+        <Transition.SwitchLink href={n.compute} className="hp-logo" aria-label="Hyperparameter home">
+          <span className="hp-logo-mark">
             <Brand.GradientMark size={17} />
           </span>
-          <Brand.Wordmark size={19} className="hb-logo-word" />
+          <Brand.Wordmark size={19} className="hp-logo-word" />
         </Transition.SwitchLink>
-        <nav className="hb-nav" aria-label="Main">
+        <nav className="hp-nav" aria-label="Main">
           <SolutionsMenu home={"compute" === e} />
-          <Transition.SwitchLink href={n.pricing} className="hb-nav-link" aria-current={j("pricing")}>
+          <Transition.SwitchLink href={n.pricing} className="hp-nav-link" aria-current={j("pricing")}>
             {"Pricing"}
           </Transition.SwitchLink>
-          <Transition.SwitchLink href={n.enterprise} className="hb-nav-link" aria-current={j("enterprise")}>
+          <Transition.SwitchLink href={n.enterprise} className="hp-nav-link" aria-current={j("enterprise")}>
             {"Enterprise"}
           </Transition.SwitchLink>
-          <a href={Content.links.docs} className="hb-nav-link" {...newTabProps(Content.links.docs)}>
+          <a href={Content.links.docs} className="hp-nav-link" {...newTabProps(Content.links.docs)}>
             {"Docs"}
           </a>
-          <a href={Content.links.studio} className="hb-nav-link" {...newTabProps(Content.links.studio)}>
+          <a href={Content.links.studio} className="hp-nav-link" {...newTabProps(Content.links.studio)}>
             {"Studio"}
           </a>
-          <Transition.SwitchLink href={n.about} className="hb-nav-link" aria-current={j("about")}>
+          <Transition.SwitchLink href={n.about} className="hp-nav-link" aria-current={j("about")}>
             {"About"}
           </Transition.SwitchLink>
         </nav>
-        <div className="hb-header-end">
-          <Button href={M.href} className="hb-header-cta">
+        <div className="hp-header-end">
+          <Button href={M.href} className="hp-header-cta">
             {M.label}
           </Button>
           <button
             ref={T}
             type="button"
-            className={`hb-menu-btn${w ? " is-open" : ""}`}
+            className={`hp-menu-btn${w ? " is-open" : ""}`}
             aria-expanded={w}
             aria-controls={`${C}-menu`}
             aria-label={w ? "Close the menu" : "Open the menu"}
             onClick={() => x((e) => !e)}
           >
-            <span className="hb-menu-lines" aria-hidden="true">
+            <span className="hp-menu-lines" aria-hidden="true">
               <i />
               <i />
             </span>
           </button>
         </div>
-        <div ref={S} id={`${C}-menu`} className="hb-menu" hidden={!w} data-lenis-prevent={true}>
-          <p className="hb-menu-label" id={`${C}-sol`}>
+        <div ref={S} id={`${C}-menu`} className="hp-menu" hidden={!w} data-lenis-prevent={true}>
+          <p className="hp-menu-label" id={`${C}-sol`}>
             {Content.solutions.label}
           </p>
-          <ul className="hb-menu-sol" aria-labelledby={`${C}-sol`}>
+          <ul className="hp-menu-sol" aria-labelledby={`${C}-sol`}>
             {Content.solutions.items.map((e) => (
               <li key={e.id}>
-                <ProductLink item={e} className="hb-sol-item" onClick={E} here={P} />
+                <ProductLink item={e} className="hp-sol-item" onClick={E} here={P} />
               </li>
             ))}
           </ul>
@@ -481,17 +481,17 @@ Layout = {
   },
   Label: function ({ children: e, aside: r }) {
     return r ? (
-      <span className="hb-label-row">
-        <span className="hb-label">{e}</span>
+      <span className="hp-label-row">
+        <span className="hp-label">{e}</span>
         {r}
       </span>
     ) : (
-      <span className="hb-label">{e}</span>
+      <span className="hp-label">{e}</span>
     );
   },
   TextLink: function ({ children: e, to: r, href: i }) {
     return (
-      <ActionLink to={r} href={i} className="hb-textlink">
+      <ActionLink to={r} href={i} className="hp-textlink">
         {e}
         <Icons.Icon name="arrow" size={14} />
       </ActionLink>
@@ -501,25 +501,25 @@ Layout = {
     let i = e.split(" ");
     return (
       <JSX.Fragment>
-        <span className="hb-line">{i.slice(0, r).join(" ")}</span>{" "}
-        <span className="hb-line">{i.slice(r).join(" ")}</span>
+        <span className="hp-line">{i.slice(0, r).join(" ")}</span>{" "}
+        <span className="hp-line">{i.slice(r).join(" ")}</span>
       </JSX.Fragment>
     );
   },
   YcBadge: function () {
     let [e, r] = Content.backers.backers;
     return (
-      <span className="hb-yc">
-        <span className="hb-yc-lead">{Content.backers.lead}</span>
-        <a className="hb-yc-backer" href={e.href} target="_blank" rel="noopener" aria-label={e.label}>
-          <span className="hb-yc-mark" aria-hidden="true">
+      <span className="hp-yc">
+        <span className="hp-yc-lead">{Content.backers.lead}</span>
+        <a className="hp-yc-backer" href={e.href} target="_blank" rel="noopener" aria-label={e.label}>
+          <span className="hp-yc-mark" aria-hidden="true">
 <span aria-hidden="true">⊞</span>
           </span>
-          <span className="hb-yc-name">{e.name}</span>
+          <span className="hp-yc-name">{e.name}</span>
         </a>
-        <a className="hb-yc-backer" href={r.href} target="_blank" rel="noopener" aria-label={r.label}>
-          <span className="hb-yc-mark" aria-hidden="true">◇</span>
-          <span className="hb-yc-name">{r.name}</span>
+        <a className="hp-yc-backer" href={r.href} target="_blank" rel="noopener" aria-label={r.label}>
+          <span className="hp-yc-mark" aria-hidden="true">◇</span>
+          <span className="hp-yc-name">{r.name}</span>
         </a>
       </span>
     );

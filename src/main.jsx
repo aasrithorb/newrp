@@ -1,3 +1,6 @@
+import { SubpageWalkthrough } from "./SubpageWalkthrough.jsx";
+import { SubpageMotion } from "./SubpageMotion.jsx";
+import { LegalPage } from "./LegalPage.jsx";
 import { createRoot } from "react-dom/client";
 import { useLayoutEffect, useRef } from "react";
 
@@ -38,10 +41,12 @@ const routes = {
   "/about": About.default,
   "/enterprise": Enterprise.default,
   "/pricing": Pricing.default,
-  "/studio": () => <Guide slug="fluid-vs-modal" />,
+  "/studio": () => <Guide slug="model-workflows" />,
+  "/guides/fluid-vs-modal": () => <Guide slug="model-workflows" />,
+  "/guides/fluid-vs-runpod": () => <Guide slug="cerebellum-cloud" />,
   "/cases": Cases.default,
   "/contact": Contact.default,
-  "/events": () => <Events.default builtAt={1797766006920} />,
+  "/events": Events.default,
   "/meet": Meet.default,
   "/chat": () => <Meet.default call="chat" />,
   "/intro": () => <Meet.default call="intro" />,
@@ -59,13 +64,17 @@ function App() {
   return (
     <>
       {path !== "/" && <div className="hypr-read-progress" aria-hidden="true" />}
-      {Page ? (
+      {path.startsWith("/legal/") && pages[path] ? (
+        <LegalPage policy={path.split("/").pop()} />
+      ) : Page ? (
         <Page key={path} />
       ) : articles[path.split("/").pop()] ? (
         <Guide slug={path.split("/").pop()} key={path} />
       ) : (
         <Home.default />
       )}
+      <SubpageWalkthrough key={path} path={path} />
+      <SubpageMotion path={path} />
       <Transition.PageSwitch />
       <Cookies.default />
     </>

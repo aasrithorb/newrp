@@ -584,7 +584,7 @@ let illustrations = {
           }
         );
       }, [t, n]),
-      (<canvas className="hb-phd-canvas" aria-hidden="true" ref={e} />)
+      (<canvas className="hp-phd-canvas" aria-hidden="true" ref={e} />)
     );
   },
 };
@@ -592,14 +592,14 @@ function ProductHeader({ product: e, id: t, title: n, lead: s, specs: a, primary
   let c = illustrations[e],
     h = Content.solutions.items.find((t) => t.id === e)?.name;
   return (
-    <header className={`hb-phd is-${e}`}>
-      <div className="hb-phd-text" data-reveal={true}>
-        <p className="hb-phd-eyebrow">{h}</p>
-        <h2 className="hb-h2" id={t}>
+    <header className={`hp-phd is-${e}`}>
+      <div className="hp-phd-text" data-reveal={true}>
+        <p className="hp-phd-eyebrow">{h}</p>
+        <h2 className="hp-h2" id={t}>
           {n}
         </h2>
-        <p className="hb-phd-lead">{s}</p>
-        <dl className="hb-phd-specs">
+        <p className="hp-phd-lead">{s}</p>
+        <dl className="hp-phd-specs">
           {a.map((e) => (
             <div key={e.k}>
               <dt>{e.k}</dt>
@@ -607,7 +607,7 @@ function ProductHeader({ product: e, id: t, title: n, lead: s, specs: a, primary
                 {"string" == typeof e.v ? (
                   e.v
                 ) : (
-                  <ul className="hb-phd-tags">
+                  <ul className="hp-phd-tags">
                     {e.v.map((e) => (
                       <li key={e}>{e}</li>
                     ))}
@@ -617,12 +617,12 @@ function ProductHeader({ product: e, id: t, title: n, lead: s, specs: a, primary
             </div>
           ))}
         </dl>
-        <div className="hb-phd-cta">
+        <div className="hp-phd-cta">
           <Layout.Btn href={i.href}>{i.label}</Layout.Btn>
           <Layout.TextLink href={o.href}>{o.label}</Layout.TextLink>
         </div>
       </div>
-      <div className="hb-phd-art" data-reveal={true} aria-hidden="true">
+      <div className="hp-phd-art" data-reveal={true} aria-hidden="true">
         {JSX.jsx(c, {})}
       </div>
     </header>
@@ -810,31 +810,31 @@ function GpuMeter({ part: e = 0, play: t = null }) {
       );
     }, [a]),
     (
-      <div className="hb-tm">
+      <div className="hp-tm">
         <div
-          className="hb-tm-win"
+          className="hp-tm-win"
           role="img"
           aria-label={`Example of ${el}. Illustration of a fine-tuning run and its final adapter.`}
         >
-          <div className="hb-tm-bar-top" aria-hidden="true">
-            <span className="hb-tm-title">{"~/train"}</span>
-            <span className="hb-tm-where">{"hp"}</span>
+          <div className="hp-tm-bar-top" aria-hidden="true">
+            <span className="hp-tm-title">{"~/train"}</span>
+            <span className="hp-tm-where">{"hp"}</span>
           </div>
-          <div className="hb-tm-mon" aria-hidden="true">
-            <canvas ref={n} className="hb-tm-gpu" />
-            <p className="hb-tm-gpu-line">
+          <div className="hp-tm-mon" aria-hidden="true">
+            <canvas ref={n} className="hp-tm-gpu" />
+            <p className="hp-tm-gpu-line">
               <span>{u}</span>
-              <span className={d ? "hb-tm-num" : "hb-tm-hot"}>{f}</span>
+              <span className={d ? "hp-tm-num" : "hp-tm-hot"}>{f}</span>
             </p>
           </div>
-          <div className="hb-tm-log" aria-hidden="true">
-            <p className="hb-tm-line is-cmd">
-              <span className="hb-tm-ps">{"$"}</span> <span className="hb-tm-bin">{m.slice(0, 5)}</span>
+          <div className="hp-tm-log" aria-hidden="true">
+            <p className="hp-tm-line is-cmd">
+              <span className="hp-tm-ps">{"$"}</span> <span className="hp-tm-bin">{m.slice(0, 5)}</span>
               {m.slice(5)}
-              {i < eo[0].v && <span className="hb-tm-cursor" />}
+              {i < eo[0].v && <span className="hp-tm-cursor" />}
             </p>
             {x.map((e) => (
-              <p key={e.text} className={`hb-tm-line is-${e.kind}`}>
+              <p key={e.text} className={`hp-tm-line is-${e.kind}`}>
                 {e.text}
               </p>
             ))}
@@ -932,12 +932,12 @@ function JobsSection() {
     v = p && !n;
   return (
     <section
-      className={`hb-wt${v ? " is-auto" : ""}${v && m && u && !b ? " is-live" : ""}`}
-      aria-labelledby="hb-jobs-h"
+      className={`hp-wt${v ? " is-auto" : ""}${v && m && u && !b ? " is-live" : ""}`}
+      aria-labelledby="hp-jobs-h"
     >
       <ProductHeader
         product="jobs"
-        id="hb-jobs-h"
+        id="hp-jobs-h"
         title={Content.compute.jobs.sub}
         lead={Content.compute.jobs.lead}
         specs={eu}
@@ -947,11 +947,11 @@ function JobsSection() {
           href: Content.links.docs,
         }}
       />
-      <div className="hb-wt-term" ref={e} data-reveal={true}>
+      <div className="hp-wt-term" ref={e} data-reveal={true}>
         <GpuMeter part={i} play={m ? `${i}.${h}` : null} />
       </div>
       <div
-        className="hb-wt-tabs"
+        className="hp-wt-tabs"
         role="tablist"
         aria-label="One job's run, in four parts"
         onKeyDown={(e) => {
@@ -982,41 +982,41 @@ function JobsSection() {
             }}
             type="button"
             role="tab"
-            id={`hb-wt-tab-${e.id}`}
+            id={`hp-wt-tab-${e.id}`}
             aria-selected={n === i}
-            aria-controls={`hb-wt-panel-${e.id}`}
+            aria-controls={`hp-wt-panel-${e.id}`}
             tabIndex={n === i ? 0 : -1}
-            className={`hb-wt-tab${n === i ? " is-on" : n < i ? " is-past" : ""}`}
+            className={`hp-wt-tab${n === i ? " is-on" : n < i ? " is-past" : ""}`}
             onClick={() => j(n, true)}
           >
             <span
-              className="hb-wt-bar"
+              className="hp-wt-bar"
               aria-hidden="true"
               onAnimationEnd={() => {
                 v && n === i && j((i + 1) % ed.length, false);
               }}
             />
-            <span className="hb-wt-icon">
+            <span className="hp-wt-icon">
               <JobTabIcon id={e.id} />
             </span>
-            <span className="hb-wt-name">{e.name}</span>
+            <span className="hp-wt-name">{e.name}</span>
           </button>
         ))}
       </div>
-      <div className="hb-wt-panels" data-reveal={true}>
+      <div className="hp-wt-panels" data-reveal={true}>
         {ed.map(({ id: e, title: t, body: n, Figure: s }, a) => (
           <div
             key={e}
             role="tabpanel"
-            id={`hb-wt-panel-${e}`}
-            aria-labelledby={`hb-wt-tab-${e}`}
-            className={`hb-wt-panel${a === i ? " is-on" : ""}`}
+            id={`hp-wt-panel-${e}`}
+            aria-labelledby={`hp-wt-tab-${e}`}
+            className={`hp-wt-panel${a === i ? " is-on" : ""}`}
             inert={a !== i}
           >
-            <h3 className="hb-h2 hb-wt-h2" id={`hb-wt-h-${e}`}>
+            <h3 className="hp-h2 hp-wt-h2" id={`hp-wt-h-${e}`}>
               {t}
             </h3>
-            <p className="hb-wt-body">{n}</p>
+            <p className="hp-wt-body">{n}</p>
             {JSX.jsx(s, {})}
           </div>
         ))}
@@ -1119,12 +1119,12 @@ function FaqArtwork({ pulse: e, flow: t = "down" }) {
         }
       );
     }, [a, i, e, l]),
-    (<canvas className="hb-faq-art" aria-hidden="true" ref={n} />)
+    (<canvas className="hp-faq-art" aria-hidden="true" ref={n} />)
   );
 }
 function ExpandIcon() {
   return (
-    <span className="hb-faq-plus" aria-hidden="true">
+    <span className="hp-faq-plus" aria-hidden="true">
       <i />
       <i />
       <i />
@@ -1149,43 +1149,43 @@ function WhyHyperparameter({ headingId }) {
   return (
     <section className="hypr-home-why" aria-labelledby={headingId}>
       <div>
-        <h2 className="hb-h2" id={headingId}>Why Hyperparameter over Claude or GPT?</h2>
-        <p>Claude and GPT are good starting points for exploring a task. When your team needs to do the same job repeatedly and has examples of a good answer, Hyperparameter helps you train and test a smaller model for that job.</p>
+        <h2 className="hp-h2" id={headingId}>Why Hyperparameter over Claude or GPT?</h2>
+        <p>Choose Hyperparameter when one repeatable job needs consistent outputs, a quality target you can test, and an approved model your team can deploy. Use your current Claude or GPT workflow as the baseline. Switch only if the tuned model meets the same quality bar at a lower total cost or with less manual review.</p>
         <ul className="hypr-why-examples">
-          <li><strong>Manufacturing.</strong> Turn inspection notes into consistent defect records so a quality engineer can see which parts need a closer look.</li>
-          <li><strong>Energy.</strong> Pull equipment IDs, fault codes, and timestamps from outage reports so operators can verify what failed and when.</li>
-          <li><strong>Finance.</strong> Match invoice fields against purchase orders and flag mismatches for an analyst to review before payment.</li>
+          <li><strong>Manufacturing.</strong> Convert inspection notes into part numbers, defect codes, and tolerances. Compare missed critical defects and minutes of engineer review per batch.</li>
+          <li><strong>Energy.</strong> Reconcile work orders and outage logs into a verified timeline. Compare timestamp accuracy and flag conflicting records for operators.</li>
+          <li><strong>Finance.</strong> Extract covenant thresholds and effective dates from credit agreements and amendments. Compare each field to analyst-reviewed clauses before relying on the output.</li>
         </ul>
       </div>
       <ol>
-        <li><strong>Show it what good looks like.</strong> Upload examples and describe the output you want.</li>
-        <li><strong>Check whether training helped.</strong> Compare the tuned model with the starting model on examples held back from training.</li>
-        <li><strong>Use it in your workflow.</strong> Deploy an approved version behind an API, or use it in Studio.</li>
+        <li><strong>Run a fair comparison.</strong> Use the same unseen inputs and score both models against the same rules. For defect inspection, set a minimum for detecting critical defects before looking at cost.</li>
+        <li><strong>Calculate the break-even point.</strong> At 250,000 requests a month, a drop from $0.012 to $0.005 per request saves $1,750 a month in inference in this example. Switch on cost only if training, monitoring, and extra review together cost less than that, and the tuned model meets your quality target.</li>
+        <li><strong>Release with controls.</strong> Review the exact dataset and training package, record the approved model version, and deploy the eligible version behind a project endpoint. Keep its key on your server and check what your configured providers receive.</li>
       </ol>
     </section>
   );
 }
 function Questions({ product: e = "jobs" }) {
   let [t, n] = React.useState(0),
-    a = `hb-faq-h-${e}`;
+    a = `hp-faq-h-${e}`;
   return (
-    <section className="hb-faq" id={`${e}-questions`} aria-labelledby={a}>
-      <div className="hb-faq-head" data-reveal={true}>
-        <h2 className="hb-h2" id={a}>
+    <section className="hp-faq" id={`${e}-questions`} aria-labelledby={a}>
+      <div className="hp-faq-head" data-reveal={true}>
+        <h2 className="hp-h2" id={a}>
           {Content.faq.title}
         </h2>
-        <p className="hb-faq-more">
+        <p className="hp-faq-more">
           {Content.faq.more.line}{" "}
           <Transition.SwitchLink href={Content.faq.more.href}>{Content.faq.more.cta}</Transition.SwitchLink>
         </p>
         <FaqArtwork pulse={t} flow={"sandboxes" === e ? "up" : "down"} />
       </div>
-      <div className="hb-faq-list" data-reveal={true}>
+      <div className="hp-faq-list" data-reveal={true}>
         {Content.faq[e].items.map((t) => (
           <details
             key={t.q}
-            className="hb-faq-item"
-            name={`hb-faq-${e}`}
+            className="hp-faq-item"
+            name={`hp-faq-${e}`}
             onToggle={(e) => {
               e.currentTarget.open && (n((e) => e + 1), ey(e.currentTarget));
             }}
@@ -1194,9 +1194,9 @@ function Questions({ product: e = "jobs" }) {
               <span>{t.q}</span>
               <ExpandIcon />
             </summary>
-            <div className="hb-faq-answer">
+            <div className="hp-faq-answer">
               <p>{t.a}</p>
-              <div className="hb-faq-sources">
+              <div className="hp-faq-sources">
                 <Layout.TextLink href={t.href}>{t.label}</Layout.TextLink>
                 {t.related && <Layout.TextLink href={t.related.href}>{t.related.label}</Layout.TextLink>}
               </div>
@@ -1544,11 +1544,11 @@ function ProductTabs({ sandboxes: e, jobs: t }) {
       jobs: t,
     };
   return (
-    <div className={`hb-pt${h ? " is-ready" : ""}`} data-on={d}>
-      <div className="hb-pt-head">
-        <div className="hb-pt-row">
+    <div className={`hp-pt${h ? " is-ready" : ""}`} data-on={d}>
+      <div className="hp-pt-head">
+        <div className="hp-pt-row">
           <div
-            className="hb-pt-switch"
+            className="hp-pt-switch"
             role="tablist"
             aria-label="Hyperparameter workflows"
             ref={v}
@@ -1568,9 +1568,9 @@ function ProductTabs({ sandboxes: e, jobs: t }) {
               r < 0 || (e.preventDefault(), B(eR[r].id), g.current[r]?.focus());
             }}
           >
-            <span className="hb-pt-track" aria-hidden="true" />
-            <canvas className="hb-pt-cells" ref={M} aria-hidden="true" />
-            <span className="hb-pt-thumb" ref={y} aria-hidden="true" />
+            <span className="hp-pt-track" aria-hidden="true" />
+            <canvas className="hp-pt-cells" ref={M} aria-hidden="true" />
+            <span className="hp-pt-thumb" ref={y} aria-hidden="true" />
             {eR.map((e, t) => (
               <button
                 key={e.id}
@@ -1580,26 +1580,26 @@ function ProductTabs({ sandboxes: e, jobs: t }) {
                 type="button"
                 role="tab"
                 id={e.id}
-                className={`hb-pt-tab is-${e.id}`}
+                className={`hp-pt-tab is-${e.id}`}
                 aria-selected={e.id === d}
-                aria-controls={`hb-pt-panel-${e.id}`}
+                aria-controls={`hp-pt-panel-${e.id}`}
                 tabIndex={e.id === d ? 0 : -1}
                 onClick={() => B(e.id)}
               >
-                <span className="hb-pt-name">{e.name}</span>
+                <span className="hp-pt-name">{e.name}</span>
               </button>
             ))}
           </div>
         </div>
       </div>
-      <div className={`hb-pt-panels${f ? " is-swapping" : ""}`}>
+      <div className={`hp-pt-panels${f ? " is-swapping" : ""}`}>
         {eR.map((e) => (
           <div
             key={e.id}
             role="tabpanel"
-            id={`hb-pt-panel-${e.id}`}
+            id={`hp-pt-panel-${e.id}`}
             aria-labelledby={e.id}
-            className={`hb-pt-panel is-${e.id}${f === e.id ? " is-leaving" : ""}${x === e.id ? " is-entering" : ""}`}
+            className={`hp-pt-panel is-${e.id}${f === e.id ? " is-leaving" : ""}${x === e.id ? " is-entering" : ""}`}
             hidden={e.id !== d && e.id !== f}
             inert={e.id === f}
           >
@@ -2096,7 +2096,7 @@ function SetupPrompt() {
           ))}
         </ul>
       </div>
-      <p className="hb-sr" role="status">
+      <p className="hp-sr" role="status">
         {$ ? Content.agentSetup.setup.next : "selected" === f ? manualCopyMessage : ""}
       </p>
     </div>
@@ -2138,9 +2138,9 @@ function FeatureIcon({ id: e }) {
     n = t[0].length,
     s = t.length;
   return (
-    <span className="hb-sbxa-mark" aria-hidden="true">
+    <span className="hp-sbxa-mark" aria-hidden="true">
       <svg
-        className={`hb-sbxa-ico is-${e}`}
+        className={`hp-sbxa-ico is-${e}`}
         viewBox={`0 0 ${n} ${s}`}
         style={{
           "--w": n,
@@ -2189,21 +2189,21 @@ function FeatureCard({ feature: e }) {
       threshold: 0,
     });
   return (
-    <li ref={t} className={`hb-sbxa-feat${n ? " is-seen" : ""}`} data-reveal={true}>
+    <li ref={t} className={`hp-sbxa-feat${n ? " is-seen" : ""}`} data-reveal={true}>
       <FeatureIcon id={e.id} />
-      <h3 className="hb-sbxa-title">{e.title}</h3>
-      <p className="hb-sbxa-body">{e.body}</p>
-      <p className="hb-sbxa-metric">{e.metric}</p>
+      <h3 className="hp-sbxa-title">{e.title}</h3>
+      <p className="hp-sbxa-body">{e.body}</p>
+      <p className="hp-sbxa-metric">{e.metric}</p>
     </li>
   );
 }
 function SandboxesSection() {
   let e = Hooks.useBookingLink();
   return (
-    <section className="hb-sbxa" aria-labelledby="hb-sbxa-h">
+    <section className="hp-sbxa" aria-labelledby="hp-sbxa-h">
       <ProductHeader
         product="sandboxes"
-        id="hb-sbxa-h"
+        id="hp-sbxa-h"
         title="Prepare your data and choose a base model"
         lead="Start with your task and examples. Review dataset quality and model tradeoffs before you approve training."
         specs={ez}
@@ -2213,7 +2213,7 @@ function SandboxesSection() {
           href: FaqContent.sandboxes.cta.docs,
         }}
       />
-      <ul className="hb-sbxa-feats">
+      <ul className="hp-sbxa-feats">
         {FaqContent.sandboxes.features.map((e) => (
           <FeatureCard key={e.id} feature={e} />
         ))}
@@ -2260,7 +2260,7 @@ function GpuPoster({ className }) {
   );
 }
 function GpuHeaderArt() {
-  return <GpuPoster className="hb-phd-canvas" />;
+  return <GpuPoster className="hp-phd-canvas" />;
 }
 function SandboxShowcase() {
   let t = React.useRef(null),
@@ -2296,7 +2296,7 @@ function SandboxShowcase() {
         l = a.current;
       if (!x || !r || !s || !l) return;
       let o = document.createElement("canvas");
-      ((o.className = "hb-sbl-canvas"), s.prepend(o));
+      ((o.className = "hp-sbl-canvas"), s.prepend(o));
       let h = false,
         f = null,
         p = 0,
@@ -2415,21 +2415,21 @@ function SandboxShowcase() {
     g = (e) => c.current?.hold(e),
     M = sandboxFeatures[f];
   return (
-    <section ref={t} className={`hb-sbl is-${A}${w ? " is-reduced" : ""}`} aria-labelledby="hb-sbl-h">
-      <div className="hb-sbl-stage">
-        <GpuPoster className="hb-sbl-poster" />
-        <div className="hb-sbl-gl" ref={n} aria-hidden="true">
-          <div className="hb-sbl-hud" ref={a} />
+    <section ref={t} className={`hp-sbl is-${A}${w ? " is-reduced" : ""}`} aria-labelledby="hp-sbl-h">
+      <div className="hp-sbl-stage">
+        <GpuPoster className="hp-sbl-poster" />
+        <div className="hp-sbl-gl" ref={n} aria-hidden="true">
+          <div className="hp-sbl-hud" ref={a} />
         </div>
       </div>
-      <div className="hb-sbl-panel">
-        <div className="hb-sbl-head">
-          <h2 className="hb-h2 hb-sbl-h2" id="hb-sbl-h">
+      <div className="hp-sbl-panel">
+        <div className="hp-sbl-head">
+          <h2 className="hp-h2 hp-sbl-h2" id="hp-sbl-h">
             {SceneText.labels.heading}
           </h2>
         </div>
         <div
-          className="hb-sbl-tabs"
+          className="hp-sbl-tabs"
           role="tablist"
           aria-label={SceneText.labels.tabsLabel}
           aria-orientation={j ? "vertical" : "horizontal"}
@@ -2460,37 +2460,37 @@ function SandboxShowcase() {
               }}
               type="button"
               role="tab"
-              id={`hb-sbl-tab-${e.id}`}
+              id={`hp-sbl-tab-${e.id}`}
               aria-selected={t === f}
-              aria-controls="hb-sbl-panel"
+              aria-controls="hp-sbl-panel"
               tabIndex={t === f ? 0 : -1}
-              className={`hb-sbl-tab${t === f ? " is-on" : ""}`}
+              className={`hp-sbl-tab${t === f ? " is-on" : ""}`}
               onClick={() => y(t)}
             >
               <span
-                className="hb-sbl-bar"
+                className="hp-sbl-bar"
                 aria-hidden="true"
                 ref={(e) => {
                   i.current[t] = e;
                 }}
               />
-              <span className="hb-sbl-icon">
+              <span className="hp-sbl-icon">
                 <SceneTabIcon id={e.id} />
               </span>
-              <span className="hb-sbl-title">{e.title.replace(/-/g, "‑")}</span>
+              <span className="hp-sbl-title">{e.title.replace(/-/g, "‑")}</span>
             </button>
           ))}
         </div>
         <div
-          className="hb-sbl-detail"
+          className="hp-sbl-detail"
           role="tabpanel"
-          id="hb-sbl-panel"
-          aria-labelledby={`hb-sbl-tab-${M.id}`}
+          id="hp-sbl-panel"
+          aria-labelledby={`hp-sbl-tab-${M.id}`}
         >
-          <p key={M.id} className="hb-sbl-body">
+          <p key={M.id} className="hp-sbl-body">
             {M.body}
           </p>
-          <p className="hb-sbl-metric">{M.metric}</p>
+          <p className="hp-sbl-metric">{M.metric}</p>
         </div>
       </div>
     </section>
@@ -2506,29 +2506,29 @@ Home = {
       Motion.useScrollReveals(pageRef, !reducedMotion),
       Motion.useScrollRefresh(pageRef),
       (
-        <div className={`hb ${FontClasses.geist}`} ref={pageRef}>
+        <div className={`hp ${FontClasses.geist}`} ref={pageRef}>
           <Layout.Header page="compute" logo={false} />
-          <main className="hb-main" id="content">
-            <div className="hb-split is-mirror is-flowtop is-field hp-home-hero" ref={fieldRef}>
+          <main className="hp-main" id="content">
+            <div className="hp-split is-mirror is-flowtop is-field hp-home-hero" ref={fieldRef}>
               {desktop && (
-                <div className="hb-split-visual is-field">
-                  <div className="hb-sticky">
+                <div className="hp-split-visual is-field">
+                  <div className="hp-sticky">
                     <PixelField.FallingPixels track={fieldRef} drain={true} />
                   </div>
                 </div>
               )}
-              <section className="hb-hero is-clean" aria-labelledby="hb-h1">
-                <div className="hb-hero-text">
-                  <p className="hb-hero-lockup">
+              <section className="hp-hero is-clean" aria-labelledby="hp-h1">
+                <div className="hp-hero-text">
+                  <p className="hp-hero-lockup">
                     <Brand.Lockup size="1em" />
-                    <span className="hb-sr">{"Hyperparameter"}</span>
+                    <span className="hp-sr">{"Hyperparameter"}</span>
                   </p>
-                  <h1 className="hb-h1 is-tagline" id="hb-h1">
-                    <Layout.TwoLines text={Content.compute.hero.headlines.hyperbolic} split={3} />
+                  <h1 className="hp-h1 is-tagline" id="hp-h1">
+                    <Layout.TwoLines text={Content.compute.hero.headlines.hyperbolic} split={2} />
                   </h1>
-                  <p className="hb-hero-sub">{Content.compute.hero.lead}</p>
+                  <p className="hp-hero-sub">{Content.compute.hero.lead}</p>
                   <Layout.YcBadge />
-                  <div className="hb-hero-setup">
+                  <div className="hp-hero-setup">
                     <SetupPrompt />
                   </div>
                 </div>
@@ -2552,7 +2552,7 @@ Home = {
               }
             />
             <Layout.Footer page="compute" />
-            <div className="hb-band-wrap">
+            <div className="hp-band-wrap">
               <PixelField.FooterBand />
             </div>
           </main>

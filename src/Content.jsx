@@ -1,39 +1,24 @@
 import { Setup } from "./Setup.jsx";
-import { URLs } from "./URLs.jsx";
 export let Content;
-let t = "vhVJJM3j2NQ",
-  recording = {
-    href: `https://www.youtube.com/watch?v=${t}`,
-    embed: `https://www.youtube-nocookie.com/embed/${t}`,
-    poster: "./fluid/events/middleware-2026-soma.jpg",
-    label: "backup recording",
-  };
-const workspace = "http://localhost:3000";
 const contactEmail = "aasrith@orbplatforms.com";
 const callUrl = "https://cal.com/aasrith-hpo/30min";
 let links = {
-    start: workspace + "/login",
-    dashboard: workspace + "/runs",
-    sandboxes: workspace + "/projects/new",
+    start: "/meet",
+    dashboard: "/guides/a100-vs-h100-training-cost",
+    sandboxes: "/guides/coding-agent-gpu-jobs",
     docs: "/guides",
     studio: "/studio",
     skill: Setup.V,
     llms: "./llms.txt",
     computeMd: "./fluid/index.md",
     enterpriseMd: "./fluid/enterprise.md",
-    status: "https://status.fluid.sh",
-    security: `${URLs.S}/security`,
-    privacy: workspace + "/legal/privacy",
-    terms: workspace + "/legal/terms",
+    security: "/legal/privacy",
+    privacy: "/legal/privacy",
+    terms: "/legal/terms",
     calls: callUrl,
     meet: callUrl,
     meetDirect: callUrl,
-    meetEmbed: "https://www.clusy.io/meet/chat/embed",
     contact: "/contact",
-    blog: "https://clusy.io/blog",
-    x: "https://x.com/fluid_sh",
-    linkedin: "https://www.linkedin.com/company/fluid-compute/",
-    yc: "https://www.ycombinator.com/companies/fluid",
     paper: "/guides",
     abstract: "",
   },
@@ -88,196 +73,9 @@ let links = {
       },
       {
         name: "llms.txt",
-        example: `${new URL(URLs.S).host}/llms.txt`,
+        example: "/llms.txt",
       },
     ],
-  },
-  enterprise = {
-    title: "State-of-the-art GPU orchestration for GPU clouds | Fluid",
-    hero: {
-      headlines: {
-        hyperbolic: "State-of-the-Art Migration Infrastructure",
-      },
-      sub: "Move Python jobs between GPUs, clouds and regions. Fluid saves the running program at a safe point so training can continue on another machine without starting over.",
-      primary: "Talk to us",
-      secondary: "Read the paper",
-    },
-    stages: [
-      {
-        id: "capture",
-        step: "Capture",
-        title: "Capture a running Python job",
-        body: "Fluid saves the state of a supported program from inside its process. You can keep your training loop and skip writing checkpoint code.",
-        points: [
-          "Model weights and optimizer state",
-          "Loop position and working files",
-          "A fingerprint check before handoff",
-        ],
-      },
-      {
-        id: "move",
-        step: "Move",
-        title: "Move it while it runs",
-        body: "In a published CPU to T4 test, the session stayed available through setup. It paused for about 22 seconds while Fluid drained requests, transferred state and checked the destination.",
-        bars: {
-          label: "One measured migration",
-          rows: [
-            {
-              name: "Paused",
-              share: 22.2 / 77,
-              text: "22.2 s",
-              ours: true,
-            },
-            {
-              name: "Full move¹",
-              share: 1,
-              text: "77 s",
-            },
-          ],
-        },
-        note: "¹ SOMA, section 4.4. This small test used 77.5 KiB of compressed state. Total time includes setup and cleanup. A training job with more state can take longer.",
-      },
-      {
-        id: "anywhere",
-        step: "Anywhere",
-        title: "Hardware-independent by design",
-        body: "Fluid rebuilds the program on a compatible destination. A job using GPU tensors needs a GPU with enough free memory.",
-        points: ["Across GPU types", "Across providers", "Across regions", "Across x86_64 and arm64"],
-      },
-    ],
-    useCases: {
-      title: "What fleets do with live migration",
-      items: [
-        {
-          name: "Planned maintenance",
-          body: "Move supported jobs to another node before repairs or upgrades. Check the handoff before releasing the source machine.",
-        },
-        {
-          name: "Training on spot GPUs",
-          body: "Use the notice period before a machine is reclaimed to save a running job and move it to another GPU.",
-        },
-        {
-          name: "Pack jobs, free whole nodes",
-          body: "Defragment the fleet live: consolidate scattered jobs onto fewer GPUs and hand whole nodes back for the big runs.",
-        },
-        {
-          name: "Elastic compute",
-          body: "Grow a job onto a bigger GPU the moment it needs one, and move it to a new environment as the work changes.",
-        },
-        {
-          name: "Regional requirements",
-          body: "Move workloads between regions to meet data-residency rules, follow free capacity or chase cheaper power.",
-        },
-        {
-          name: "Sell your spare capacity",
-          tag: "For GPU clouds",
-          body: "Offer spare GPUs for interruptible work. Give jobs time to save their state before reclaiming a machine.",
-        },
-      ],
-    },
-    proof: {
-  "title": "Read a paired comparison",
-  "body": "Switch models to explore an illustrative timing comparison. A real project uses its own measured results to evaluate the baseline and adapter."
-},
-    stack: {
-      title: "Integrates with your stack",
-      body: "The engine runs in user space inside your own infrastructure, on the schedulers, frameworks and hardware your fleet already runs.",
-      logos: [
-        {
-          name: "Kubernetes",
-          src: "./fluid/stack/kubernetes.svg",
-          kind: "mark",
-        },
-        {
-          name: "Slurm",
-          src: "./fluid/stack/slurm.svg",
-          kind: "mark",
-        },
-        {
-          name: "PyTorch",
-          src: "./fluid/stack/pytorch.svg",
-          kind: "mark",
-        },
-        {
-          name: "TensorFlow",
-          src: "./fluid/stack/tensorflow.svg",
-          kind: "mark",
-        },
-        {
-          name: "NVIDIA",
-          src: "./fluid/stack/nvidia.svg",
-          kind: "mark",
-        },
-        {
-          name: "Python",
-          src: "./fluid/stack/python.svg",
-          kind: "mark",
-        },
-        {
-          name: "Linux",
-          src: "./fluid/stack/linux.svg",
-          kind: "mark",
-        },
-        {
-          name: "NumPy",
-          src: "./fluid/stack/numpy.svg",
-          kind: "mark",
-        },
-      ],
-      facts: [
-        "No root, no kernel module",
-        "Agents only dial out; an owner approves each host",
-        "SOC 2 Type I report",
-      ],
-    },
-    team: {
-      line: "Built by Orb Platforms Private Limited.",
-      cta: "Meet the team",
-    },
-    how: {
-      title: "Objects, not pages of memory",
-      body: "Process snapshots copy memory pages, and need the same hypervisor or the same GPU chip to come back. Fluid captures the program’s live objects and how they relate: the optimizer still points at the restored parameters, tied weights still share storage. The destination rebuilds and verifies them before the job goes on. Where a capsule can’t represent a workload, a CRIU-based snapshot handles eligible same-chip moves.",
-      steps: [
-        {
-          name: "Capture",
-          body: "From inside the running process, with no root: execution position, live host and GPU objects, shared storage.",
-        },
-        {
-          name: "Carry",
-          body: "A portable capsule, smaller than a process snapshot, streamed to durable storage.",
-        },
-        {
-          name: "Verify",
-          body: "The destination rebuilds every object and checks it against its digest.",
-        },
-        {
-          name: "Resume",
-          body: "The loop goes on from the step it was on, on a different chip, provider or architecture.",
-        },
-      ],
-    },
-    deploy: {
-      title: "Runs inside your infrastructure",
-      items: [
-        "User space: no root, no kernel module",
-        "Agents only dial out; an owner approves each host",
-        "SOC 2 Type I report",
-      ],
-    },
-    research: {
-      title: "Read the research",
-      body: "The engine is published. The numbers on this page come from these papers.",
-    },
-    ask: {
-      line: "Running a GPU fleet? Tell us about it.",
-      cta: "Talk to us",
-    },
-    close: {
-      title: "Talk to us",
-      body: "Put live migration in your fleet. Licensing is per fleet, so the first step is a call about yours.",
-      primary: "Book a call",
-      secondary: "Contact us",
-    },
   },
   about = {
   "hero": {
@@ -286,7 +84,7 @@ let links = {
   },
   "research": {
     "title": "Start with a decision",
-    "body": "What should the model do when a customer asks for a refund and a password reset in the same message? Define the output and give your reviewers examples of the boundary.",
+    "body": "What should the model return when a plant incident report contains two equipment identifiers and no confirmed fault code? Define the output and give your reviewers examples of the boundary.",
     "published": "A held-out set lets you check whether the tuned model makes that decision more reliably than its base model.",
     "cta": "Explore the guides"
   },
@@ -296,11 +94,11 @@ let links = {
     "backers": [
       {
         "name": "Hugging Face",
-        "href": "http://localhost:3000/data-hub"
+        "href": "/guides/llm-gpu-memory-calculator"
       },
       {
         "name": "Kaggle",
-        "href": "http://localhost:3000/data-hub"
+        "href": "/guides/llm-gpu-memory-calculator"
       }
     ]
   },
@@ -346,7 +144,7 @@ let links = {
     "label": "What you can build",
     "items": [
       {
-        "name": "Ticket routing"
+        "name": "Incident report extraction"
       },
       {
         "name": "Field extraction"
@@ -377,16 +175,16 @@ let links = {
         title: "Workspace",
         links: [
           ["Studio", links.studio],
-          ["Evaluations", workspace + "/evaluations"],
+          ["Evaluations", "/guides/gpu-migration-benchmarks"],
           
         ],
       },
       {
         title: "For agents",
         links: [
-          ["Project brief", workspace + "/projects/new"],
-          ["Data Hub", workspace + "/data-hub"],
-          ["Model registry", workspace + "/models"],
+          ["Project brief", "/guides/coding-agent-gpu-jobs"],
+          ["Data Hub", "/guides/llm-gpu-memory-calculator"],
+          ["Model registry", "/guides/l4-vs-l40s-vs-a100"],
         ],
       },
       {
@@ -403,7 +201,7 @@ let links = {
         ],
       },
     ],
-    copyright: "© 2026 Hyperparameter",
+    copyright: `© ${new Date().getFullYear()} Hyperparameter`,
     by: "Hyperparameter is operated by Orb Platforms Private Limited.",
   },
   contact = {
@@ -451,58 +249,58 @@ let links = {
   {
     "q": "What is Hyperparameter?",
     "a": "A guided workspace for preparing data, choosing a base model, and fine-tuning a small language model for a task you define.",
-    "label": "Start a project",
-    "href": "http://localhost:3000/projects/new"
+    "label": "Read the project brief guide",
+    "href": "/guides/coding-agent-gpu-jobs"
   },
   {
     "q": "Can I bring my own examples?",
     "a": "Yes. Upload supported files or import a supported public dataset from Hugging Face or Kaggle. Review the source and your rights before training.",
-    "label": "Open Data Hub",
-    "href": "http://localhost:3000/data-hub"
+    "label": "Read the data guide",
+    "href": "/guides/llm-gpu-memory-calculator"
   },
   {
     "q": "What does the dataset review check?",
     "a": "The profile shows fields, duplicates, missing values and conflicting labels. Review the proposed split and any changes before applying them.",
-    "label": "Review datasets",
-    "href": "http://localhost:3000/datasets"
+    "label": "Read the dataset review guide",
+    "href": "/guides/llm-gpu-memory-calculator"
   },
   {
     "q": "How does model selection work?",
     "a": "The workspace filters candidates using task, license, budget and evidence constraints. Compare the shortlisted models before approving a recommendation.",
-    "label": "Browse models",
-    "href": "http://localhost:3000/models"
+    "label": "Read the model selection guide",
+    "href": "/guides/l4-vs-l40s-vs-a100"
   },
   {
     "q": "How do approvals work?",
     "a": "Each approval applies to the artifact reviewed. A change to that artifact can require a fresh approval.",
-    "label": "Open workspaces",
-    "href": "http://localhost:3000/settings#workspace"
+    "label": "Read the workspace guide",
+    "href": "/guides/spot-gpu-cost-calculator"
   }
 ] },
     jobs: { name: "Training & Studio", items: [
   {
     "q": "Do I need to write the training script?",
     "a": "Hyperparameter generates a package from the reviewed training specification, with scripts, configuration and pinned dependencies. Review the package before approving execution.",
-    "label": "Review projects",
-    "href": "http://localhost:3000/projects"
+    "label": "Read the training guide",
+    "href": "/guides/a100-vs-h100-training-cost"
   },
   {
     "q": "How does prepaid training work?",
     "a": "Paid runs need enough workspace credit for the approved hold. Billing records the final charge and releases unused credit when the run settles.",
-    "label": "Open billing",
-    "href": "http://localhost:3000/billing"
+    "label": "Read the billing guide",
+    "href": "/guides/cloud-gpu-price-comparison"
   },
   {
     "q": "How can I tell if fine-tuning helped?",
     "a": "Compare the baseline and tuned model on an approved holdout. Reports include task metrics and examples where the model got things wrong.",
-    "label": "View evaluations",
-    "href": "http://localhost:3000/evaluations"
+    "label": "Read the evaluation guide",
+    "href": "/guides/gpu-migration-benchmarks"
   },
   {
     "q": "Can I deploy the model as an API?",
     "a": "An eligible registered version can be deployed to a project endpoint. Test it in the playground with the project API key.",
-    "label": "Open playground",
-    "href": "http://localhost:3000/playground"
+    "label": "Read the deployment guide",
+    "href": "/guides/move-python-job-between-clouds"
   },
   {
     "q": "What can I build in Studio?",
@@ -518,22 +316,22 @@ Content = {
   backers: {
     lead: "Explore",
     backers: [
-      { name: "Data Hub", href: workspace + "/data-hub", label: "Open Data Hub" },
+      { name: "Data Hub", href: "/guides/llm-gpu-memory-calculator", label: "Open Data Hub" },
       { name: "Studio", href: links.studio, label: "Explore Studio" },
     ],
   },
   booking: booking,
   compute: {
-    title: "Hyperparameter | Train a model for your task",
+    title: "Hyperparameter | Build models for your industry",
     hero: {
       headlines: {
-        hyperbolic: "Train a model for your task",
+        hyperbolic: "Build models for your industry",
       },
       sub: "Hyperparameter is a guided workspace for creating and evaluating small language models.",
       primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
-      lead: "Bring your data and describe the outcome. Hyperparameter helps you choose, fine-tune and evaluate a small language model, then use it in your app.",
+      lead: "For enterprises in any industry. Bring your data and define the task. We help you choose a model, train it on your examples, and check the results before it goes live.",
     },
     jobs: {
       title: "Training & Studio",
@@ -601,37 +399,8 @@ Content = {
     run: {
       command: l,
     },
-    move: {
-      title: "Two ways to run Python jobs",
-      body: "You can run separate jobs on Fluid Compute and in your connected clouds from one workspace.",
-      spot: "Recovery depends on the notice period and whether the job can be saved.",
-    },
-    chips: {
-      title: "Chips by the minute",
-      body: "Pick a chip and go. You pay for the minutes your job computes; boot, moves and waiting are on us.",
-      unit: "per GPU-hour",
-    },
-    providers: {
-      title: "Runs where the GPUs are",
-      body: "Live today, and next.",
-      liveLabel: "Live",
-      nextLabel: "Next",
-    },
-    python: {
-      title: "Built for Python. Tuned for PyTorch",
-      body: "Today Fluid runs Python jobs and is tuned for PyTorch: models, optimizers and tied weights come back as the same objects, not copies. TensorFlow and JAX state, NumPy arrays and data loaders come along too. Your code stays as it is.",
-    },
-    plans: {
-      title: "Plans",
-      body: "Start free. Move to Team when your jobs need more than one process.",
-    },
-    close: {
-      title: "Your next job can move",
-      body: "Start free, or hand the setup to your coding agent.",
-    },
   },
   contact: contact,
-  enterprise: enterprise,
   events: [],
   eventsIntro: {
   "title": "Meet the team",

@@ -35,9 +35,9 @@ Inspect the training estimate and fund the workspace before approving a paid run
 
 Explore three example projects, each with a task you can define and a result you can check.
 
-- **Support ticket routing**. Train a small classifier to label incoming requests by intent.
-- **Prepare examples**. Pair historical ticket text with the queue labels your team uses. Review conflicting labels and remove sensitive data before import.
-- **Evaluate before rollout**. Hold out distinct tickets and compare the fine-tuned and base models. Inspect mistakes between neighboring queues.
+- **Industrial inspection**. Extract part numbers, measured deviations, and defect codes from inspection notes.
+- **Prepare examples**. Pair reports with verified field values. Review conflicting labels and remove unnecessary sensitive data before import.
+- **Evaluate before rollout**. Hold out production batches and compare the tuned and base models. Inspect missed critical defects separately.
 - **Document field extraction**. Turn recurring text fields into structured values.
 - **Define the target**. Pair each text example with the fields you expect, including how missing values should appear.
 - **Validate the output**. Use held-out documents and test both field accuracy and valid JSON in a Studio workflow.

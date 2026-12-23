@@ -2,102 +2,102 @@ export const CaseData = {
   "e": [
     {
       "id": "routing",
-      "title": "Summarize a climate bulletin",
-      "dek": "Pair weather bulletins with editor-reviewed summaries. Specify the region, comparison period and unit that every summary must retain.",
+      "title": "Manufacturing defect extraction",
+      "dek": "Extract defect codes, part IDs and measured deviations from end-of-line reports. Let quality engineers decide whether to release the batch.",
       "stats": [
         {
           "label": "Input",
-          "figure": "Bulletin"
+          "figure": "Inspection report"
         },
         {
           "label": "Target",
-          "figure": "Summary"
+          "figure": "Defect record"
         }
       ],
-      "run": "Hold out bulletins from other regions. Review missing units and statements of trend that the source never made.",
+      "run": "Split by production line and batch. Check critical-defect recall separately and grade whether measurements retain their units.",
       "example": {
-        "input": "Seasonal outlook: coastal nights were warmer than the previous ten-year average. Interior stations showed little change.",
-        "output": "Coastal nights were warmer than the ten-year average. Interior temperatures stayed roughly steady."
+        "input": "Batch M41, part V217: bore exceeded tolerance by 0.18 mm. Inspector assigned code DIM-07.",
+        "output": "{\"batch\": \"M41\", \"part\": \"V217\", \"defect\": \"DIM-07\", \"deviation_mm\": 0.18}"
       }
     },
     {
       "id": "extraction",
-      "title": "Extract fields from simulation reports",
-      "dek": "For each report, label the simulation run, observation time and region of interest. Include records where one of those fields is absent.",
+      "title": "Reconcile utility outage timelines",
+      "dek": "Read dispatcher logs and work orders to extract confirmed outage and restoration times. Leave conflicting values for an operator to review.",
       "stats": [
         {
           "label": "Input",
-          "figure": "Run report"
+          "figure": "Operations log"
         },
         {
           "label": "Target",
-          "figure": "JSON fields"
+          "figure": "Event record"
         }
       ],
-      "run": "Score each field on unseen reports and validate the JSON before sending it downstream.",
+      "run": "Hold out whole outages to prevent overlapping notes in training and evaluation. Measure timestamp accuracy and review every inferred restoration time.",
       "example": {
-        "input": "Run 071 ended at 14:30 UTC. The report does not identify the region.",
-        "output": "{ \"run\": \"071\", \"observed_at\": \"14:30 UTC\", \"region\": null }"
+        "input": "Feeder F12 opened at 14:30 UTC. Dispatcher confirmed restoration at 16:05 UTC.",
+        "output": "{\"asset\": \"F12\", \"outage_utc\": \"14:30\", \"restoration_utc\": \"16:05\"}"
       }
     },
     {
       "id": "summaries",
-      "title": "Route maritime incident reports",
-      "dek": "Train a text classifier to route incident notes to the right operations queue. Include ambiguous notes that mention both a delay and an equipment issue.",
+      "title": "Extract covenants from credit agreements",
+      "dek": "Capture financial thresholds, reporting periods and amendment dates so analysts can compare each obligation with the source clause.",
       "stats": [
         {
           "label": "Input",
-          "figure": "Incident note"
+          "figure": "Agreement excerpt"
         },
         {
           "label": "Target",
-          "figure": "Queue label"
+          "figure": "Covenant fields"
         }
       ],
-      "run": "Compare the baseline and adapter on held-out incidents. Inspect repeated mistakes on less common labels.",
+      "run": "Hold out entire agreements and their amendments together. Check numeric values, units, and clause references before downstream use.",
       "example": {
-        "input": "Vessel delayed at berth 4. Crew reports a failed hydraulic pump.",
-        "output": "Equipment incident"
+        "input": "Section 8.2: The quarterly net leverage ratio must not exceed 3.5× after 30 June.",
+        "output": "{\"clause\": \"8.2\", \"ratio_cap\": 3.5, \"frequency\": \"quarterly\", \"start_boundary\": \"after 30 June\"}"
       }
     },
     {
       "id": "evaluation",
-      "title": "Normalize research annotations",
-      "dek": "Use curator-reviewed text to teach a consistent record format. Include examples where the evidence is uncertain so the expected answer can preserve that uncertainty.",
+      "title": "Reconcile freight damage evidence",
+      "dek": "Extract the shipment ID, items affected, and evidence gaps from carrier notes and warehouse inspections. The claims team reviews the evidence.",
       "stats": [
         {
           "label": "Input",
-          "figure": "Annotation"
+          "figure": "Carrier and warehouse notes"
         },
         {
           "label": "Target",
-          "figure": "Curated record"
+          "figure": "Evidence record"
         }
       ],
-      "run": "Use the model to assist text curation. A reviewer can inspect each extracted field against its source.",
+      "run": "Hold out claims by shipment. Score item counts and evidence gaps separately, and check whether the model invents a cause.",
       "example": {
-        "input": "Candidate structure is consistent with the reference, but one loop is unresolved.",
-        "output": "{ \"reference_match\": \"likely\", \"unresolved\": \"one loop\" }"
+        "input": "Waybill X4431: two crates arrived damaged. The receiving team photographed the outer packaging. Cause not established.",
+        "output": "{\"waybill\": \"X4431\", \"damaged_crates\": 2, \"photos\": \"outer packaging\", \"cause\": null}"
       }
     },
     {
       "id": "deployment",
-      "title": "Test a reporting endpoint",
-      "dek": "Once a model version has measured evaluation evidence, test it with fresh observation notes in the playground. Verify that the output uses your field names and handles missing values.",
+      "title": "Audit supplier certificate expiry",
+      "dek": "Extract the material grade and expiration date from supplier certificates. Flag the record for review when the date is absent or the scope differs.",
       "stats": [
         {
           "label": "Input",
-          "figure": "Release"
+          "figure": "Supplier certificate"
         },
         {
           "label": "Target",
-          "figure": "Project API"
+          "figure": "Review record"
         }
       ],
-      "run": "Use the project endpoint and keep the key on the server. Return to the evaluation report if new examples expose a failure mode.",
+      "run": "Evaluate on new suppliers, including inconsistent date formats and certificates missing a page. Check whether the model correctly leaves missing fields blank.",
       "example": {
-        "input": "Observation 219 was recorded at 08:15 UTC. No location was supplied.",
-        "output": "{ \"id\": \"219\", \"observed_at\": \"08:15 UTC\", \"location\": null }"
+        "input": "Cert C729. Scope: grade 316L fittings. Expiry date not listed.",
+        "output": "{\"certificate\": \"C729\", \"grade\": \"316L\", \"expiry\": null, \"review_required\": true}"
       }
     }
   ],
@@ -125,25 +125,25 @@ export const CaseData = {
   "V": {
     "title": "Design a holdout",
     "claim": "keep examples from each queue",
-    "note": "Illustrative label mix in a 100-ticket test set. Choose a split that represents the requests your own team handles.",
+    "note": "Example label distribution in 100 held-out inspection reports. Keep rare, critical defects visible when you review errors.",
     "rows": [
       {
-        "name": "Billing",
+        "name": "Dimensional",
         "pct": 40,
         "fluid": true
       },
       {
-        "name": "Account access",
+        "name": "Surface",
         "pct": 30,
         "fluid": false
       },
       {
-        "name": "Technical support",
+        "name": "Assembly",
         "pct": 20,
         "fluid": false
       },
       {
-        "name": "Other",
+        "name": "Critical",
         "pct": 10,
         "fluid": false
       }

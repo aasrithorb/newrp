@@ -612,7 +612,7 @@ Terminal = {
           }
         );
       }, [t, a]),
-      (<canvas className="hb-phd-canvas" aria-hidden="true" ref={e} />)
+      (<canvas className="hp-phd-canvas" aria-hidden="true" ref={e} />)
     );
   },
 };

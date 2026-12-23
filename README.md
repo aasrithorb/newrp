@@ -21,10 +21,10 @@ Run `npm ci` and then `npm run build` to regenerate dist from source. Use Node.j
 
 ## Scope
 
-This is a local adaptation of the publicly delivered marketing frontend at [fluid.sh](https://fluid.sh/), including its public browser components, styling, artwork, fonts, and wording. It covers the 24 public marketing and guide routes listed in src/pages.json at the time of capture. Some local variable names remain shortened from the browser build. The underlying Fluid repository and backend are separate.
+This is a local adaptation of the publicly delivered marketing frontend at [fluid.sh](https://fluid.sh/), including its public browser components, styling, artwork, fonts, and wording. The current versions of the marketing, guide, and Orb policy routes are listed in src/pages.json. Some local variable names remain shortened from the browser build. The underlying Fluid repository and backend are separate.
 
 The animated scenes use Canvas, WebGL 2, GSAP, and Lenis. A static illustration is available when WebGL is unavailable. Browser motion preferences and the viewport affect which animations run.
 
-The GPU reference rates are estimates. The preference banner remembers the local selection. Workspace links expect the Hyperparameter app at localhost:3000. Demo requests use email.
+The GPU reference rates are estimates. The preference banner remembers the local selection. Links in the marketing site point to its guides, Orb policy pages, and booking calendar. Demo requests use email.
 
 Fluid branding and site materials belong to their respective owners. Dependency notices are in THIRD-PARTY.txt.

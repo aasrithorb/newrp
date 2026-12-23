@@ -29,12 +29,12 @@ function m({ name: e, line: t, href: r }) {
   let l = /^https?:\/\//.test(r) || r === Booking.L.path,
     n = (
       <JSX.Fragment>
-        <span className="hb-contact-more-name">{e}</span>
-        <span className="hb-contact-more-line">{t}</span>
-        <span className="hb-contact-more-go" aria-hidden="true">
+        <span className="hp-contact-more-name">{e}</span>
+        <span className="hp-contact-more-line">{t}</span>
+        <span className="hp-contact-more-go" aria-hidden="true">
           {l ? JSX.jsx(u, {}) : <Icons.Icon name="arrow" size={15} />}
         </span>
-        {l && <span className="hb-meet-sr">{"(opens in a new tab)"}</span>}
+        {l && <span className="hp-meet-sr">{"(opens in a new tab)"}</span>}
       </JSX.Fragment>
     );
   return (
@@ -42,7 +42,7 @@ function m({ name: e, line: t, href: r }) {
       {l ? (
         <a
           href={r}
-          className="hb-contact-more-row"
+          className="hp-contact-more-row"
           {...(r === Booking.L.path
             ? {
                 target: "_blank",
@@ -53,7 +53,7 @@ function m({ name: e, line: t, href: r }) {
           {n}
         </a>
       ) : (
-        <Transition.SwitchLink href={r} className="hb-contact-more-row">
+        <Transition.SwitchLink href={r} className="hp-contact-more-row">
           {n}
         </Transition.SwitchLink>
       )}
@@ -65,60 +65,60 @@ Contact = {
     let [e, u] = Hooks.useCopy(),
       { email: d } = Content.contact;
     return (
-      <div className={`hb hb-contact ${FontClasses.geist}`}>
+      <div className={`hp hp-contact ${FontClasses.geist}`}>
         <Layout.Header page="contact" />
-        <main className="hb-main" id="content">
-          <section className="hb-meet-list hb-contact-page" aria-labelledby="hb-contact-h1">
-            <header className="hb-meet-who">
-              <span className="hb-meet-avatar" aria-hidden="true">
+        <main className="hp-main" id="content">
+          <section className="hp-meet-list hp-contact-page" aria-labelledby="hp-contact-h1">
+            <header className="hp-meet-who">
+              <span className="hp-meet-avatar" aria-hidden="true">
                 <Brand.GradientMark size={26} drop={false} />
               </span>
-              <h1 className="hb-meet-name" id="hb-contact-h1">
+              <h1 className="hp-meet-name" id="hp-contact-h1">
                 {Content.contact.headline}
               </h1>
-              <p className="hb-meet-lead">{Content.contact.lead}</p>
+              <p className="hp-meet-lead">{Content.contact.lead}</p>
             </header>
-            <ul className="hb-meet-calls hb-contact-ways" aria-label="Ways to reach the team">
-              <li className="hb-contact-way">
-                <a href={`mailto:${d.address}`} className="hb-meet-call hb-contact-card">
-                  <span className="hb-contact-kind">{d.kind}</span>
-                  <span className="hb-meet-call-name hb-contact-address">{d.address}</span>
-                  <span className="hb-contact-line">{d.line}</span>
-                  <span className="hb-meet-call-go">
+            <ul className="hp-meet-calls hp-contact-ways" aria-label="Ways to reach the team">
+              <li className="hp-contact-way">
+                <a href={`mailto:${d.address}`} className="hp-meet-call hp-contact-card">
+                  <span className="hp-contact-kind">{d.kind}</span>
+                  <span className="hp-meet-call-name hp-contact-address">{d.address}</span>
+                  <span className="hp-contact-line">{d.line}</span>
+                  <span className="hp-meet-call-go">
                     {d.write}
-                    <span className="hb-meet-call-arrow" aria-hidden="true">
+                    <span className="hp-meet-call-arrow" aria-hidden="true">
                       <Icons.Icon name="arrow" size={15} />
                     </span>
                   </span>
                 </a>
                 <button
                   type="button"
-                  className="hb-contact-copy"
+                  className="hp-contact-copy"
                   onClick={() => u(d.address)}
                   aria-label={`Copy the address ${d.address}`}
                 >
                   <Icons.Icon name={e ? "check" : "copy"} size={14} />
                   <span aria-hidden="true">{e ? d.copied : d.copy}</span>
                 </button>
-                <span className="hb-meet-sr" role="status">
+                <span className="hp-meet-sr" role="status">
                   {e ? "Address copied" : ""}
                 </span>
               </li>
-              <li className="hb-contact-way">
-                <a href={Content.links.calls} className="hb-meet-call hb-contact-card" {...Layout.newTab(Content.links.calls)}>
-                  <span className="hb-contact-kind">{Content.contact.call.kind}</span>
-                  <span className="hb-meet-call-name">{Content.contact.call.name}</span>
-                  <span className="hb-contact-line">{h}</span>
-                  <span className="hb-meet-call-go">
+              <li className="hp-contact-way">
+                <a href={Content.links.calls} className="hp-meet-call hp-contact-card" {...Layout.newTab(Content.links.calls)}>
+                  <span className="hp-contact-kind">{Content.contact.call.kind}</span>
+                  <span className="hp-meet-call-name">{Content.contact.call.name}</span>
+                  <span className="hp-contact-line">{h}</span>
+                  <span className="hp-meet-call-go">
                     {Content.booking.label}
-                    <span className="hb-meet-call-arrow" aria-hidden="true">
+                    <span className="hp-meet-call-arrow" aria-hidden="true">
                       <Icons.Icon name="arrow" size={15} />
                     </span>
                   </span>
                 </a>
               </li>
             </ul>
-            <ul className="hb-contact-more" aria-label="Where a particular question goes">
+            <ul className="hp-contact-more" aria-label="Where a particular question goes">
               {Content.contact.more.map((e) =>
                 JSX.jsx(
                   m,

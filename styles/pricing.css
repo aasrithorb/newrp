@@ -10,9 +10,9 @@ html:has(.fluid-site .talk-dialog[open]) [aria-label="Open cookie preferences"]{
 .fluid-site .talk-dialog[open]::backdrop{opacity:1}
 @starting-style{.fluid-site .talk-dialog[open]::backdrop{opacity:0}
 }
-@media (prefers-color-scheme:dark){html:not([data-fluid-theme=light]) .fluid-site .talk-dialog::backdrop{background:#0000008c}
+@media (prefers-color-scheme:dark){html:not([data-hp-theme=light]) .fluid-site .talk-dialog::backdrop{background:#0000008c}
 }
-html[data-fluid-theme=dark] .fluid-site .talk-dialog::backdrop{background:#0000008c}
+html[data-hp-theme=dark] .fluid-site .talk-dialog::backdrop{background:#0000008c}
 .fluid-site .talk-head{transition:box-shadow var(--speed) ease-out;flex:none;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 12px;display:flex;box-shadow:inset 0 -1px #0000}
 .fluid-site .talk-dialog[data-scrolled] .talk-head{box-shadow:inset 0 -1px 0 var(--rule)}
 .fluid-site .talk-heading{gap:4px;min-width:0;display:grid}

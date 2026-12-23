@@ -5,7 +5,7 @@
 .av-dot{background:var(--accent);border-radius:50%;width:8px;height:8px}
 .av-dim{color:var(--_dim)}
 .av-actions{gap:6px;display:inline-flex}
-.av-actions button,.av-actions a{font:inherit;color:inherit;border:1px solid var(--_line);border-radius:var(--hb-btn-r,0px);cursor:pointer;background:0 0;padding:6px 10px;text-decoration:none}
+.av-actions button,.av-actions a{font:inherit;color:inherit;border:1px solid var(--_line);border-radius:var(--hp-btn-r,0px);cursor:pointer;background:0 0;padding:6px 10px;text-decoration:none}
 .av-actions button:hover,.av-actions a:hover{border-color:var(--_dim)}
 .av-body{font:400 14px/1.65 var(--_mono);white-space:pre-wrap;word-break:break-word;outline:none;margin:0;padding:20px 22px 28px;overflow:auto}
 .av-body::selection,.av-head ::selection{background:var(--accent);color:var(--accent-on)}

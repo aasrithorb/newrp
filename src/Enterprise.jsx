@@ -37,7 +37,7 @@ function CapacityPlanner() {
 }
 
 const comparisons = [
-  { name: "Support routing", before: 78, after: 86 },
+  { name: "Inspection defect labeling", before: 78, after: 86 },
   { name: "Field extraction", before: 72, after: 84 },
   { name: "Report summaries", before: 81, after: 85 },
 ];
@@ -47,15 +47,15 @@ function EvaluationExample() {
   const values = comparisons[selected];
   return <section id="benchmarks" className="hypr-evaluation" aria-labelledby="evaluation-title">
     <div>
-      <h2 className="hb-h2" id="evaluation-title">Read a paired comparison</h2>
+      <h2 className="hp-h2" id="evaluation-title">Read a paired comparison</h2>
       <p>Each fictional example has 100 held-out inputs. The score is the share that pass the same task-specific check. The difference is shown in percentage points.</p>
       <label>Example task <select value={selected} onChange={e => setSelected(Number(e.target.value))}>
         {comparisons.map((item, index) => <option key={item.name} value={index}>{item.name}</option>)}
       </select></label>
     </div>
     <dl className="hypr-evaluation-scores" aria-live="polite" key={selected}>
-      <div><dt>Baseline</dt><dd>{values.before}%</dd></div>
-      <div><dt>Fine-tuned</dt><dd>{values.after}%</dd></div>
+      <div><dt>Baseline</dt><dd>{values.before}%</dd><span className="hp-score-meter" aria-hidden="true" style={{ "--score": values.before / 100 }} /></div>
+      <div><dt>Fine-tuned</dt><dd>{values.after}%</dd><span className="hp-score-meter" aria-hidden="true" style={{ "--score": values.after / 100 }} /></div>
       <div><dt>Difference</dt><dd>+{values.after - values.before} pts</dd></div>
     </dl>
   </section>;
@@ -64,28 +64,33 @@ function EvaluationExample() {
 export const Enterprise = {
   default: function EnterprisePage() {
     const { hero, close } = Benchmarks.f;
-    return <div className={`hb hypr-enterprise ${FontClasses.geist}`}>
+    return <div className={`hp hypr-enterprise ${FontClasses.geist}`}>
       <Layout.Header page="enterprise" />
-      <main className="hb-main" id="content">
+      <main className="hp-main" id="content">
         <header className="hypr-enterprise-intro">
           <div>
             <Layout.Label>Hyperparameter for teams</Layout.Label>
-            <h1 className="hb-h1">{hero.headline}</h1>
+            <h1 className="hp-h1">{hero.headline}</h1>
             <p>{hero.sub}</p>
-            <div className="hb-hero-cta">
+            <div className="hp-hero-cta">
               <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
               <Layout.Btn href={Content.links.paper} tone="grey">{hero.secondary}</Layout.Btn>
             </div>
           </div>
           <div className="hypr-enterprise-summary">
-            <p>For teams that repeat the same high-value task and need a clear way to approve the data, spend, and release.</p>
+            <p>Follow the records a reviewer needs to sign off on a production model.</p>
+            <ol className="hp-enterprise-lineage">
+              <li><b>Evidence</b><small>Dataset version and held-out split</small></li>
+              <li><b>Approval</b><small>Training package and budget</small></li>
+              <li><b>Release</b><small>Evaluation and registered model</small></li>
+            </ol>
             <nav aria-label="Enterprise workflow">
               {sections.map(({ id, data }) => <a href={`#${id}`} key={id}>{data.name}<span aria-hidden="true">↓</span></a>)}
             </nav>
           </div>
         </header>
         <section className="hypr-enterprise-reasons" aria-labelledby="hypr-enterprise-reasons-title">
-          <h2 className="hb-h2" id="hypr-enterprise-reasons-title">Why choose Hyperparameter?</h2>
+          <h2 className="hp-h2" id="hypr-enterprise-reasons-title">Why choose Hyperparameter?</h2>
           <p>Turn a repeatable task into a model your team can review, measure, and use in its own workflows.</p>
           <ul>
             {reasons.map(([title, body]) => (
@@ -97,7 +102,7 @@ export const Enterprise = {
           {sections.map(({ id, data, check, detail }) => <section className="hypr-chapter" key={id} id={id} aria-labelledby={`enterprise-${id}`}>
             <div>
               <Layout.Label>{data.name}</Layout.Label>
-              <h2 className="hb-h2" id={`enterprise-${id}`}>{data.title}</h2>
+              <h2 className="hp-h2" id={`enterprise-${id}`}>{data.title}</h2>
               <p>{data.lead}</p>
               <dl className="hypr-chapter-specs">{data.specs.map(({ k, v }) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               {id === "spot" && <Layout.TextLink href="#benchmarks">Explore the evaluation example</Layout.TextLink>}

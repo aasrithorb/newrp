@@ -44,5 +44,5 @@ createServer(async (req, res) => {
     res.end("File not found");
   }
 }).listen(port, "127.0.0.1", () =>
-  console.log("Fluid is running at http://127.0.0.1:" + port),
+  console.log("Hyperparameter is running at http://127.0.0.1:" + port),
 );

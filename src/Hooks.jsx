@@ -1,6 +1,4 @@
 import * as React from "react";
-import { Rates } from "./Rates.jsx";
-import { Hosts } from "./Hosts.jsx";
 import { Content } from "./Content.jsx";
 export let Hooks;
 let s = "(prefers-reduced-motion: reduce)",
@@ -50,14 +48,14 @@ Hooks = {
   },
   useButtonFeedback: function (e) {
     React.useEffect(() => {
-      let t = e.current?.closest(".hb");
+      let t = e.current?.closest(".hp");
       if (!t) return;
       let r = window.matchMedia(s),
         i = (e) => {
           let r =
             e instanceof Element
               ? e.closest(
-                  ".hb-btn, .hb-copy-btn, .sp-copy, .hb-pt-tab, .hb-pr-seg button, .hb-pr-interval button, .hb-pr-step button, .hb-contact-copy, .hb-ev-kinds button, .hb-ev-cal-nav button, .hb-menu-btn",
+                  ".hp-btn, .hp-copy-btn, .sp-copy, .hp-pt-tab, .hp-pr-seg button, .hp-pr-interval button, .hp-pr-step button, .hp-contact-copy, .hp-ev-kinds button, .hp-ev-cal-nav button, .hp-menu-btn",
                 )
               : null;
           return r && t.contains(r) && !r.matches(':disabled, [aria-disabled="true"]') ? r : null;
@@ -112,14 +110,14 @@ Hooks = {
                   easing: a,
                 },
               ),
-            t.classList.remove("hb-ping"),
+            t.classList.remove("hp-ping"),
             t.offsetWidth,
-            t.classList.add("hb-ping"));
+            t.classList.add("hp-ping"));
         },
         u = (e) => {
-          "hb-ring" === e.animationName &&
+          "hp-ring" === e.animationName &&
             e.target instanceof HTMLElement &&
-            e.target.classList.remove("hb-ping");
+            e.target.classList.remove("hp-ping");
         };
       return (
         t.addEventListener("pointerdown", l),
@@ -139,7 +137,6 @@ Hooks = {
       );
     }, [e]);
   },
-  useRates: () => Rates.catalog,
   useReducedMotion: function () {
     return React.useSyncExternalStore(
       (e) => {

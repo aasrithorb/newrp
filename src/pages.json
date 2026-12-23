@@ -270,7 +270,7 @@
     ]
   },
   "/": {
-    "title": "Hyperparameter | Train a model for your task",
+    "title": "Hyperparameter | Build models for your industry",
     "styles": [
       "fonts",
       "utilities",
@@ -336,6 +336,102 @@
   },
   "/studio": {
     "title": "Studio | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
+  },
+  "/legal/privacy": {
+    "title": "Privacy Notice | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/legal/terms": {
+    "title": "Terms of Service | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/legal/cookies": {
+    "title": "Cookies and Browser Storage | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/legal/acceptable-use": {
+    "title": "Acceptable Use Policy | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/legal/ai-use": {
+    "title": "AI Use Notice | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/legal/billing-refunds": {
+    "title": "Billing and Refund Policy | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/guides/cerebellum-cloud": {
+    "title": "Cerebellum Cloud | Hyperparameter",
     "styles": [
       "fonts",
       "utilities",

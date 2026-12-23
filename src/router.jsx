@@ -15,7 +15,7 @@ export function usePathname() {
 function update(path) {
   if (current === path) return;
   current = path;
-  document.title = pages[path]?.title || "Fluid";
+  document.title = pages[path]?.title || "Hyperparameter";
   window.scrollTo({ top: 0, behavior: "instant" });
   for (const listener of listeners) listener();
 }
@@ -29,7 +29,7 @@ window.addEventListener("popstate", () =>
 const router = {
   prefetch() {}, // Every page is already bundled.
   push(href) {
-    const url = new URL(href, onDisk ? "https://fluid.sh/" : location.href);
+    const url = new URL(href, onDisk ? "https://hyperparameter.invalid/" : location.href);
     if (!(url.pathname in pages)) {
       location.assign(href);
       return;
@@ -83,8 +83,8 @@ document.addEventListener("click", (event) => {
     }
     return;
   }
-  const url = new URL(href, onDisk ? "https://fluid.sh/" : document.baseURI);
-  if (url.origin !== location.origin && url.origin !== "https://fluid.sh")
+  const url = new URL(href, onDisk ? "https://hyperparameter.invalid/" : document.baseURI);
+  if (url.origin !== location.origin && !(onDisk && url.origin === "https://hyperparameter.invalid"))
     return;
   if (!(url.pathname in pages)) return;
   if (link.target === "_blank" && !onDisk) return;

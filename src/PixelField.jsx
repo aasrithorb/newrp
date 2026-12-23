@@ -7,7 +7,6 @@ import { Transition } from "./Transition.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { Content } from "./Content.jsx";
 import { GpuSpecs } from "./Markdown.jsx";
-import { Rates } from "./Rates.jsx";
 export let PixelField, Clouds;
 let o = [0, 0.3, 0.52, 0.76, 1],
   s = (e) => {
@@ -170,7 +169,7 @@ PixelField = {
           }
         );
       }, [r]),
-      (<canvas ref={e} className="hb-band" aria-hidden="true" />)
+      (<canvas ref={e} className="hp-band" aria-hidden="true" />)
     );
   },
   FallingPixels: function ({ track: e, drain: f = false }) {
@@ -330,7 +329,7 @@ PixelField = {
           }
         );
       }, [M, f]),
-      (<canvas ref={d} className="hb-fall" aria-hidden="true" />)
+      (<canvas ref={d} className="hp-fall" aria-hidden="true" />)
     );
   },
 };
@@ -340,7 +339,7 @@ let p = GpuSpecs.Y.filter((e) => GpuSpecs.g[e]).map((e) => ({
 function M({ of: e, on: l = e, broken: r = false }) {
   let a = new Set([3, 6, 7, 10]);
   return (
-    <span className="hb-cells" aria-hidden="true">
+    <span className="hp-cells" aria-hidden="true">
       {Array.from(
         {
           length: e,
@@ -355,7 +354,7 @@ function M({ of: e, on: l = e, broken: r = false }) {
 function LogoGrid({ items: e, label: l, cols: r = 4, tone: a = "ink" }) {
   return (
     <ul
-      className={`hb-logos${"gray" === a ? " is-gray" : ""}`}
+      className={`hp-logos${"gray" === a ? " is-gray" : ""}`}
       aria-label={l}
       style={{
         "--logo-cols": r,
@@ -394,17 +393,17 @@ Clouds = {
   OwnCloud: function () {
     let e = Content.compute.byoc;
     return (
-      <div className="hb-byoc">
+      <div className="hp-byoc">
         {e.sides.map((e) => (
-          <div key={e.name} className="hb-byoc-side">
-            <p className="hb-byoc-name">{e.name}</p>
-            <p className="hb-byoc-line">{e.line}</p>
+          <div key={e.name} className="hp-byoc-side">
+            <p className="hp-byoc-name">{e.name}</p>
+            <p className="hp-byoc-line">{e.line}</p>
           </div>
         ))}
-        <div className="hb-byoc-spill">
+        <div className="hp-byoc-spill">
           <M of={6} on={6} />
           <p>
-            <span className="hb-byoc-name">{e.choice.name}</span> {e.choice.line}
+            <span className="hp-byoc-name">{e.choice.name}</span> {e.choice.line}
           </p>
         </div>
       </div>
@@ -422,10 +421,10 @@ Clouds = {
   SpotTable: function () {
     let e = Content.compute.spot;
     return (
-      <div className="hb-mx" role="table" aria-label="Training package and approval stages">
-        <div className="hb-mx-row is-head" role="row">
+      <div className="hp-mx" role="table" aria-label="Training package and approval stages">
+        <div className="hp-mx-row is-head" role="row">
           <span role="columnheader">
-            <span className="hb-sr">{"Compute"}</span>
+            <span className="hp-sr">{"Compute"}</span>
           </span>
           {e.columns.map((e) => (
             <span key={e} role="columnheader">
@@ -434,17 +433,17 @@ Clouds = {
           ))}
         </div>
         {e.rows.map((e) => (
-          <div key={e.name} className={`hb-mx-row${e.ours ? " is-ours" : ""}`} role="row">
-            <span className="hb-mx-name" role="rowheader">
+          <div key={e.name} className={`hp-mx-row${e.ours ? " is-ours" : ""}`} role="row">
+            <span className="hp-mx-name" role="rowheader">
               {e.name}
             </span>
             <span role="cell">
               <M of={4} on={e.price} />
-              <span className="hb-mx-word">{e.priceText}</span>
+              <span className="hp-mx-word">{e.priceText}</span>
             </span>
             <span role="cell">
               <M of={12} broken={"broken" === e.up} />
-              <span className="hb-mx-word">{e.upText}</span>
+              <span className="hp-mx-word">{e.upText}</span>
             </span>
           </div>
         ))}
@@ -455,8 +454,8 @@ Clouds = {
     const e = Content.compute.support;
     return (
       <JSX.Fragment>
-        <div className="hb-mach" role="table" aria-label="Machines and their rates">
-          <div className="hb-mach-row is-head" role="row">
+        <div className="hp-mach" role="table" aria-label="Machines and their rates">
+          <div className="hp-mach-row is-head" role="row">
             {e.columns.map((e) => (
               <span key={e} role="columnheader">
                 {e}
@@ -465,19 +464,19 @@ Clouds = {
           </div>
           {gpuReferenceRates.map(({ chip: name, memoryGb, usdPerHour: rate }) => {
             return (
-              <div key={name} className="hb-mach-row" role="row">
-                <span className="hb-mach-gpu" role="rowheader">
+              <div key={name} className="hp-mach-row" role="row">
+                <span className="hp-mach-gpu" role="rowheader">
                   {name}
                 </span>
                 <span role="cell">{memoryGb} GB</span>
                 <span role="cell">—</span>
                 <span role="cell">—</span>
-                <span className="hb-mach-rate" role="cell">${rate.toFixed(2)}</span>
+                <span className="hp-mach-rate" role="cell">${rate.toFixed(2)}</span>
               </div>
             );
           })}
         </div>
-        <p className="hb-st-note">
+        <p className="hp-st-note">
           {e.note} <a href="/pricing">{e.more}</a>
         </p>
       </JSX.Fragment>

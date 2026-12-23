@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { relative, sep } from "node:path";
 import {
   readFileSync,
   writeFileSync,
@@ -13,6 +14,7 @@ const guides = Object.fromEntries(
     read("src/guides/" + file),
   ]),
 );
+const policies = Object.fromEntries(readdirSync("src/legal").filter(file => file.endsWith(".md")).map(file => [file.slice(0, -3), read("src/legal/" + file)]));
 const pages = JSON.parse(read("src/pages.json"));
 const styles = new Set(Object.values(pages).flatMap((page) => page.styles));
 const css = [...styles]
@@ -23,7 +25,11 @@ const css = [...styles]
     return "url(data:font/woff2;base64," + font + ")";
   });
 mkdirSync("dist/styles", { recursive: true });
-cpSync("public", "dist", { recursive: true });
+const retiredAssets = new Set(["fluid/cases", "fluid/events", "fluid/orgs", "fluid/stack", "favicon.ico", "fluid/favicon-32.png", "fluid/apple-touch-icon.png"]);
+cpSync("public", "dist", {
+  recursive: true,
+  filter: source => !retiredAssets.has(relative("public", source).split(sep).join("/")),
+});
 writeFileSync("dist/styles/app.css", css);
 await build({
   entryPoints: ["src/main.jsx"],
@@ -35,8 +41,10 @@ await build({
   outfile: "dist/app.js",
   plugins: [
     {
-      name: "guide-pages",
+      name: "content-files",
       setup(build) {
+        build.onResolve({ filter: /legal-texts\.js$/ }, () => ({ path: "policy-texts", namespace: "policy-texts" }));
+        build.onLoad({ filter: /.*/, namespace: "policy-texts" }, () => ({ contents: JSON.stringify(policies), loader: "json" }));
         build.onResolve({ filter: /articles\.js$/ }, () => ({
           path: "articles",
           namespace: "guides",
