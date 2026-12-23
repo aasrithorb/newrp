@@ -1,4 +1,3 @@
-import { MotionPanel } from "./MotionPanel.jsx";
 import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
 import * as JSX from "react/jsx-runtime";
 import * as React from "react";
@@ -445,7 +444,6 @@ Pricing = {
                 <Layout.Btn href="/guides/cloud-gpu-price-comparison" tone="grey">Billing guide</Layout.Btn>
               </div>
             </div>
-            <MotionPanel story="pricing" label="How the estimate is built" className="hypr-price-motion" />
             <div className="hp-price-workbench" aria-label="Training estimator">
               <div className="hb-pr-seg hb-pr-products" role="group" aria-label="Product pricing">
                 <button type="button" id="sandboxes" aria-pressed={P} onClick={() => k("sandboxes")}>

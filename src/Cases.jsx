@@ -1,4 +1,3 @@
-import { MotionPanel } from "./MotionPanel.jsx";
 import { CaseData } from "./CaseData.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -16,7 +15,10 @@ export const Cases = {
           <h1 className="hb-h1">What would you teach your model?</h1>
           <p>From climate bulletins to research annotations, explore how to use Hyperparameter on the text your team works with. The sample outputs illustrate what to teach and check on a held-out set.</p>
           </div>
-          <MotionPanel story="cases" label="How to read each example" />
+          <aside className="hypr-case-start">
+            <h2>Start with one decision</h2>
+            <p>Pick an input your team sees often, define the expected output, and keep a few examples aside so you can check how the model handles new inputs.</p>
+          </aside>
         </header>
         <section className="hypr-case-grid" aria-label="Model workflow examples">
           {CaseData.e.map(workflow => <article className="hypr-case-card" id={workflow.id} key={workflow.id}>

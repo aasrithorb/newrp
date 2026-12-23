@@ -1,4 +1,3 @@
-import { MotionPanel } from "./MotionPanel.jsx";
 import * as JSX from "react/jsx-runtime";
 import * as React from "react";
 import { Resources } from "./Resources.jsx";
@@ -205,7 +204,6 @@ function p({ call: e }) {
         {" with the Hyperparameter team"}
       </h1>
       <p className="hb-meet-lead">{e.description}</p>
-      <MotionPanel story="booking" label="Book a 30-minute call" />
       <div className="hypr-booking-action">
         <p>Choose a 30-minute slot on our calendar.</p>
         <Layout.Btn href={e.direct}>{Booking.L.name}</Layout.Btn>
@@ -234,7 +232,6 @@ function w() {
         </h1>
         <p className="hb-meet-lead">{Booking.x.lead}</p>
       </header>
-      <MotionPanel story="booking" label="Book a 30-minute call" />
       <div className="hypr-booking-action">
         <Layout.Btn href={Booking.L.path}>{Booking.L.name}</Layout.Btn>
       </div>

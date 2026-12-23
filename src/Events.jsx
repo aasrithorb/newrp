@@ -1,4 +1,3 @@
-import { MotionPanel } from "./MotionPanel.jsx";
 import * as JSX from "react/jsx-runtime";
 import * as Images from "./image.jsx";
 import * as React from "react";
@@ -373,7 +372,6 @@ Events = {
                   </div>
                 )}
               </section>
-              <MotionPanel story="events" label="When dates are announced" />
               <section className="hb-ev-sec" aria-labelledby="hb-ev-next">
                 <h2 className="hb-ev-sec-title" id="hb-ev-next">
                   {"Next up"}

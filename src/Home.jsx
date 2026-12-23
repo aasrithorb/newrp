@@ -1,4 +1,3 @@
-import { StandaloneMotionStudy } from "./MotionStudy.jsx";
 import * as JSX from "react/jsx-runtime";
 import * as React from "react";
 import { Brand } from "./Brand.jsx";
@@ -2552,7 +2551,6 @@ Home = {
                 </JSX.Fragment>
               }
             />
-            <StandaloneMotionStudy />
             <Layout.Footer page="compute" />
             <div className="hb-band-wrap">
               <PixelField.FooterBand />

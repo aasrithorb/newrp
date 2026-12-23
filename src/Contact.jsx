@@ -1,4 +1,3 @@
-import { MotionPanel } from "./MotionPanel.jsx";
 import * as JSX from "react/jsx-runtime";
 import { Brand } from "./Brand.jsx";
 import { Booking } from "./Booking.jsx";
@@ -79,7 +78,6 @@ Contact = {
               </h1>
               <p className="hb-meet-lead">{Content.contact.lead}</p>
             </header>
-            <MotionPanel story="contact" label="Start the conversation" />
             <ul className="hb-meet-calls hb-contact-ways" aria-label="Ways to reach the team">
               <li className="hb-contact-way">
                 <a href={`mailto:${d.address}`} className="hb-meet-call hb-contact-card">

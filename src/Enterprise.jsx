@@ -1,4 +1,3 @@
-import { MotionPanel } from "./MotionPanel.jsx";
 import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
 import { useState } from "react";
 import { Benchmarks } from "./Markdown.jsx";
@@ -7,9 +6,16 @@ import { FontClasses } from "./FontClasses.jsx";
 import { Layout } from "./Layout.jsx";
 
 const sections = [
-  { id: "spot", data: Benchmarks.f.spot, stages: ["Pinned source", "Dataset profile", "Reviewer decision"] },
-  { id: "sandboxes", data: Benchmarks.f.sandboxes, stages: ["Model revision", "Training package", "Adapter artifact"] },
-  { id: "cloud", data: Benchmarks.f.cloud, stages: ["Baseline evaluation", "Registered version", "Project endpoint"] },
+  { id: "spot", data: Benchmarks.f.spot, check: "Can a reviewer trace the data back to its source?", detail: "Keep the dataset version and measured profile with the project. Check missing fields, duplicate rows, and conflicting labels before approving the split." },
+  { id: "sandboxes", data: Benchmarks.f.sandboxes, check: "Does the package match what the team approved?", detail: "Compare the base model revision, scripts, settings, and budget against the current proposal. If an artifact changes, review the new version before authorizing the next step." },
+  { id: "cloud", data: Benchmarks.f.cloud, check: "Is this the exact version we want to serve?", detail: "Check the registered adapter and its measured evaluation. Test representative requests in the playground before integrating the project endpoint." },
+];
+
+const reasons = [
+  ["Keep a review trail", "See which examples, model version, and training package a decision applies to. Reviewers can inspect the same artifacts as the people building the model."],
+  ["Approve spend before a paid run", "Inspect the provider and estimate, and check that the workspace has credit for the hold. Billing records the final charge and releases the unused portion of the hold."],
+  ["Measure the job you need done", "Compare the base and tuned models on the same held-out examples. Inspect disagreements and check the failures that would matter in production."],
+  ["Release a version you can identify", "Register the adapter that passed review, test the eligible deployment with realistic inputs, and use the project endpoint from your application."],
 ];
 
 function CapacityPlanner() {
@@ -71,15 +77,24 @@ export const Enterprise = {
               <Layout.Btn href={Content.links.paper} tone="grey">{hero.secondary}</Layout.Btn>
             </div>
           </div>
-          <div className="hypr-enterprise-preview">
-            <MotionPanel story="enterprise" label="From source data to a live model" />
+          <div className="hypr-enterprise-summary">
+            <p>For teams that repeat the same high-value task and need a clear way to approve the data, spend, and release.</p>
             <nav aria-label="Enterprise workflow">
               {sections.map(({ id, data }) => <a href={`#${id}`} key={id}>{data.name}<span aria-hidden="true">↓</span></a>)}
             </nav>
           </div>
         </header>
+        <section className="hypr-enterprise-reasons" aria-labelledby="hypr-enterprise-reasons-title">
+          <h2 className="hb-h2" id="hypr-enterprise-reasons-title">Why choose Hyperparameter?</h2>
+          <p>Turn a repeatable task into a model your team can review, measure, and use in its own workflows.</p>
+          <ul>
+            {reasons.map(([title, body]) => (
+              <li key={title}><h3>{title}</h3><p>{body}</p></li>
+            ))}
+          </ul>
+        </section>
         <div className="hypr-chapters">
-          {sections.map(({ id, data, stages }) => <section className="hypr-chapter" key={id} id={id} aria-labelledby={`enterprise-${id}`}>
+          {sections.map(({ id, data, check, detail }) => <section className="hypr-chapter" key={id} id={id} aria-labelledby={`enterprise-${id}`}>
             <div>
               <Layout.Label>{data.name}</Layout.Label>
               <h2 className="hb-h2" id={`enterprise-${id}`}>{data.title}</h2>
@@ -87,7 +102,10 @@ export const Enterprise = {
               <dl className="hypr-chapter-specs">{data.specs.map(({ k, v }) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               {id === "spot" && <Layout.TextLink href="#benchmarks">Explore the evaluation example</Layout.TextLink>}
             </div>
-            <MotionPanel story="enterprise" label={`${data.name} workflow`} steps={stages} study={false} />
+            <aside className="hypr-enterprise-check">
+              <h3>{check}</h3>
+              <p>{detail}</p>
+            </aside>
             {id === "spot" && <CapacityPlanner />}
             {(data.features || data.uses) && <ul className="hypr-chapter-notes">
               {(data.features || data.uses).map(({ title, body }) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}
