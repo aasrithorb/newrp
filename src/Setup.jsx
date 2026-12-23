@@ -3,7 +3,7 @@ import { URLs } from "./URLs.jsx";
 export let Setup;
 let r = Service.f,
   a = `${URLs.X}/SKILL.md`,
-  n = "Train a model to find good equities with a growth potential.",
+  n = "Train a model to find traffic violations via video ",
   i = `curl -fsSL ${r}/install.sh | sh`;
 Setup = {
   p: r,
