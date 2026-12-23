@@ -333,5 +333,17 @@
       "geist",
       "agent"
     ]
+  },
+  "/studio": {
+    "title": "Studio | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "geist",
+      "guides"
+    ]
   }
 }

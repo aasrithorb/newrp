@@ -9,11 +9,13 @@ let t = "vhVJJM3j2NQ",
     label: "backup recording",
   };
 const workspace = "http://localhost:3000";
+const callUrl = "https://cal.com/aasrith-hpo/30min";
 let links = {
     start: workspace + "/login",
     dashboard: workspace + "/runs",
     sandboxes: workspace + "/projects/new",
-    docs: workspace + "/docs",
+    docs: "/guides",
+    studio: "/studio",
     skill: Setup.V,
     llms: "./llms.txt",
     computeMd: "./fluid/index.md",
@@ -22,9 +24,9 @@ let links = {
     security: `${URLs.S}/security`,
     privacy: workspace + "/legal/privacy",
     terms: workspace + "/legal/terms",
-    calls: "/meet",
-    meet: "/chat",
-    meetDirect: "mailto:demo@hyperparameter.ai",
+    calls: callUrl,
+    meet: callUrl,
+    meetDirect: callUrl,
     meetEmbed: "https://www.clusy.io/meet/chat/embed",
     contact: "/contact",
     blog: "https://clusy.io/blog",
@@ -36,9 +38,9 @@ let links = {
   },
   booking = {
     label: "Book a call",
-    demo: "Book a demo",
-    button: "Book a demo call",
-    length: "15 minutes with the team",
+    demo: "Book a call",
+    button: "Book a call",
+    length: "30 minutes with the team",
   },
   solutions = {
     label: "Solutions",
@@ -373,7 +375,7 @@ let links = {
       {
         title: "Workspace",
         links: [
-          ["Studio", workspace + "/studio"],
+          ["Studio", links.studio],
           ["Evaluations", workspace + "/evaluations"],
           
         ],
@@ -438,7 +440,7 @@ let links = {
   ],
   "investors": {
     "name": "Product walkthrough",
-    "line": "Request a demo for your team"
+    "line": "Book a 30-minute walkthrough for your team"
   }
 },
   questions = {
@@ -505,7 +507,7 @@ let links = {
     "q": "What can I build in Studio?",
     "a": "Configure a model workflow with preview and execution traces, or build a small browser app in the code workbench.",
     "label": "Explore Studio",
-    "href": "http://localhost:3000/studio"
+    "href": links.studio
   }
 ] },
   };
@@ -516,7 +518,7 @@ Content = {
     lead: "Explore",
     backers: [
       { name: "Data Hub", href: workspace + "/data-hub", label: "Open Data Hub" },
-      { name: "Studio", href: workspace + "/studio", label: "Open Studio" },
+      { name: "Studio", href: links.studio, label: "Explore Studio" },
     ],
   },
   booking: booking,
@@ -527,7 +529,7 @@ Content = {
         hyperbolic: "Train a model for your task",
       },
       sub: "Hyperparameter is a guided workspace for creating and evaluating small language models.",
-      primary: "Get started",
+      primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
       lead: "Bring your data and describe the outcome. Hyperparameter helps you choose, fine-tune and evaluate a small language model, then use it in your app.",

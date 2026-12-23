@@ -150,9 +150,9 @@ Hooks = {
       () => false,
     );
   },
-  useStartLink: () => ({
-    label: Content.compute.hero.primary,
-    href: Content.links.start,
+  useBookingLink: () => ({
+    label: Content.booking.label,
+    href: Content.links.meet,
   }),
   routes: function () {
     return {

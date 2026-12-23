@@ -8,7 +8,7 @@ import { Icons } from "./Icons.jsx";
 import { Transition } from "./Transition.jsx";
 import { Layout } from "./Layout.jsx";
 export let Contact;
-let h = `${Booking.E.map((e) => e.minutes).join(" or ")} minutes with the team`;
+let h = Content.booking.length;
 function u() {
   return (
     <svg
@@ -105,17 +105,17 @@ Contact = {
                 </span>
               </li>
               <li className="hb-contact-way">
-                <Transition.SwitchLink href={Content.links.calls} className="hb-meet-call hb-contact-card">
+                <a href={Content.links.calls} className="hb-meet-call hb-contact-card" {...Layout.newTab(Content.links.calls)}>
                   <span className="hb-contact-kind">{Content.contact.call.kind}</span>
                   <span className="hb-meet-call-name">{Content.contact.call.name}</span>
                   <span className="hb-contact-line">{h}</span>
                   <span className="hb-meet-call-go">
-                    {Content.contact.call.pick}
+                    {Content.booking.label}
                     <span className="hb-meet-call-arrow" aria-hidden="true">
                       <Icons.Icon name="arrow" size={15} />
                     </span>
                   </span>
-                </Transition.SwitchLink>
+                </a>
               </li>
             </ul>
             <ul className="hb-contact-more" aria-label="Where a particular question goes">
@@ -128,11 +128,6 @@ Contact = {
                   e.name,
                 ),
               )}
-              {JSX.jsx(m, {
-                name: Content.contact.investors.name,
-                line: Content.contact.investors.line,
-                href: Booking.L.path,
-              })}
             </ul>
           </section>
           <Layout.Footer page="contact" />

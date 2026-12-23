@@ -3,7 +3,6 @@ import * as React from "react";
 import * as Links from "./router.jsx";
 import { AgentView } from "./AgentView.jsx";
 import { Content } from "./Content.jsx";
-import { Demo } from "./AgentView.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { Icons } from "./Icons.jsx";
 import { Brand } from "./Brand.jsx";
@@ -20,14 +19,6 @@ let newTabProps = (e) =>
           rel: "noopener",
         }
       : {},
-  bookingProps = (e) =>
-    Demo.isBookingLink(e)
-      ? {
-          onClick: Demo.open,
-          "aria-haspopup": "dialog",
-        }
-      : {},
-  p = (e) => "missing" !== e && "meet" !== e,
   f = (e) => "compute" === e || "enterprise" === e;
 function ActionLink({ to: e, href: r, className: n, children: s }) {
   return e ? (
@@ -35,7 +26,7 @@ function ActionLink({ to: e, href: r, className: n, children: s }) {
       {s}
     </Links.default>
   ) : (
-    <a href={r} className={n} {...newTabProps(r)} {...bookingProps(r)}>
+    <a href={r} className={n} {...newTabProps(r)}>
       {s}
     </a>
   );
@@ -242,7 +233,6 @@ Layout = {
         r.pricing,
         r.about,
         "/cases",
-        Content.links.calls,
         Content.links.contact,
       ],
       [o, l, m, g] = Content.footer.columns,
@@ -283,7 +273,7 @@ Layout = {
                     {i.includes(a.split("#")[0]) ? (
                       <Transition.SwitchLink href={a}>{n}</Transition.SwitchLink>
                     ) : (
-                      <a href={a} {...newTabProps(a)} {...(p(e) ? bookingProps(a) : {})}>
+                      <a href={a} {...newTabProps(a)}>
                         {n}
                       </a>
                     )}
@@ -368,7 +358,7 @@ Layout = {
           }
         );
       }, [w]));
-    let M = Hooks.useStartLink(),
+    let M = Hooks.useBookingLink(),
       P = useActiveProduct("compute" === e, w),
       E = () => x(false),
       j = (t) => (e === t ? "page" : void 0);
@@ -391,7 +381,7 @@ Layout = {
           <a href={Content.links.docs} className="hb-nav-link" {...newTabProps(Content.links.docs)}>
             {"Docs"}
           </a>
-          <a href="http://localhost:3000/studio" className="hb-nav-link" {...newTabProps(Content.links.paper)}>
+          <a href={Content.links.studio} className="hb-nav-link" {...newTabProps(Content.links.studio)}>
             {"Studio"}
           </a>
           <Transition.SwitchLink href={n.about} className="hb-nav-link" aria-current={j("about")}>
@@ -399,16 +389,6 @@ Layout = {
           </Transition.SwitchLink>
         </nav>
         <div className="hb-header-end">
-          {"meet" !== e && (
-            <a
-              href={Content.links.meet}
-              className="hb-btn hb-btn-grey hb-header-call"
-              {...newTabProps(Content.links.meet)}
-              {...(p(e) ? bookingProps(Content.links.meet) : {})}
-            >
-              {Content.booking.demo}
-            </a>
-          )}
           <Button href={M.href} className="hb-header-cta">
             {M.label}
           </Button>
@@ -460,7 +440,7 @@ Layout = {
               </a>
             </li>
             <li>
-              <a href="http://localhost:3000/studio" {...newTabProps(Content.links.paper)}>
+              <a href={Content.links.studio} {...newTabProps(Content.links.studio)}>
                 {"Studio"}
               </a>
             </li>
@@ -480,9 +460,9 @@ Layout = {
               </a>
             </li>
             <li>
-              <Transition.SwitchLink href={Content.links.calls} onClick={E} aria-current={j("meet")}>
+              <a href={Content.links.calls} onClick={E} {...newTabProps(Content.links.calls)}>
                 {Content.booking.label}
-              </Transition.SwitchLink>
+              </a>
             </li>
             <li>
               <Transition.SwitchLink href={Content.links.contact} onClick={E} aria-current={j("contact")}>
@@ -496,7 +476,6 @@ Layout = {
             </li>
           </ul>
         </div>
-        {p(e) && <Demo.Dialog />}
       </header>
     );
   },

@@ -416,7 +416,7 @@ Pricing = {
       l = Motion.useMediaQuery(Motion.desktop),
       d = React.useRef(null);
     (Motion.useSmoothScroll(!r && l), Motion.useScrollReveals(d, !r), Motion.useScrollRefresh(d));
-    let b = Hooks.useStartLink(),
+    let b = Hooks.useBookingLink(),
       x = referenceCard,
       [w, N] = React.useState("sandboxes");
     function k(e) {
@@ -434,7 +434,7 @@ Pricing = {
       );
     }, []);
     let P = "sandboxes" === w,
-      C = P && b.href === Content.links.dashboard ? Content.links.sandboxes : b.href,
+      C = b.href,
       [balanceView, setBalanceView] = React.useState("Available");
     return (
       <div className={`hb hb-pr ${FontClasses.geist}`} ref={d}>
@@ -453,15 +453,7 @@ Pricing = {
               </p>
               <div className="hb-pr-cta">
                 <Layout.Btn href={C}>{b.label}</Layout.Btn>
-                {P ? (
-                  <Layout.Btn href={"/guides/cloud-gpu-price-comparison"} tone="grey">
-                    {"Billing guide"}
-                  </Layout.Btn>
-                ) : (
-                  <Layout.Btn to={Content.links.calls} tone="grey">
-                    {Content.booking.label}
-                  </Layout.Btn>
-                )}
+                <Layout.Btn href="/guides/cloud-gpu-price-comparison" tone="grey">Billing guide</Layout.Btn>
               </div>
             </div>
             <div className="hp-price-workbench" aria-label="Training estimator">
@@ -537,9 +529,6 @@ Pricing = {
           </section>
           <Layout.Close title="Start with your data.">
             <Layout.Btn href={C}>{b.label}</Layout.Btn>
-            <Layout.Btn to={Content.links.calls} tone="grey">
-              {Content.booking.label}
-            </Layout.Btn>
           </Layout.Close>
           <Layout.Footer page="pricing" />
         </main>

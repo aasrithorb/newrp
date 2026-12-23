@@ -205,8 +205,8 @@ function p({ call: e }) {
       </h1>
       <p className="hb-meet-lead">{e.description}</p>
       <div className="hypr-booking-action">
-        <p>Send your preferred times and a short description of the task you’d like to discuss.</p>
-        <a className="hb-btn hb-btn-accent" href={e.direct}>Request a time by email</a>
+        <p>Choose a 30-minute slot on our calendar.</p>
+        <Layout.Btn href={e.direct}>{Booking.L.name}</Layout.Btn>
       </div>
       {JSX.jsx(f, {})}
     </section>
@@ -218,28 +218,6 @@ function f() {
       <Icons.Icon name="arrow" size={14} />
       {"All calls"}
     </Transition.SwitchLink>
-  );
-}
-function y({ minutes: e }) {
-  let i = Math.round(e / 5);
-  return (
-    <span className="hb-meet-hour" aria-hidden="true">
-      {Array.from(
-        {
-          length: 12,
-        },
-        (e, a) => (
-          <i
-            key={a}
-            className={a < i ? "is-lit" : void 0}
-            style={{
-              "--i": a,
-              "--o": a < i ? 0.34 + (0.66 * (a + 1)) / i : void 0,
-            }}
-          />
-        ),
-      )}
-    </span>
   );
 }
 function w() {
@@ -254,44 +232,9 @@ function w() {
         </h1>
         <p className="hb-meet-lead">{Booking.x.lead}</p>
       </header>
-      <ul className="hb-meet-calls" aria-label="Calls you can book">
-        {Booking.E.map((e) => (
-          <li key={e.key}>
-            <Transition.SwitchLink href={e.path} className="hb-meet-call">
-              <span className="hb-meet-call-name">{e.name}</span>
-              <span className="hb-meet-call-time">
-                {JSX.jsx(y, {
-                  minutes: e.minutes,
-                })}
-              </span>
-              <span className="hb-meet-call-go">
-                {Booking.x.pick}
-                <span className="hb-meet-call-arrow" aria-hidden="true">
-                  <Icons.Icon name="arrow" size={15} />
-                </span>
-              </span>
-            </Transition.SwitchLink>
-          </li>
-        ))}
-      </ul>
-      <a href={Booking.L.path} className="hb-meet-row" target="_blank" rel="noopener">
-        <span className="hb-meet-row-name">{Booking.L.name}</span>
-        <span className="hb-meet-row-go" aria-hidden="true">
-          <svg
-            viewBox="0 0 16 16"
-            width="15"
-            height="15"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 11 11 5M6 5h5v5" />
-          </svg>
-        </span>
-        <span className="hb-meet-sr">{"(opens in a new tab)"}</span>
-      </a>
+      <div className="hypr-booking-action">
+        <Layout.Btn href={Booking.L.path}>{Booking.L.name}</Layout.Btn>
+      </div>
     </section>
   );
 }

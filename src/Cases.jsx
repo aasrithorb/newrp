@@ -1,12 +1,11 @@
 import { CaseData } from "./CaseData.jsx";
-import { Content } from "./Content.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { FontClasses } from "./FontClasses.jsx";
 import { Layout } from "./Layout.jsx";
 
 export const Cases = {
   default: function CasesPage() {
-    const start = Hooks.useStartLink();
+    const start = Hooks.useBookingLink();
     return <div className={`hb hb-cs hypr-cases ${FontClasses.geist}`}>
       <Layout.Header page="cases" />
       <main className="hb-main" id="content">
@@ -40,7 +39,6 @@ export const Cases = {
         </section>
         <Layout.Close title="Build your first model.">
           <Layout.Btn href={start.href}>{start.label}</Layout.Btn>
-          <Layout.Btn to={Content.links.calls} tone="grey">{Content.booking.label}</Layout.Btn>
         </Layout.Close>
         <Layout.Footer page="cases" />
       </main>

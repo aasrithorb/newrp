@@ -38,6 +38,7 @@ const routes = {
   "/about": About.default,
   "/enterprise": Enterprise.default,
   "/pricing": Pricing.default,
+  "/studio": () => <Guide slug="fluid-vs-modal" />,
   "/cases": Cases.default,
   "/contact": Contact.default,
   "/events": () => <Events.default builtAt={1797766006920} />,

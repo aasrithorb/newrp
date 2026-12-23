@@ -73,7 +73,7 @@ export const Enterprise = {
             <h1 className="hb-h1">{hero.headline}</h1>
             <p>{hero.sub}</p>
             <div className="hb-hero-cta">
-              <Layout.Btn href={Content.links.meet}>{hero.primary}</Layout.Btn>
+              <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
               <Layout.Btn href={Content.links.paper} tone="grey">{hero.secondary}</Layout.Btn>
             </div>
           </div>
@@ -101,7 +101,7 @@ export const Enterprise = {
         </div>
         <EvaluationExample />
         <Layout.Close title={close.title}>
-          <Layout.Btn href={Content.links.meet}>{close.primary}</Layout.Btn>
+          <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
           <Layout.Btn to={Content.links.contact} tone="grey">{close.secondary}</Layout.Btn>
         </Layout.Close>
         <Layout.Footer page="enterprise" />

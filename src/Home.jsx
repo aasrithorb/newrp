@@ -906,7 +906,7 @@ function JobsSection() {
   let e = React.useRef(null),
     t = React.useRef([]),
     n = Hooks.useReducedMotion(),
-    a = Hooks.useStartLink(),
+    a = Hooks.useBookingLink(),
     [i, c] = React.useState(0),
     [h, d] = React.useState(0),
     [u, f] = React.useState(false),
@@ -2178,7 +2178,7 @@ function FeatureCard({ feature: e }) {
   );
 }
 function SandboxesSection() {
-  let e = Hooks.useStartLink();
+  let e = Hooks.useBookingLink();
   return (
     <section className="hb-sbxa" aria-labelledby="hb-sbxa-h">
       <ProductHeader
@@ -2187,10 +2187,7 @@ function SandboxesSection() {
         title="Prepare your data and choose a base model"
         lead="Start with your task and examples. Review dataset quality and model tradeoffs before you approve training."
         specs={ez}
-        primary={{
-          label: FaqContent.sandboxes.cta.primary,
-          href: e.href,
-        }}
+        primary={e}
         docs={{
           label: FaqContent.sandboxes.cta.secondary,
           href: FaqContent.sandboxes.cta.docs,

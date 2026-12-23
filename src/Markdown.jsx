@@ -373,7 +373,7 @@ let d = ["NVIDIA T4"],
     cta: {
       primary: "Start a project",
       secondary: "Read the docs",
-      docs: "http://localhost:3000/docs",
+      docs: Content.links.docs,
     },
   };
 FaqContent = {
