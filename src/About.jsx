@@ -1,5 +1,4 @@
 import * as React from "react";
-import { PixelField } from "./PixelField.jsx";
 import { Content } from "./Content.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -125,9 +124,6 @@ export const About = {
             </div>
           </section>
           <Layout.Footer page="about" />
-          <div className="hb-band-wrap">
-            <PixelField.FooterBand />
-          </div>
         </main>
       </div>
     );

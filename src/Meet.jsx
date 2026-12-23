@@ -204,11 +204,10 @@ function p({ call: e }) {
         {" with the Hyperparameter team"}
       </h1>
       <p className="hb-meet-lead">{e.description}</p>
-      {JSX.jsx(b, {
-        path: e.calendar,
-        title: `${e.name} with the Hyperparameter team: choose a time`,
-        direct: e.direct,
-      })}
+      <div className="hypr-booking-action">
+        <p>Send your preferred times and a short description of the task you’d like to discuss.</p>
+        <a className="hb-btn hb-btn-accent" href={e.direct}>Request a time by email</a>
+      </div>
       {JSX.jsx(f, {})}
     </section>
   );
