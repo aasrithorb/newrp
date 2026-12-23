@@ -87,7 +87,7 @@ export const Enterprise = {
               <dl className="hypr-chapter-specs">{data.specs.map(({ k, v }) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
               {id === "spot" && <Layout.TextLink href="#benchmarks">Explore the evaluation example</Layout.TextLink>}
             </div>
-            <MotionPanel story="enterprise" label={`${data.name} workflow`} steps={stages} />
+            <MotionPanel story="enterprise" label={`${data.name} workflow`} steps={stages} study={false} />
             {id === "spot" && <CapacityPlanner />}
             {(data.features || data.uses) && <ul className="hypr-chapter-notes">
               {(data.features || data.uses).map(({ title, body }) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}

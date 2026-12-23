@@ -1,3 +1,4 @@
+import { MotionStudy, storyStudies } from "./MotionStudy.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Hooks } from "./Hooks.jsx";
 
@@ -17,7 +18,7 @@ const stories = {
 
 const glyphs = ["tiles", "wave", "target"];
 
-export function MotionPanel({ story, label, steps = stories[story], className = "" }) {
+export function MotionPanel({ story, label, steps = stories[story], className = "", study = storyStudies[story] }) {
   const panel = useRef(null);
   const inView = Hooks.useInView(panel, { once: false, threshold: 0.25, rootMargin: "0px" });
   const reduced = Hooks.useReducedMotion();
@@ -40,6 +41,7 @@ export function MotionPanel({ story, label, steps = stories[story], className = 
         {paused ? "Play animation" : "Pause animation"}
       </button>}
     </figcaption>
+    {study && <MotionStudy name={study} />}
     <ol className="hypr-motion-track">
       {steps.map((step, index) => <li key={step}>
         <button type="button" className="hypr-motion-step" aria-pressed={active === index} onClick={() => {

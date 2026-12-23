@@ -25,15 +25,24 @@ function Guide({ slug }) {
     const toolRoot = slot && createRoot(slot);
     const motionRoot = motion && createRoot(motion);
     toolRoot?.render(<GuideTool slug={slug} />);
-    const stories = {
-      "fluid-vs-modal": "studio",
-      "gpu-migration-benchmarks": "evaluation",
-      "move-python-job-between-clouds": "deployment",
-      "cloud-gpu-cli": "deployment",
-      "a100-vs-h100-training-cost": "pricing",
-      "cloud-gpu-price-comparison": "pricing",
+    const previews = {
+      guides: ["guides", "buffer"],
+      "a100-vs-h100-training-cost": ["pricing", "load"],
+      "cloud-gpu-cli": ["deployment", "pulse"],
+      "cloud-gpu-price-comparison": ["pricing", "compare"],
+      "coding-agent-gpu-jobs": ["guides", "trace"],
+      "fluid-vs-modal": ["studio", "trace"],
+      "fluid-vs-runpod": ["deployment", "relay"],
+      "gpu-migration-benchmarks": ["evaluation", "compare"],
+      "l4-vs-l40s-vs-a100": ["guides", "load"],
+      "llm-gpu-memory-calculator": ["guides", "buffer"],
+      "move-python-job-between-clouds": ["deployment", "relay"],
+      "pytorch-cuda-out-of-memory": ["guides", "sweep"],
+      "resume-pytorch-training-checkpoint": ["deployment", "layers"],
+      "spot-gpu-cost-calculator": ["guides", "pulse"],
     };
-    motionRoot?.render(<MotionPanel story={stories[slug] || "guides"} label="Workflow preview" />);
+    const [story, study] = previews[slug] || previews.guides;
+    motionRoot?.render(<MotionPanel story={story} study={study} label="Workflow preview" />);
     return () => queueMicrotask(() => {
       toolRoot?.unmount();
       motionRoot?.unmount();
