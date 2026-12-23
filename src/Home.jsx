@@ -2535,7 +2535,11 @@ Home = {
               <div>
                 <h2 className="hb-h2" id="hypr-home-why-heading">Why Hyperparameter over Claude or GPT?</h2>
                 <p>Claude and GPT are good starting points for exploring a task. When your team needs to do the same job repeatedly and has examples of a good answer, Hyperparameter helps you train and test a smaller model for that job.</p>
-                <p>For example, show it past support tickets and the queues they belong to. Then check whether the trained model routes new tickets correctly before connecting it to your help desk.</p>
+                <ul className="hypr-why-examples">
+                  <li><strong>Manufacturing.</strong> Turn inspection notes into consistent defect records so a quality engineer can see which parts need a closer look.</li>
+                  <li><strong>Energy.</strong> Pull equipment IDs, fault codes, and timestamps from outage reports so operators can verify what failed and when.</li>
+                  <li><strong>Finance.</strong> Match invoice fields against purchase orders and flag mismatches for an analyst to review before payment.</li>
+                </ul>
               </div>
               <ol>
                 <li><strong>Show it what good looks like.</strong> Upload examples and describe the output you want.</li>

@@ -1649,3 +1649,10 @@ html[data-hb-switch=out] .hb-main{pointer-events:none}
 @media (max-width: 720px) {
   .hypr-home-why { grid-template-columns: minmax(0, 1fr); }
 }
+
+.hypr-home-why .hypr-why-examples {
+  margin-top: 18px;
+  display: grid;
+  gap: 9px;
+  padding-inline-start: 1.2em;
+}
