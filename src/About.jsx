@@ -50,7 +50,7 @@ export const About = {
             <div className="hp-about-body" data-reveal={true}>
               <p className="hp-about-lead">{Content.about.research.body}</p>
               <p className="hp-about-proof">{Content.about.research.published}</p>
-              <Layout.Btn href={Content.links.paper}>{Content.about.research.cta}</Layout.Btn>
+              <Layout.Btn href="/cases">{Content.about.research.cta}</Layout.Btn>
             </div>
           </section>
           <section className="hp-about" aria-labelledby="hp-about-funding">
@@ -62,7 +62,7 @@ export const About = {
             <div className="hp-about-body hp-about-backers" data-reveal={true}>
               <p className="hp-about-lead">{Content.about.funding.body}</p>
               <Clouds.LogoGrid
-                label="Backers"
+                label="Public data sources"
                 cols={2}
                 tone="gray"
                 items={Content.about.funding.backers.map((e) => ({

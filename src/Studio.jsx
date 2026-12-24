@@ -23,11 +23,11 @@ const previews = [
     ],
   },
   {
-    label: "Review trace",
-    title: "How the brief was checked",
+    label: "Team review",
+    title: "What an analyst checks",
     lines: [
       ["Read the filing", "Used the supplied excerpt as the source."],
-      ["Check the fields", "Cash flow, net debt, and an open question are present."],
+      ["Check the brief", "Cash flow, net debt, and an open question are present."],
       ["Send for review", "An analyst verifies the figures and checks the time periods."],
     ],
   },
@@ -68,8 +68,8 @@ export function Studio() {
         <header className="hp-studio-hero">
           <div>
             <Layout.Label>Hyperparameter Studio</Layout.Label>
-            <h1 className="hp-h1">Turn your model into something your team can use.</h1>
-            <p>Studio turns a model into a workflow your team can run. Give it a job, define the answer you expect, and preview it on real examples before you roll it out.</p>
+            <h1 className="hp-h1">Give your trained AI an app of its own.</h1>
+            <p>Studio turns the model you trained into a tool people can use. Build a small app for one job, like comparing company filings, and give your team a place to do the work.</p>
             <div className="hp-hero-cta">
               <Layout.Btn href={Content.links.meet}>Book a Studio walkthrough</Layout.Btn>
               <Layout.Btn href="/guides/model-workflows" tone="grey">Read the Studio guide</Layout.Btn>
@@ -78,20 +78,40 @@ export function Studio() {
           <StudioPreview />
         </header>
         <section className="hp-studio-benefits" aria-labelledby="studio-benefits-title">
-          <h2 className="hp-h2" id="studio-benefits-title">What Studio helps you do</h2>
+          <h2 className="hp-h2" id="studio-benefits-title">One app for one job</h2>
           <div className="hp-studio-grid">
             <article>
-              <h3>Turn a repeated task into a workflow</h3>
-              <p>Choose a model, write instructions in plain language, and decide what the result should contain. Use a model your team has already reviewed when the task calls for it.</p>
+              <h3>Describe the tool you need</h3>
+              <p>Tell Studio what someone will bring, what your model should do with it, and what the person should see back.</p>
             </article>
             <article>
-              <h3>See what happened before you save</h3>
-              <p>Preview an example, check whether the answer contains the right fields, and inspect the trace to see where the workflow needs fixing.</p>
+              <h3>Try it with real work</h3>
+              <p>Run an example in the preview. If the answer is incomplete, see where the app got stuck and adjust the instructions before saving.</p>
             </article>
             <article>
-              <h3>Build a browser app around the work</h3>
-              <p>Use the code workbench to build and preview a browser interface with HTML, CSS, and JavaScript. Save and export a revision when it’s ready.</p>
+              <h3>Give it a screen people can use</h3>
+              <p>Build a screen with a place to enter information and see the answer. Preview it in Studio, then save or export your work.</p>
             </article>
+          </div>
+        </section>
+        <section className="hp-feature-detail" aria-labelledby="studio-process-title">
+          <h2 className="hp-h2" id="studio-process-title">What a Studio app looks like</h2>
+          <p>Say your research team reads new filings every week. Give analysts one place to add a filing, get a brief in the team’s format, and see which figures they need to check.</p>
+          <ol className="hp-feature-steps">
+            <li><h3>Use the model you taught</h3><p>Choose the version you tested in Hyperparameter. The app can use the same model and instructions each time, so colleagues don’t have to write a fresh prompt.</p></li>
+            <li><h3>Decide what analysts should see</h3><p>After someone adds a filing, show changes in cash flow and debt, followed by questions to investigate. Use the same layout every time so it’s easy to scan.</p></li>
+            <li><h3>Try a filing with a missing figure</h3><p>Preview how the app handles a missing figure or an unusual date. Show the gap clearly so an analyst can look it up before relying on the brief.</p></li>
+            <li><h3>Save the version you want to keep</h3><p>Save the steps and instructions so your team can run them again. If you build a custom screen, you can also export the saved app.</p></li>
+          </ol>
+        </section>
+        <section className="hp-feature-detail hp-studio-fit" aria-labelledby="studio-fit-title">
+          <h2 className="hp-h2" id="studio-fit-title">What else you could build</h2>
+          <p>If you’ve used Replit or Emergent, the idea is familiar. Describe a tool, try it, and improve it. In Studio, you can give that tool the model you already taught your way of working.</p>
+          <div className="hp-feature-steps">
+            <div><h3>Investment research</h3><p>Compare two filings in a short brief and flag questions the analyst should follow up on.</p></div>
+            <div><h3>Manufacturing quality</h3><p>Give quality engineers a checklist that shows which measurements are over the limit and which ones still need checking.</p></div>
+            <div><h3>Utility operations</h3><p>Give the next shift a timeline of an outage and mark when two logs disagree about what happened.</p></div>
+            <div><h3>What you pay for</h3><p>There’s no separate Studio subscription to build around your trained model. You may still pay to train it, run it when people use the app, or host the app elsewhere.</p><a href="/pricing">See how costs work</a></div>
           </div>
         </section>
         <Layout.Close title="Bring a workflow your team repeats.">

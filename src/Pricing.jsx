@@ -1,61 +1,18 @@
+import { CloudStack } from "./CloudStack.jsx";
 import { ComputeComparison } from "./ComputeComparison.jsx";
 import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
-import * as JSX from "react/jsx-runtime";
 import * as React from "react";
-import { IconFactory } from "./IconFactory.jsx";
 import { Rates } from "./Rates.jsx";
-import { Content } from "./Content.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { FontClasses } from "./FontClasses.jsx";
 import * as Links from "./router.jsx";
 import { Layout } from "./Layout.jsx";
 export let Pricing;
-let a = IconFactory.f("box", [
-    [
-      "path",
-      {
-        d: "M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z",
-        key: "hh9hay",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "m3.3 7 8.7 5 8.7-5",
-        key: "g66t2b",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M12 22V12",
-        key: "d0xqtd",
-      },
-    ],
-  ]),
-  n = IconFactory.f("circle-play", [
-    [
-      "path",
-      {
-        d: "M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z",
-        key: "kmsa83",
-      },
-    ],
-    [
-      "circle",
-      {
-        cx: "12",
-        cy: "12",
-        r: "10",
-        key: "1mglay",
-      },
-    ],
-  ]);
 const referenceCard = {
   version: 1, minimumMinutes: 0, cpus: [],
   gpus: gpuReferenceRates,
 };
-function y({ card: e }) {
+function TrainingCostTable({ card: e }) {
   return (
     <section className="hp-pr-examples" id="gpu-costs" aria-labelledby="gpu-costs-heading">
       <div className="hp-pr-head">
@@ -127,17 +84,6 @@ function y({ card: e }) {
         </Links.default>
       </p>
     </section>
-  );
-}
-function g({ parts: e }) {
-  return (
-    <JSX.Fragment>
-      {e.map((e, r) => (
-        <React.Fragment key={r}>
-          {"string" == typeof e ? e : <span className="hp-pr-keep">{e.keep}</span>}
-        </React.Fragment>
-      ))}
-    </JSX.Fragment>
   );
 }
 let w = [
@@ -369,148 +315,84 @@ function E({ card: e, hidden: r }) {
     </div>
   );
 }
-function R({ id: e, name: t, toggle: r, price: a, lead: n, action: i, label: l, items: o }) {
+
+function CostPlanning({ planner }) {
+  const [view, setView] = React.useState("sandboxes");
+
+  React.useEffect(() => {
+    function openFromLink() {
+      const id = window.location.hash.slice(1);
+      if (["cost-planning", "sandboxes", "jobs", "gpu-costs", "provider-comparison"].includes(id)) {
+        planner.current.open = true;
+        if (id === "jobs" || id === "sandboxes") setView(id);
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+      }
+    }
+    openFromLink();
+    window.addEventListener("hashchange", openFromLink);
+    return () => window.removeEventListener("hashchange", openFromLink);
+  }, [planner]);
+
+  const quick = view === "sandboxes";
   return (
-    <article className="hp-pr-plan" aria-labelledby={`hp-pr-${e}`}>
-      <div className="hp-pr-plan-top">
-        <h3 className="hp-pr-name" id={`hp-pr-${e}`}>
-          {t}
-        </h3>
-        {r}
+    <details className="hp-cost-planning" id="cost-planning" ref={planner}>
+      <summary><span>Training cost tools</span><span className="hp-cost-action" aria-hidden="true" /></summary>
+      <p>Training usually rents time on a computer with a GPU, a chip built for this kind of work. Use the tools below to see how the cost changes with the machine and the time you use it.</p>
+      <div className="hp-price-workbench" aria-label="Training estimator">
+        <div className="hp-pr-seg hp-pr-products" role="group" aria-label="Training estimate views">
+          <button id="sandboxes" type="button" aria-pressed={quick} onClick={() => setView("sandboxes")}>
+            Quick estimate
+          </button>
+          <button id="jobs" type="button" aria-pressed={!quick} onClick={() => setView("jobs")}>
+            GPU rates
+          </button>
+        </div>
+        <div className="hp-pr-rates" hidden={!quick}><A /></div>
+        <E card={referenceCard} hidden={quick} />
       </div>
-      <div className="hp-pr-price">{a}</div>
-      <p className="hp-pr-plan-lead">{n}</p>
-      <div className="hp-pr-action">{i}</div>
-      <p className="hp-pr-includes">{l}</p>
-      <ul className="hp-pr-list">
-        {o.map((e) => (
-          <li key={e}>
-            <strong>{e}</strong>
-            
-          </li>
-        ))}
-      </ul>
-    </article>
+      <TrainingCostTable card={referenceCard} />
+      <ComputeComparison />
+    </details>
   );
 }
+
 Pricing = {
-  default: function () {
-    let e,
-      d = React.useRef(null);
-    let b = Hooks.useBookingLink(),
-      x = referenceCard,
-      [w, N] = React.useState("sandboxes");
-    function k(e) {
-      (N(e), window.history.replaceState(window.history.state, "", `#${e}`));
-    }
-    React.useLayoutEffect(() => {
-      let e = () => {
-        let e = window.location.hash;
-        ("#jobs" === e && N("jobs"), ("#sandboxes" !== e && e) || N("sandboxes"));
-      };
-      return (
-        e(),
-        window.addEventListener("hashchange", e),
-        () => window.removeEventListener("hashchange", e)
-      );
-    }, []);
-    let P = "sandboxes" === w,
-      C = b.href,
-      [balanceView, setBalanceView] = React.useState("Available");
+  default: function PricingPage() {
+    const booking = Hooks.useBookingLink();
+    const planner = React.useRef(null);
     return (
-      <div className={`hp hp-pr ${FontClasses.geist}`} ref={d}>
+      <div className={`hp hp-pr ${FontClasses.geist}`}>
         <Layout.Header page="pricing" />
         <main className="hp-main" id="content">
-          <section className="hp-pr-hero" aria-labelledby="hp-pr-h1">
-            <div className="hp-pr-intro">
-              <h1 className="hp-h1" id="hp-pr-h1">
-                {"Estimate your "}
-                <span>{P ? "training budget" : "GPU cost"}</span>
-              </h1>
-              <p className="hp-pr-lead">
-                {P
-                  ? "Try a small training estimate. Change how long you spend teaching the model and how long you spend testing it to see the total."
-                  : "Compare what each rented chip costs per hour. The machine needs enough memory for the work, and the price of a run also depends on how long it takes."}
-              </p>
-              <div className="hp-pr-cta">
-                <Layout.Btn href={C}>{b.label}</Layout.Btn>
-                <Layout.Btn href="#provider-comparison" tone="grey">Compare providers</Layout.Btn>
+          <header className="hp-feature-hero">
+            <div>
+              <Layout.Label>Pricing</Layout.Label>
+              <h1 className="hp-h1">Know what you’ll pay for.</h1>
+              <p>See the estimated cost before you approve training. When you build in Studio around a model you’ve trained, there’s no separate app-builder subscription.</p>
+              <div className="hp-hero-cta">
+                <Layout.Btn href={booking.href}>{booking.label}</Layout.Btn>
+                <a className="hp-btn hp-btn-grey" href="#cost-planning" onClick={() => { planner.current.open = true; }}>Estimate training cost</a>
               </div>
             </div>
-            <div className="hp-price-workbench" aria-label="Training estimator">
-              <div className="hp-pr-seg hp-pr-products" role="group" aria-label="Product pricing">
-                <button type="button" id="sandboxes" aria-pressed={P} onClick={() => k("sandboxes")}>
-                  {JSX.jsx(a, {
-                    size: 17,
-                    strokeWidth: 1.7,
-                    "aria-hidden": "true",
-                  })}
-                  {"Quick estimate"}
-                </button>
-                <button type="button" id="jobs" aria-pressed={!P} onClick={() => k("jobs")}>
-                  {JSX.jsx(n, {
-                    size: 17,
-                    strokeWidth: 1.7,
-                    "aria-hidden": "true",
-                  })}
-                  {"GPU rates"}
-                </button>
-              </div>
-            <div className="hp-pr-rates" hidden={!P}>
-              <A />
+            <aside className="hp-feature-example">
+              <h2>What happens to your training credit?</h2>
+              <p>When you approve a paid run, we set aside part of your workspace credit. After the run, you can see what it actually cost. Any unused amount goes back to your balance.</p>
+            </aside>
+          </header>
+          <section className="hp-feature-detail" aria-labelledby="product-costs-title">
+            <h2 className="hp-h2" id="product-costs-title">What can cost money?</h2>
+            <div className="hp-feature-steps">
+              <div><h3>Teaching your model</h3><p>Training uses rented computer time. The estimate depends on the machine and how long it runs.</p></div>
+              <div><h3>Running your model</h3><p>When people use your app, it can send requests to your trained model. Hosted model usage can be billed separately. The cost depends on the model and how much you use it.</p></div>
+              <div><h3>Building in Studio</h3><p>Use the model you’ve already trained without a separate app-builder subscription. You can try the workflow, save it, and export a browser app you’ve built.</p></div>
+              <div><h3>Hosting your app elsewhere</h3><p>If you use an external service to host your app or store files, check what it charges separately.</p></div>
             </div>
-            <E card={x} hidden={P} />
-            </div>
-            <dl className="hp-pr-facts" aria-label="Workspace billing">
-              <div><dt>Fund</dt><dd>Choose the active workspace and follow its payment instructions. Credit is posted after payment verification.</dd></div>
-              <div><dt>Approve</dt><dd>Inspect the package, execution target and estimate. Paid training needs enough available credit for the required hold.</dd></div>
-              <div><dt>Settle</dt><dd>Review the final charge in Billing. Unused credit from the hold returns to the workspace balance.</dd></div>
-            </dl>
+            <a href="/legal/billing-refunds">Read the billing and refunds policy</a>
           </section>
-          {JSX.jsx(y, {
-            card: x,
-          })}
-          <ComputeComparison />
-          <section className="hp-pr-plans" id="plans" aria-labelledby="hp-pr-plans-h">
-            <div className="hp-pr-head" data-reveal={true}>
-              <Layout.Label>Workspace billing</Layout.Label>
-              <h2 className="hp-h2" id="hp-pr-plans-h">Follow your training budget</h2>
-              <p className="hp-sec-intro">Trace a paid run from the first estimate to the settled charge.</p>
-            </div>
-            <div className="hp-pr-grid" data-reveal={true}>
-              <R id="prepare" name="Plan" price={<p className="hp-pr-figure">Estimate</p>} lead="Review the inputs before committing credit." action={<Layout.Btn to="/guides/a100-vs-h100-training-cost">Review training</Layout.Btn>} label="Check" items={["Execution provider","Training configuration","Expected runtime"]}/>
-              <R id="fund" name="Fund" toggle={<div className="hp-pr-interval" role="group" aria-label="Workspace balance">{["Available","Held"].map(label=><button key={label} type="button" aria-pressed={balanceView===label} onClick={()=>setBalanceView(label)}>{label}</button>)}</div>}
-                price={<p className="hp-pr-figure">{balanceView==="Held" ? "Reserved" : "Prepaid"}</p>}
-                lead={balanceView==="Held" ? "An approved run reserves part of the balance until the charge settles." : "Verified funds become available to projects in the active workspace."} action={<Layout.Btn href="/guides/cloud-gpu-price-comparison" tone="grey">Read the billing guide</Layout.Btn>} label="Review" items={["Payment instructions","Verified funding","Available balance"]}/>
-              <R id="settle" name="Reconcile" price={<p className="hp-pr-figure">Settle</p>} lead="Inspect the billing activity when the run ends." action={<Layout.Btn to="/contact" tone="grey">Ask a question</Layout.Btn>} label="Inspect" items={["Run hold","Final charge","Released credit"]}/>
-            </div>
-          </section>
-          <section className="hp-pr-faq" aria-labelledby="hp-pr-faq-h">
-            <div className="hp-pr-head" data-reveal={true}>
-              <h2 className="hp-h2" id="hp-pr-faq-h">
-                {"Questions"}
-              </h2>
-            </div>
-            <dl className="hp-pr-qs" data-reveal={true}>
-              {[
-                ["What does the calculator estimate?", ["GPU time at the displayed reference rate. The training package contains the estimate for the configured provider and recipe."]],
-                ["Who can approve a run?", ["Workspace permissions govern approvals. Review the exact package and budget before approving paid execution."]],
-                ["Where does unused credit go?", ["When the charge settles, unused credit from the approved hold returns to the workspace balance."]],
-                ["Can I test locally?", ["A configured local CPU runtime can support development without cloud GPU charges."]],
-              ].map(([e,t]) => (
-                <div key={e}>
-                  <dt>{e}</dt>
-                  <dd>
-                    {JSX.jsx(g, {
-                      parts: t,
-                    })}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-          <Layout.Close title="Start with your data.">
-            <Layout.Btn href={C}>{b.label}</Layout.Btn>
+          <CostPlanning planner={planner} />
+          <CloudStack />
+          <Layout.Close title="Talk through the cost of your project.">
+            <Layout.Btn href={booking.href}>{booking.label}</Layout.Btn>
           </Layout.Close>
           <Layout.Footer page="pricing" />
         </main>
@@ -518,4 +400,3 @@ Pricing = {
     );
   },
 };
-

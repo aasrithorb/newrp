@@ -4,20 +4,15 @@ import { createPortal } from "react-dom";
 const tour = (anchor, title, explanation, steps, theme = "process") => ({ anchor, title, explanation, steps, theme });
 
 const pages = {
-  "/pricing": tour(".hp-pr-hero", "What are you paying for?", "A GPU is the part of a rented computer that does most of the model training. Start with a small example and see how a longer run or a second run changes the bill.", [
-    ["Pick a machine", "How much fits", "More memory makes room for bigger models and examples."],
-    ["Estimate the time", "1 GPU × 1 hour", "This is one hour of work on one rented chip."],
-    ["Check the price", "1 hour × $0.59 = $0.59", "This example uses the T4 reference rate and excludes other fees."],
-  ], "budget"),
-  "/enterprise": tour(".hypr-enterprise-intro", "See what your team would approve", "A plant quality team can turn inspection notes into defect records with a review at each step. The project keeps the evidence with the decision.", [
-    ["Data", "Inspection logs, version 3", "Check who supplied the examples and which production batches are reserved for testing."],
-    ["Training", "Recipe and budget reviewed", "Check the model, the settings, and the proposed spend before a run."],
-    ["Release", "Approved model version", "Check missed critical defects against a baseline before connecting the endpoint."],
+  "/enterprise": tour(".hypr-enterprise-intro", "See how a factory team could use it", "A quality team prepares examples of past inspections, teaches a model what to flag, and checks how it handles a new batch.", [
+    ["Data", "Reviewed inspection reports", "Choose reports the quality team has checked. Save a few from a different batch for the test."],
+    ["Training", "Ready to teach the model", "Review what to teach and what the training run will cost."],
+    ["Release", "Ready for the team to try", "See which flags the model gets right and which it misses before using it on the shop floor."],
   ], "evidence"),
-  "/cases": tour(".hypr-cases-intro", "Follow a real-world example", "Inspection notes can hide important numbers in free text. The task is to return fields a quality engineer can check against the source.", [
+  "/cases": tour(".hypr-cases-intro", "Follow a real-world example", "See how an inspection note could become a short finding a quality engineer can check against the report.", [
     ["Input", "Part V217 · bore +0.18 mm", "Start with what the inspector actually wrote."],
-    ["Output", "Part V217 · defect DIM-07", "Teach the format and preserve the unit. Leave missing fields blank."],
-    ["Check", "Test on a different batch", "Measure missing or wrong fields, including critical defects."],
+    ["Output", "Part V217 · defect DIM-07", "Keep the measurement and its unit. If a number is missing, say so."],
+    ["Check", "Test on a different batch", "Check which findings the model gets right and whether it misses any serious defects."],
   ], "record"),
   "/about": tour(".hp-split.is-flowtop", "What Hyperparameter helps you do", "Bring one task that your team repeats. Use your own examples to define a good answer, then test whether a smaller model can deliver it consistently.", [
     ["Define", "One repeatable task", "Describe what goes in and what a useful answer looks like."],
@@ -26,7 +21,7 @@ const pages = {
   ]),
   "/contact": tour(".hp-meet-who", "What to tell us", "You can start with one example of the work you want to improve. There’s no need to know how much compute it takes.", [
     ["Task", "Read a maintenance report", "Tell us what someone does with that report today."],
-    ["Example", "Asset ID · fault · time", "Show what the result should contain. Use a sample you can share."],
+    ["Example", "Which pump stopped and when?", "Show what the result should contain. Use a sample you can share."],
     ["Outcome", "Fewer manual checks", "Tell us what you would measure to decide whether it helped."],
   ], "record"),
   "/events": tour(".hp-ev-page", "Get a walkthrough", "Public dates appear on this page. If you want to see how a workflow could work for your team, you can book a separate call.", [

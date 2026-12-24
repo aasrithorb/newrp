@@ -68,28 +68,18 @@ function ProductIcon({ id: e, size: r = 20 }) {
     </svg>
   );
 }
-function useActiveProduct(e, t) {
-  let [i, n] = React.useState(null);
-  return (
-    React.useEffect(() => {
-      if (!e || !t) return;
-      let r = () => n(Content.solutions.items.find((e) => e.href === `/${window.location.hash}`)?.id ?? null);
-      return (
-        r(),
-        window.addEventListener("hashchange", r),
-        () => window.removeEventListener("hashchange", r)
-      );
-    }, [e, t]),
-    e ? i : null
-  );
-}
-function ProductLink({ item: e, onClick: r, className: i, here: n }) {
+const solutionPages = [
+  ...Content.solutions.items,
+  { id: "deployment", name: "Run Your Model", line: "Use your trained model in an app", page: "/deployment" },
+];
+
+function ProductLink({ item: e, onClick: r, className: i }) {
   return (
     <Transition.SwitchLink
-      href={e.href}
+      href={e.page}
       className={i}
       onClick={r}
-      aria-current={n === e.id ? "true" : void 0}
+      aria-current={Links.pathname() === e.page ? "page" : undefined}
     >
       <span className="hp-sol-tile" aria-hidden="true">
         <ProductIcon id={e.id} />
@@ -101,9 +91,8 @@ function ProductLink({ item: e, onClick: r, className: i, here: n }) {
     </Transition.SwitchLink>
   );
 }
-function SolutionsMenu({ home: e }) {
+function SolutionsMenu() {
   let [i, n] = React.useState(false),
-    o = useActiveProduct(e, i),
     a = React.useRef("click"),
     c = React.useRef(null),
     u = React.useRef(null),
@@ -174,9 +163,9 @@ function SolutionsMenu({ home: e }) {
         </button>
         <div ref={h} id={`${p}-panel`} className="hp-sol-panel" hidden={!i}>
           <ul>
-            {Content.solutions.items.map((e) => (
+            {solutionPages.map((e) => (
               <li key={e.id}>
-                <ProductLink item={e} className="hp-sol-item" onClick={m} here={o} />
+                <ProductLink item={e} className="hp-sol-item" onClick={m} />
               </li>
             ))}
           </ul>
@@ -359,7 +348,6 @@ Layout = {
         );
       }, [w]));
     let M = Hooks.useBookingLink(),
-      P = useActiveProduct("compute" === e, w),
       E = () => x(false),
       j = (t) => (e === t ? "page" : void 0);
     return (
@@ -371,7 +359,7 @@ Layout = {
           <Brand.Wordmark size={19} className="hp-logo-word" />
         </Transition.SwitchLink>
         <nav className="hp-nav" aria-label="Main">
-          <SolutionsMenu home={"compute" === e} />
+          <SolutionsMenu />
           <Transition.SwitchLink href={n.pricing} className="hp-nav-link" aria-current={j("pricing")}>
             {"Pricing"}
           </Transition.SwitchLink>
@@ -412,9 +400,9 @@ Layout = {
             {Content.solutions.label}
           </p>
           <ul className="hp-menu-sol" aria-labelledby={`${C}-sol`}>
-            {Content.solutions.items.map((e) => (
+            {solutionPages.map((e) => (
               <li key={e.id}>
-                <ProductLink item={e} className="hp-sol-item" onClick={E} here={P} />
+                <ProductLink item={e} className="hp-sol-item" onClick={E} />
               </li>
             ))}
           </ul>

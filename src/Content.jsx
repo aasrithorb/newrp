@@ -34,14 +34,16 @@ let links = {
       {
         id: "sandboxes",
         name: "Data & Models",
-        line: "Prepare examples and choose a base model",
+        line: "Show the model examples of good work",
         href: "/#sandboxes",
+        page: "/data-hub",
       },
       {
         id: "jobs",
-        name: "Training & Studio",
-        line: "Fine-tune, evaluate and deploy your models",
+        name: "Training & Testing",
+        line: "Teach a model and compare its answers",
         href: "/#jobs",
+        page: "/training",
       },
     ],
   },
@@ -56,7 +58,7 @@ let links = {
       copied: "Copied",
       next: "Copied. Paste it into the Hyperparameter project assistant.",
     },
-    works: ["Classification", "Extraction", "Summarization", "QA"],
+    works: ["Sort reports", "Find key details", "Write summaries", "Answer questions"],
     body: "Paste this line into your coding agent. Sign in and approve the clouds you want to connect. Start a new session to load the tools. Setup runs no jobs.",
     extras: [
       {
@@ -80,17 +82,17 @@ let links = {
   about = {
   "hero": {
     "headline": "Build your model with Hyperparameter",
-    "lead": "You know what a good answer looks like. Give Hyperparameter a few examples and a goal, then see how closely a fine-tuned model can match them."
+    "lead": "Your team knows its work best. Hyperparameter helps you teach an AI with your own examples, see how it performs, and turn it into a tool people can use."
   },
   "research": {
-    "title": "Start with a decision",
-    "body": "What should the model return when a plant incident report contains two equipment identifiers and no confirmed fault code? Define the output and give your reviewers examples of the boundary.",
-    "published": "A held-out set lets you check whether the tuned model makes that decision more reliably than its base model.",
-    "cta": "Explore the guides"
+    "title": "Start with a job your team does often",
+    "body": "Think of a plant operator handing over a shift. They need to know what broke, what was fixed, and what the next team should check. Show the model what a clear handover looks like.",
+    "published": "Save some reports for later and try both models on those. See which one gives the next shift a clearer picture.",
+    "cta": "See practical examples"
   },
   "funding": {
-    "title": "Bring your own evidence",
-    "body": "Upload examples or choose a public dataset. Data Hub records the source revision and lets you review the license, file and sample before training.",
+    "title": "Bring examples you trust",
+    "body": "Bring past work your team has checked, or look for public examples you have permission to use.",
     "backers": [
       {
         "name": "Hugging Face",
@@ -106,9 +108,9 @@ let links = {
     "title": "Inside a project",
     "people": [
       {
-        "name": "Choose your source",
+        "name": "Pick examples",
         "role": "Project workflow",
-        "bio": "Upload a file or import a supported public dataset. Select the training source when the project contains several files.",
+        "bio": "Choose which examples show the model how your team does the job.",
         "links": [
           [
             "View guide",
@@ -117,9 +119,9 @@ let links = {
         ]
       },
       {
-        "name": "Inspect the package",
+        "name": "Review what you’ll teach",
         "role": "Project workflow",
-        "bio": "Review the training specification, generated scripts, configuration, pinned dependencies and estimates. Changes to reviewed inputs can require a new approval.",
+        "bio": "See which model you’ll train and what you’ll teach it. Check what it will cost before approving a run.",
         "links": [
           [
             "View guide",
@@ -128,9 +130,9 @@ let links = {
         ]
       },
       {
-        "name": "Choose evaluation inputs",
+        "name": "See how it handles new work",
         "role": "Project workflow",
-        "bio": "Use a held-out split or review a proposed benchmark suite. An overlap check can block evaluation when the test data is too similar to training data.",
+        "bio": "Give it examples it hasn’t seen and compare the answers with the way you do things today.",
         "links": [
           [
             "View guide",
@@ -144,10 +146,10 @@ let links = {
     "label": "What you can build",
     "items": [
       {
-        "name": "Incident report extraction"
+        "name": "Incident reviews"
       },
       {
-        "name": "Field extraction"
+        "name": "Filing comparisons"
       },
       {
         "name": "Internal summaries"
@@ -156,13 +158,14 @@ let links = {
   }
 },
   footer = {
-    line: "A workspace for training and evaluating task-specific models.",
+    line: "Teach an AI your way of working. Build an app around it.",
     columns: [
       {
         title: "Product",
         links: [
           ["Hyperparameter", "/"],
-          ...solutions.items.map((e) => [e.name, e.href]),
+          ...solutions.items.map((e) => [e.name, e.page]),
+          ["Run Your Model", "/deployment"],
           ["Enterprise", "/enterprise"],
           ["Pricing", "/pricing"],
           ["Case studies", "/cases"],
@@ -183,7 +186,7 @@ let links = {
         title: "For agents",
         links: [
           ["Project brief", "/guides/coding-agent-gpu-jobs"],
-          ["Data Hub", "/guides/llm-gpu-memory-calculator"],
+          ["Data Hub", "/data-hub"],
           ["Model registry", "/guides/l4-vs-l40s-vs-a100"],
         ],
       },
@@ -206,7 +209,7 @@ let links = {
   },
   contact = {
   "headline": "Talk to Hyperparameter",
-  "lead": "Tell us what goes into your model and what you need to get back.",
+  "lead": "Tell us what your team does today and where you want AI to help.",
   "email": {
     "kind": "Email",
     "address": contactEmail,
@@ -228,7 +231,7 @@ let links = {
     },
     {
       "name": "Pricing",
-      "line": "Estimate a training run",
+      "line": "See what you pay for",
       "href": "/pricing"
     },
     {
@@ -277,7 +280,7 @@ let links = {
     "href": "/guides/spot-gpu-cost-calculator"
   }
 ] },
-    jobs: { name: "Training & Studio", items: [
+    jobs: { name: "Training & Testing", items: [
   {
     "q": "Do I need to write the training script?",
     "a": "Hyperparameter generates a package from the reviewed training specification, with scripts, configuration and pinned dependencies. Review the package before approving execution.",
@@ -334,7 +337,7 @@ Content = {
       lead: "For enterprises in any industry. Bring your data and define the task. We help you choose a model, train it on your examples, and check the results before it goes live.",
     },
     jobs: {
-      title: "Training & Studio",
+      title: "Training & Testing",
       sub: "From a training package to a deployed model",
       lead: "Approve the training recipe, compare results with the base model, and deploy an eligible version to a project endpoint.",
     },

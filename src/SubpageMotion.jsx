@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 const treatments = [
-  [".hypr-enterprise-reasons li, .hypr-chapter, .hp-about-body, .hp-ev-sec", "rise"],
+  [".hypr-enterprise-reasons li, .hypr-chapter, .hp-about-body, .hp-ev-sec, .hp-feature-example, .hp-feature-steps > li, .hp-feature-steps > div", "rise"],
   [".hp-case-image", "wipe"],
   [".hp-pr-card, .hypr-booking-action, .hp-meet-call, .hp-score-meter", "trace"],
   [".hp-guide-body h2, .hp-library-group h2, .hp-legal h2", "underline"],

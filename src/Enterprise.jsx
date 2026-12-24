@@ -1,45 +1,44 @@
-import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
+import { CloudStack } from "./CloudStack.jsx";
 import { useState } from "react";
-import { Benchmarks } from "./Markdown.jsx";
 import { Content } from "./Content.jsx";
 import { FontClasses } from "./FontClasses.jsx";
 import { Layout } from "./Layout.jsx";
 
 const sections = [
-  { id: "spot", data: Benchmarks.f.spot, check: "Can a reviewer trace the data back to its source?", detail: "Keep the dataset version and measured profile with the project. Check missing fields, duplicate rows, and conflicting labels before approving the split." },
-  { id: "sandboxes", data: Benchmarks.f.sandboxes, check: "Does the package match what the team approved?", detail: "Compare the base model revision, scripts, settings, and budget against the current proposal. If an artifact changes, review the new version before authorizing the next step." },
-  { id: "cloud", data: Benchmarks.f.cloud, check: "Is this the exact version we want to serve?", detail: "Check the registered adapter and its measured evaluation. Test representative requests in the playground before integrating the project endpoint." },
+  {
+    id: "spot", name: "Choose the work", title: "Start with a job your team knows well.",
+    lead: "Choose a job you do often and bring examples of work you’d be happy to hand over. A factory team might start with a daily review of inspection reports.",
+    check: "Who knows what a good answer looks like?",
+    detail: "Ask the people who do the work to pick useful examples and point out mistakes that would need a second look.",
+    link: ["/data-hub", "Explore Data & Models"],
+  },
+  {
+    id: "sandboxes", name: "Compare the results", title: "See how it does before committing.",
+    lead: "Try your current process and the trained model on the same new examples. Compare the mistakes, the time a person spends checking the work, and the cost to run it.",
+    check: "What would make you keep using it?",
+    detail: "Decide what would count as a win upfront. An improvement on routine reports matters more if the model also handles the rare, serious cases.",
+    link: ["/training", "Explore training and testing"],
+  },
+  {
+    id: "cloud", name: "Put it to work", title: "Give your team a tool they can use.",
+    lead: "Use the model your team approved in Studio or connect it to an existing app. Keep a record of the version you chose and the examples that helped you decide.",
+    check: "What should people verify themselves?",
+    detail: "Make it clear when the app needs a human decision. A quality engineer can review the model’s findings before signing off on a batch.",
+    link: ["/studio", "Explore Studio"],
+  },
 ];
 
 const reasons = [
-  ["Keep a review trail", "See which examples, model version, and training package a decision applies to. Reviewers can inspect the same artifacts as the people building the model."],
-  ["Approve spend before a paid run", "Inspect the provider and estimate, and check that the workspace has credit for the hold. Billing records the final charge and releases the unused portion of the hold."],
-  ["Measure the job you need done", "Compare the base and tuned models on the same held-out examples. Inspect disagreements and check the failures that would matter in production."],
-  ["Release a version you can identify", "Register the adapter that passed review, test the eligible deployment with realistic inputs, and use the project endpoint from your application."],
+  ["Teach it your standards", "Use examples your own team has checked. Show how you write a report, which details matter, and what to do when the answer is unclear."],
+  ["Keep your team in charge", "Decide who can review the data, approve paid training, and choose the model version people use."],
+  ["See whether it’s worth switching", "Check the trained model against the way you work today. Look for better answers, less time spent checking work, or lower cost on the same job."],
+  ["Build around what works", "Turn the model into a focused app with Studio, or use it in a tool that’s already part of the day."],
 ];
 
-function CapacityPlanner() {
-  const [gpu, setGpu] = useState(1);
-  const [hours, setHours] = useState(12);
-  const [rate, setRate] = useState(gpuReferenceRates[0].usdPerHour);
-  return <section className="hypr-capacity" aria-labelledby="capacity-title">
-    <div>
-      <h3 id="capacity-title">Plan a training budget</h3>
-      <p>Multiply GPU count by the hours each GPU runs and the hourly rate. For example, two GPUs running six hours each at $0.59 per hour cost an estimated $7.08.</p>
-    </div>
-    <div className="hypr-capacity-controls">
-      <label>GPU count<input type="number" min="0" step="1" value={gpu} onChange={e => setGpu(Math.max(0, Math.trunc(Number(e.target.value))))}/></label>
-      <label>Hours per GPU<input type="number" min="0" step="0.25" value={hours} onChange={e => setHours(Math.max(0, Number(e.target.value)))}/></label>
-      <label>Rate per hour (USD)<input type="number" min="0" step="0.01" value={rate} onChange={e => setRate(Math.max(0, Number(e.target.value)))}/></label>
-      <output aria-live="polite"><strong>{estimateGpuCost(gpu * hours, rate)}</strong><span>Estimated total</span></output>
-    </div>
-  </section>;
-}
-
 const comparisons = [
-  { name: "Inspection defect labeling", before: 78, after: 86 },
-  { name: "Field extraction", before: 72, after: 84 },
-  { name: "Report summaries", before: 81, after: 85 },
+  { name: "Reading inspection reports", before: 78, after: 86 },
+  { name: "Comparing company filings", before: 72, after: 84 },
+  { name: "Summarizing outage notes", before: 81, after: 85 },
 ];
 
 function EvaluationExample() {
@@ -47,14 +46,14 @@ function EvaluationExample() {
   const values = comparisons[selected];
   return <section id="benchmarks" className="hypr-evaluation" aria-labelledby="evaluation-title">
     <div>
-      <h2 className="hp-h2" id="evaluation-title">Read a paired comparison</h2>
-      <p>Each fictional example has 100 held-out inputs. The score is the share that pass the same task-specific check. The difference is shown in percentage points.</p>
+      <h2 className="hp-h2" id="evaluation-title">Try a model comparison</h2>
+      <p>These are made-up examples. Both models get the same 100 cases. Compare how many each gets right.</p>
       <label>Example task <select value={selected} onChange={e => setSelected(Number(e.target.value))}>
         {comparisons.map((item, index) => <option key={item.name} value={index}>{item.name}</option>)}
       </select></label>
     </div>
     <dl className="hypr-evaluation-scores" aria-live="polite" key={selected}>
-      <div><dt>Baseline</dt><dd>{values.before}%</dd><span className="hp-score-meter" aria-hidden="true" style={{ "--score": values.before / 100 }} /></div>
+      <div><dt>Starting model</dt><dd>{values.before}%</dd><span className="hp-score-meter" aria-hidden="true" style={{ "--score": values.before / 100 }} /></div>
       <div><dt>Fine-tuned</dt><dd>{values.after}%</dd><span className="hp-score-meter" aria-hidden="true" style={{ "--score": values.after / 100 }} /></div>
       <div><dt>Difference</dt><dd>+{values.after - values.before} pts</dd></div>
     </dl>
@@ -63,35 +62,34 @@ function EvaluationExample() {
 
 export const Enterprise = {
   default: function EnterprisePage() {
-    const { hero, close } = Benchmarks.f;
     return <div className={`hp hypr-enterprise ${FontClasses.geist}`}>
       <Layout.Header page="enterprise" />
       <main className="hp-main" id="content">
         <header className="hypr-enterprise-intro">
           <div>
             <Layout.Label>Hyperparameter for teams</Layout.Label>
-            <h1 className="hp-h1">{hero.headline}</h1>
-            <p>{hero.sub}</p>
+            <h1 className="hp-h1">Build AI around the work your business knows best.</h1>
+            <p>Hyperparameter helps teams in any industry teach a model from their own examples, test whether it improves the work, and put it into a tool people can use.</p>
             <div className="hp-hero-cta">
               <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
-              <Layout.Btn href={Content.links.paper} tone="grey">{hero.secondary}</Layout.Btn>
+              <Layout.Btn href="/cases" tone="grey">Explore practical examples</Layout.Btn>
             </div>
           </div>
           <div className="hypr-enterprise-summary">
-            <p>Follow the records a reviewer needs to sign off on a production model.</p>
+            <p>See how a project goes from examples to a tool your team can use.</p>
             <ol className="hp-enterprise-lineage">
-              <li><b>Evidence</b><small>Dataset version and held-out split</small></li>
-              <li><b>Approval</b><small>Training package and budget</small></li>
-              <li><b>Release</b><small>Evaluation and registered model</small></li>
+              <li><b>Show</b><small>Bring examples of good work</small></li>
+              <li><b>Test</b><small>Compare how both models do</small></li>
+              <li><b>Build</b><small>Put the model in the right tool</small></li>
             </ol>
             <nav aria-label="Enterprise workflow">
-              {sections.map(({ id, data }) => <a href={`#${id}`} key={id}>{data.name}<span aria-hidden="true">↓</span></a>)}
+              {sections.map(({ id, name }) => <a href={`#${id}`} key={id}>{name}<span aria-hidden="true">↓</span></a>)}
             </nav>
           </div>
         </header>
         <section className="hypr-enterprise-reasons" aria-labelledby="hypr-enterprise-reasons-title">
           <h2 className="hp-h2" id="hypr-enterprise-reasons-title">Why choose Hyperparameter?</h2>
-          <p>Turn a repeatable task into a model your team can review, measure, and use in its own workflows.</p>
+          <p>Start with one job your team repeats. See what getting it right could save before you roll anything out.</p>
           <ul>
             {reasons.map(([title, body]) => (
               <li key={title}><h3>{title}</h3><p>{body}</p></li>
@@ -99,30 +97,35 @@ export const Enterprise = {
           </ul>
         </section>
         <div className="hypr-chapters">
-          {sections.map(({ id, data, check, detail }) => <section className="hypr-chapter" key={id} id={id} aria-labelledby={`enterprise-${id}`}>
-            <div>
-              <Layout.Label>{data.name}</Layout.Label>
-              <h2 className="hp-h2" id={`enterprise-${id}`}>{data.title}</h2>
-              <p>{data.lead}</p>
-              <dl className="hypr-chapter-specs">{data.specs.map(({ k, v }) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-              {id === "spot" && <Layout.TextLink href="#benchmarks">Explore the evaluation example</Layout.TextLink>}
-            </div>
-            <aside className="hypr-enterprise-check">
-              <h3>{check}</h3>
-              <p>{detail}</p>
-            </aside>
-            {id === "spot" && <CapacityPlanner />}
-            {(data.features || data.uses) && <ul className="hypr-chapter-notes">
-              {(data.features || data.uses).map(({ title, body }) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}
-            </ul>}
-            {data.close && <p className="hypr-chapter-end"><strong>{data.close.title}.</strong> {data.close.body}</p>}
-            {data.facts && <ul className="hypr-chapter-facts">{data.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>}
-          </section>)}
+          {sections.map(({ id, name, title, lead, check, detail, link }) => (
+            <section className="hypr-chapter" key={id} id={id} aria-labelledby={`enterprise-${id}`}>
+              <div>
+                <Layout.Label>{name}</Layout.Label>
+                <h2 className="hp-h2" id={`enterprise-${id}`}>{title}</h2>
+                <p>{lead}</p>
+                <Layout.TextLink href={link[0]}>{link[1]}</Layout.TextLink>
+              </div>
+              <aside className="hypr-enterprise-check">
+                <h3>{check}</h3>
+                <p>{detail}</p>
+              </aside>
+            </section>
+          ))}
         </div>
         <EvaluationExample />
-        <Layout.Close title={close.title}>
+        <section className="hp-feature-detail" aria-labelledby="enterprise-pilot-title">
+          <h2 className="hp-h2" id="enterprise-pilot-title">Try it on one project first</h2>
+          <p>Pick one job worth improving. Agree on who can share examples, who judges the answers, and where the finished tool will be used.</p>
+          <ol className="hp-feature-steps">
+            <li><h3>The person who knows the data</h3><p>Choose examples your team is allowed to use and save some for the final test.</p></li>
+            <li><h3>The person who knows the work</h3><p>Compare the answers and check the mistakes that could have real consequences.</p></li>
+            <li><h3>The person who’ll own the tool</h3><p>Try the app with the people who’ll use it and agree on when an answer needs a human review.</p></li>
+          </ol>
+        </section>
+        <CloudStack />
+        <Layout.Close title="Tell us what your team wants to build.">
           <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
-          <Layout.Btn to={Content.links.contact} tone="grey">{close.secondary}</Layout.Btn>
+          <Layout.Btn to={Content.links.contact} tone="grey">Contact us</Layout.Btn>
         </Layout.Close>
         <Layout.Footer page="enterprise" />
       </main>

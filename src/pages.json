@@ -468,5 +468,47 @@
       "geist",
       "guides"
     ]
+  },
+  "/data-hub": {
+    "title": "Data & Models | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/training": {
+    "title": "Training & Testing | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
+  "/deployment": {
+    "title": "Run Your Model | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
   }
 }

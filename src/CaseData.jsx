@@ -1,152 +1,52 @@
-export const CaseData = {
-  "e": [
-    {
-      "id": "routing",
-      "title": "Manufacturing defect extraction",
-      "dek": "Extract defect codes, part IDs and measured deviations from end-of-line reports. Let quality engineers decide whether to release the batch.",
-      "stats": [
-        {
-          "label": "Input",
-          "figure": "Inspection report"
-        },
-        {
-          "label": "Target",
-          "figure": "Defect record"
-        }
-      ],
-      "run": "Split by production line and batch. Check critical-defect recall separately and grade whether measurements retain their units.",
-      "example": {
-        "input": "Batch M41, part V217: bore exceeded tolerance by 0.18 mm. Inspector assigned code DIM-07.",
-        "output": "{\"batch\": \"M41\", \"part\": \"V217\", \"defect\": \"DIM-07\", \"deviation_mm\": 0.18}"
-      }
-    },
-    {
-      "id": "extraction",
-      "title": "Reconcile utility outage timelines",
-      "dek": "Read dispatcher logs and work orders to extract confirmed outage and restoration times. Leave conflicting values for an operator to review.",
-      "stats": [
-        {
-          "label": "Input",
-          "figure": "Operations log"
-        },
-        {
-          "label": "Target",
-          "figure": "Event record"
-        }
-      ],
-      "run": "Hold out whole outages to prevent overlapping notes in training and evaluation. Measure timestamp accuracy and review every inferred restoration time.",
-      "example": {
-        "input": "Feeder F12 opened at 14:30 UTC. Dispatcher confirmed restoration at 16:05 UTC.",
-        "output": "{\"asset\": \"F12\", \"outage_utc\": \"14:30\", \"restoration_utc\": \"16:05\"}"
-      }
-    },
-    {
-      "id": "summaries",
-      "title": "Extract covenants from credit agreements",
-      "dek": "Capture financial thresholds, reporting periods and amendment dates so analysts can compare each obligation with the source clause.",
-      "stats": [
-        {
-          "label": "Input",
-          "figure": "Agreement excerpt"
-        },
-        {
-          "label": "Target",
-          "figure": "Covenant fields"
-        }
-      ],
-      "run": "Hold out entire agreements and their amendments together. Check numeric values, units, and clause references before downstream use.",
-      "example": {
-        "input": "Section 8.2: The quarterly net leverage ratio must not exceed 3.5× after 30 June.",
-        "output": "{\"clause\": \"8.2\", \"ratio_cap\": 3.5, \"frequency\": \"quarterly\", \"start_boundary\": \"after 30 June\"}"
-      }
-    },
-    {
-      "id": "evaluation",
-      "title": "Reconcile freight damage evidence",
-      "dek": "Extract the shipment ID, items affected, and evidence gaps from carrier notes and warehouse inspections. The claims team reviews the evidence.",
-      "stats": [
-        {
-          "label": "Input",
-          "figure": "Carrier and warehouse notes"
-        },
-        {
-          "label": "Target",
-          "figure": "Evidence record"
-        }
-      ],
-      "run": "Hold out claims by shipment. Score item counts and evidence gaps separately, and check whether the model invents a cause.",
-      "example": {
-        "input": "Waybill X4431: two crates arrived damaged. The receiving team photographed the outer packaging. Cause not established.",
-        "output": "{\"waybill\": \"X4431\", \"damaged_crates\": 2, \"photos\": \"outer packaging\", \"cause\": null}"
-      }
-    },
-    {
-      "id": "deployment",
-      "title": "Audit supplier certificate expiry",
-      "dek": "Extract the material grade and expiration date from supplier certificates. Flag the record for review when the date is absent or the scope differs.",
-      "stats": [
-        {
-          "label": "Input",
-          "figure": "Supplier certificate"
-        },
-        {
-          "label": "Target",
-          "figure": "Review record"
-        }
-      ],
-      "run": "Evaluate on new suppliers, including inconsistent date formats and certificates missing a page. Check whether the model correctly leaves missing fields blank.",
-      "example": {
-        "input": "Cert C729. Scope: grade 316L fittings. Expiry date not listed.",
-        "output": "{\"certificate\": \"C729\", \"grade\": \"316L\", \"expiry\": null, \"review_required\": true}"
-      }
-    }
-  ],
-  "A": {
-    "method": "Illustrative text workflows with example inputs and target outputs. Each project evaluates its own held-out examples.",
-    "summary": [
-      {
-        "label": "Example workflows",
-        "figure": "5"
-      },
-      {
-        "label": "Review",
-        "figure": "Data"
-      },
-      {
-        "label": "Compare",
-        "figure": "Models"
-      },
-      {
-        "label": "Release",
-        "figure": "API"
-      }
-    ]
+export const CaseData = [
+  {
+    id: "inspection",
+    title: "Spot out-of-limit parts before a batch ships",
+    description: "An inspection report might bury a critical measurement in a paragraph of notes. Give quality engineers a short list of parts that need a second look before they release a batch.",
+    inputLabel: "Inspection report",
+    outputLabel: "Quality review",
+    input: "Batch M41, part V217. The bore is 0.18 mm over its limit.",
+    output: "Review part V217 from batch M41. The bore is 0.18 mm over its limit.",
+    check: "Try reports from a different batch. Check that serious defects are flagged and that numbers and units stay correct.",
   },
-  "V": {
-    "title": "Design a holdout",
-    "claim": "keep examples from each queue",
-    "note": "Example label distribution in 100 held-out inspection reports. Keep rare, critical defects visible when you review errors.",
-    "rows": [
-      {
-        "name": "Dimensional",
-        "pct": 40,
-        "fluid": true
-      },
-      {
-        "name": "Surface",
-        "pct": 30,
-        "fluid": false
-      },
-      {
-        "name": "Assembly",
-        "pct": 20,
-        "fluid": false
-      },
-      {
-        "name": "Critical",
-        "pct": 10,
-        "fluid": false
-      }
-    ]
-  }
-};
+  {
+    id: "outages",
+    title: "Give the next shift a clear outage timeline",
+    description: "A shift handover can pull from hours of calls and log entries. Help the incoming team see when power went out, when it came back, and what still needs confirming.",
+    inputLabel: "Dispatcher notes",
+    outputLabel: "Shift handover",
+    input: "Feeder F12 opened at 14:30 UTC. The dispatcher confirmed restoration at 16:05 UTC.",
+    output: "Feeder F12 was out from 14:30 to 16:05 UTC, for 1 hour and 35 minutes.",
+    check: "If nobody confirmed restoration, the summary should say so. An operator checks any conflicting times.",
+  },
+  {
+    id: "summaries",
+    title: "Find the obligations in a loan agreement",
+    description: "Give credit analysts a short list of the borrower’s reporting deadlines and financial limits, with a reference to the clause they should read.",
+    inputLabel: "Loan agreement",
+    outputLabel: "Analyst checklist",
+    input: "Section 8.2 requires a quarterly net leverage ratio of no more than 3.5× after 30 June.",
+    output: "After 30 June, check each quarter that net leverage is at most 3.5×. See section 8.2.",
+    check: "Try an agreement with amendments. An analyst should verify which terms apply on each date.",
+  },
+  {
+    id: "evaluation",
+    title: "See what’s missing from a freight damage report",
+    description: "Put the carrier’s notes and the warehouse’s photos in one brief. Give reviewers a list of what they still need before deciding what happened.",
+    inputLabel: "Carrier and warehouse notes",
+    outputLabel: "Damage review",
+    input: "Two crates in shipment X4431 arrived damaged. The receiving team photographed the outer packaging. The cause is unknown.",
+    output: "Two crates damaged. Packaging photos are available. Ask for photos of the contents. The cause is still unknown.",
+    check: "The answer should separate what people observed from what still needs investigating.",
+  },
+  {
+    id: "deployment",
+    title: "Catch supplier certificates that need attention",
+    description: "Help purchasing teams spot whether the paperwork covers the material they’re buying and whether it will still be valid when the order arrives.",
+    inputLabel: "Supplier certificate",
+    outputLabel: "Purchasing checklist",
+    input: "Certificate C729 covers grade 316L fittings. No expiration date is listed.",
+    output: "The certificate covers grade 316L fittings. Confirm the expiration date with the supplier before approving the paperwork.",
+    check: "Try certificates from suppliers the model hasn’t seen, including ones with a page missing.",
+  },
+];

@@ -658,7 +658,7 @@ let ee = 0.93 + 0.02,
       {
         v: 0.085,
         kind: "fluid",
-        text: "example run · support routing",
+        text: "example run · inspection review",
       },
       {
         v: 0.1,
@@ -1152,7 +1152,7 @@ function WhyHyperparameter({ headingId }) {
       <h2 className="hp-h2" id={comparisonTitle}>Why Hyperparameter over Claude or GPT?</h2>
       <p><strong>Build a model for the work your team does every day.</strong> Use your own examples and standards, then compare the result with your current Claude or GPT workflow.</p>
       <ul className="hypr-why-reasons" role="list">
-        <li><h3><strong>Teach it your standards.</strong></h3><p>Use reviewed work from your team. An investment firm could teach a model to extract debt, cash flow, and risk changes from filings and write them in the firm’s research format.</p></li>
+        <li><h3><strong>Teach it your standards.</strong></h3><p>Use reviewed work from your team. An investment firm could teach a model to explain what changed in debt, cash flow, and risk using the firm’s research format.</p></li>
         <li><h3><strong>Find out what it saves.</strong></h3><p>Compare the full cost of a repeatable task, including AI requests and the time people spend reviewing results. A smaller model can make sense at high volume.</p></li>
         <li><h3><strong>Measure the difference.</strong></h3><p>Test both options on the same unseen examples. Compare factual accuracy, response time, and cost before deciding which to use.</p></li>
         <li><h3><strong>Put the approved model to work.</strong></h3><p>Keep track of the version your team approved. Deploy it through an API or build a workflow around it in Studio.</p></li>

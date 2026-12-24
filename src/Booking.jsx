@@ -4,7 +4,7 @@ const appointment = {
   minutes: 30,
   name: "30-minute call",
   direct: Content.links.meet,
-  description: "Bring a task you want to tackle. We’ll walk through dataset review, training, evaluation, and how you could use the resulting model.",
+  description: "Bring an example of work you want to improve. We’ll talk through what you’d teach the model, how you’d know it helped, and what you could build with it.",
 };
 
 export const Booking = {

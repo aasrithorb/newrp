@@ -1,3 +1,4 @@
+import { FeaturePage } from "./FeaturePage.jsx";
 import { Studio } from "./Studio.jsx";
 import { SubpageWalkthrough } from "./SubpageWalkthrough.jsx";
 import { SubpageMotion } from "./SubpageMotion.jsx";
@@ -42,6 +43,9 @@ const routes = {
   "/about": About.default,
   "/enterprise": Enterprise.default,
   "/pricing": Pricing.default,
+  "/data-hub": () => <FeaturePage feature="data" />,
+  "/training": () => <FeaturePage feature="training" />,
+  "/deployment": () => <FeaturePage feature="deployment" />,
   "/studio": Studio,
   "/docs": () => <Guide slug="guides" />,
   "/guides/fluid-vs-modal": () => <Guide slug="model-workflows" />,
