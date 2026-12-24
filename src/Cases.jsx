@@ -1,3 +1,4 @@
+import { BenefitSection } from "./Benefits.jsx";
 import { CaseData } from "./CaseData.jsx";
 import { Hooks } from "./Hooks.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -57,6 +58,10 @@ export const Cases = {
           </ol>
           <a href="/studio">See the Studio product walkthrough</a>
         </section>
+        <BenefitSection title="Which of these ideas is worth trying?" items={[
+          ["Start where mistakes can be counted", "In inspection, count missed out-of-limit parts. In a loan agreement, count wrong thresholds and deadlines. Those numbers tell you more than whether the answer reads well."],
+          ["Put review time in the comparison", "In a freight damage review, someone still needs to confirm what the evidence shows. Compare how many minutes it takes to reach a usable decision with and without the model.", "/pricing#cost-of-work", "See an example cost comparison"],
+        ]} />
         <Layout.Close title="Build your first model.">
           <Layout.Btn href={start.href}>{start.label}</Layout.Btn>
         </Layout.Close>

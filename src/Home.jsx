@@ -1,3 +1,4 @@
+import { ResearchResults } from "./Benefits.jsx";
 import * as JSX from "react/jsx-runtime";
 import * as React from "react";
 import { Brand } from "./Brand.jsx";
@@ -1150,12 +1151,12 @@ function WhyHyperparameter({ headingId }) {
   return (
     <section className="hypr-home-why" id={headingId} aria-labelledby={comparisonTitle}>
       <h2 className="hp-h2" id={comparisonTitle}>Why Hyperparameter over Claude or GPT?</h2>
-      <p><strong>Build a model for the work your team does every day.</strong> Use your own examples and standards, then compare the result with your current Claude or GPT workflow.</p>
+      <p>Use a general model for open-ended work and test a specialist for a job your team does over and over. Hyperparameter brings the training, comparison, and app together.</p>
       <ul className="hypr-why-reasons" role="list">
-        <li><h3><strong>Teach it your standards.</strong></h3><p>Use reviewed work from your team. An investment firm could teach a model to explain what changed in debt, cash flow, and risk using the firm’s research format.</p></li>
-        <li><h3><strong>Find out what it saves.</strong></h3><p>Compare the full cost of a repeatable task, including AI requests and the time people spend reviewing results. A smaller model can make sense at high volume.</p></li>
-        <li><h3><strong>Measure the difference.</strong></h3><p>Test both options on the same unseen examples. Compare factual accuracy, response time, and cost before deciding which to use.</p></li>
-        <li><h3><strong>Put the approved model to work.</strong></h3><p>Keep track of the version your team approved. Deploy it through an API or build a workflow around it in Studio.</p></li>
+        <li><h3><strong className="hp-key-point">Teach the task your way.</strong></h3><p>An investment firm can teach a model how its analysts compare two filings. Show it the figures to check, how to handle an unknown, and what a useful brief looks like.</p></li>
+        <li><h3><strong className="hp-key-point">Measure what it costs to finish.</strong></h3><p>Count model calls, retries, and analyst time. If a smaller model produces a usable brief for less, the difference can add up with volume. Include the cost of preparing examples and training.</p><a href="/pricing#cost-of-work">Try a cost example</a></li>
+        <li><h3><strong className="hp-key-point">Use a fair test.</strong></h3><p>Give the trained model and your current Claude or GPT workflow the same new filings. Check wrong figures, missed risks, and the time it takes a person to review the brief. Keep the option that meets your standard.</p></li>
+        <li><h3><strong className="hp-key-point">Control who can put it to work.</strong></h3><p>Workspace roles and approvals govern paid runs and model releases. Review where files and requests go, then use the approved version in Studio or your own app.</p><a href="/enterprise#data-and-security">See data and access controls</a></li>
       </ul>
     </section>
   );
@@ -2534,6 +2535,7 @@ Home = {
                 <JSX.Fragment>
                   <SandboxesSection />
                   <SandboxShowcase />
+                  <ResearchResults id="public-model-results" />
                   <WhyHyperparameter headingId="hypr-home-why-heading" />
                   <Questions product="sandboxes" />
                 </JSX.Fragment>
@@ -2541,6 +2543,7 @@ Home = {
               jobs={
                 <JSX.Fragment>
                   <JobsSection />
+                  <ResearchResults id="public-model-results-jobs" />
                   <WhyHyperparameter headingId="hypr-home-why-jobs-heading" />
                   <Questions product="jobs" />
                 </JSX.Fragment>

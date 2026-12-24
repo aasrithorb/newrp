@@ -1,3 +1,4 @@
+import { BenefitSection } from "./Benefits.jsx";
 import * as JSX from "react/jsx-runtime";
 import { Brand } from "./Brand.jsx";
 import { Booking } from "./Booking.jsx";
@@ -130,6 +131,10 @@ Contact = {
               )}
             </ul>
           </section>
+          <BenefitSection title="What to ask us about" items={[
+            ["Is this task a good fit?", "Tell us who does it today, how often they do it, and which mistake is hardest to catch. We can talk about what a small, useful first test would look like."],
+            ["What can I share?", "Start with a description or a redacted example. If the project uses sensitive material, ask us about access, storage, and the service providers involved before sending files.", "/legal/privacy", "Read the privacy notice"],
+          ]} />
           <Layout.Footer page="contact" />
         </main>
       </div>

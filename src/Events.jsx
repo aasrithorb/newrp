@@ -1,3 +1,4 @@
+import { BenefitSection } from "./Benefits.jsx";
 import { useState } from "react";
 import { Content } from "./Content.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -56,6 +57,10 @@ export const Events = {
           </div>
           <aside className="hp-ev-side"><Calendar /></aside>
         </div>
+        <BenefitSection title="What a walkthrough can cover" items={[
+          ["From example to trained model", "See how a few reviewed examples become a plan to train and test a model for one job.", "/training", "Explore training"],
+          ["From trained model to a tool", "See the kind of screen a colleague could use every day and how they could check the result. Bring an example you’re comfortable sharing.", "/studio", "Explore Studio"],
+        ]} />
         <Layout.Close title="Bring your questions.">
           <Layout.Btn href={Content.links.meet}>Book a call</Layout.Btn>
         </Layout.Close>

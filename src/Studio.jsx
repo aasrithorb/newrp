@@ -1,3 +1,4 @@
+import { BenefitSection } from "./Benefits.jsx";
 import { useId, useState } from "react";
 import { Content } from "./Content.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -114,6 +115,16 @@ export function Studio() {
             <div><h3>What you pay for</h3><p>There’s no separate Studio subscription to build around your trained model. You may still pay to train it, run it when people use the app, or host the app elsewhere.</p><a href="/pricing">See how costs work</a></div>
           </div>
         </section>
+        <BenefitSection
+          title="Why build here after you train?"
+          lead="A model learns how to do the job. The app makes it easy for other people to give it work and see what it did."
+          items={[
+            ["Keep the model you tested", "Choose the trained version from your project. Your team can run it with the same instructions and see answers in the same format each time."],
+            ["Build around the people using it", "An analyst needs a filing upload and a readable summary. A shift lead needs timestamps and a list of items to confirm. Preview the tool with the person who’ll use it before you save it."],
+            ["Give important answers a second look", "Check for missing information before a result goes further. The app can show the original text next to its draft so a person can verify numbers, dates, and unusual cases."],
+            ["See what you’re paying for", "There’s no separate app-builder subscription for using a trained model in Studio. Plan for training, hosted model requests, and any external hosting you choose.", "/pricing", "See what can cost money"],
+          ]}
+        />
         <Layout.Close title="Bring a workflow your team repeats.">
           <Layout.Btn href={Content.links.meet}>Book a call</Layout.Btn>
           <Layout.Btn href="/docs" tone="grey">Browse the docs</Layout.Btn>

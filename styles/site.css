@@ -1752,3 +1752,57 @@ a.hp-ev-cal-day:hover{transform:scale(1.08)}
 .hp-cost-planning > p { max-width: 62ch; margin-bottom: 20px; }
 .hp-pr .hp-cost-planning .hp-price-workbench { max-width: 680px; margin: 0; }
 .hp-pr .hp-cost-planning .hp-pr-examples { margin-inline: 0; padding-inline: 0; }
+
+.hp-key-point {
+  color: #111;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: auto;
+}
+.hp-benefit-section {
+  width: min(1180px, calc(100% - 2 * var(--hp-m, 24px)));
+  margin: clamp(52px, 8vw, 116px) auto;
+  color: #303539;
+  scroll-margin-top: 96px;
+}
+.hp-benefit-section header { max-width: 760px; margin-bottom: clamp(19px, 3vw, 36px); }
+.hp-benefit-section p { line-height: 1.6; }
+.hp-benefit-section h2 { margin-bottom: 14px; color: #111; }
+.hp-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.3vw, 28px);
+}
+.hp-benefit-card {
+  padding: clamp(19px, 2.5vw, 32px);
+  border: 1px solid #d4e2e5;
+  border-radius: 4px 19px 19px 19px;
+  background: #f6fafb;
+}
+.hp-benefit-card h3 { color: #111; font-size: clamp(19px, 2vw, 26px); margin: 0 0 10px; }
+.hp-benefit-card a { display: inline-block; margin-top: 14px; color: #111; text-decoration: underline; text-underline-offset: .18em; }
+.hp-research-metric { margin: 20px 0 10px; font-weight: 600; color: #111; }
+.hp-research-scores, .hp-work-costs { display: grid; gap: 12px; }
+.hp-research-scores > div, .hp-work-costs > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; }
+.hp-research-scores dd, .hp-work-costs dd { margin: 0; color: #111; font-weight: 650; font-variant-numeric: tabular-nums; }
+.hp-research-scores span { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: linear-gradient(to right, #17778b var(--score), #dee9ec var(--score)); }
+.hp-research-note { margin-top: 16px; font-size: .875rem; color: #454e54; }
+.hp-volume-input { display: grid; max-width: 16rem; gap: 7px; margin: 14px 0 0; font-weight: 600; }
+.hp-volume-input input { min-width: 0; background: #fff; color: #111; border: 1px solid #76878c; border-radius: 6px; padding: 10px; }
+@media (max-width: 670px) {
+  .hp-benefit-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Black emphasis on light product copy, documentation and policy pages. */
+[data-hp-route]:not([data-hp-route="/"]) :is(.hp-feature-detail h3, .hp-feature-hero aside h2, .hp-studio-grid h3, .hypr-case-card h2, .hypr-enterprise-check h3, .hp-about-name, .hp-library-group h2, .hp-guide-body h2, .hp-legal h2, .hp-ev-sec-title, .hp-contact-card .hp-meet-call-name) {
+  color: #111;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: auto;
+}
+.hypr-why-reasons a { color: #111; text-decoration: underline; text-underline-offset: .18em; }

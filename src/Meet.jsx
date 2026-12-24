@@ -1,3 +1,4 @@
+import { BenefitSection } from "./Benefits.jsx";
 import { Brand } from "./Brand.jsx";
 import { Booking } from "./Booking.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -19,6 +20,10 @@ export const Meet = {
             <Layout.Btn href={appointment.direct}>Book a call</Layout.Btn>
           </div>
         </section>
+        <BenefitSection title="What to bring to your first call" items={[
+          ["One job you want to improve", "Tell us what starts the work, what a good answer looks like, and how someone checks it today."],
+          ["Your requirements for a trial", "We’ll talk through what you can share, what would count as a good result, and what you would need to approve before testing with real work."],
+        ]} />
         <Layout.Footer page="meet" />
       </main>
     </div>;

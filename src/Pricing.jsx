@@ -1,3 +1,4 @@
+import { CostOfWork } from "./Benefits.jsx";
 import { CloudStack } from "./CloudStack.jsx";
 import { ComputeComparison } from "./ComputeComparison.jsx";
 import { estimateGpuCost, gpuReferenceRates } from "./GpuReference.js";
@@ -389,6 +390,7 @@ Pricing = {
             </div>
             <a href="/legal/billing-refunds">Read the billing and refunds policy</a>
           </section>
+          <CostOfWork />
           <CostPlanning planner={planner} />
           <CloudStack />
           <Layout.Close title="Talk through the cost of your project.">

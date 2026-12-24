@@ -1,3 +1,4 @@
+import { BenefitSection } from "./Benefits.jsx";
 import * as React from "react";
 import { Content } from "./Content.jsx";
 import { FontClasses } from "./FontClasses.jsx";
@@ -118,6 +119,10 @@ export const About = {
               />
             </div>
           </section>
+          <BenefitSection title="Why we built Hyperparameter" items={[
+            ["Your expertise should carry into the tool", "A team already has examples of how it handles hard cases. Hyperparameter helps put those examples to work and test whether a model follows the same standards.", "/data-hub", "See how to bring examples"],
+            ["A result should hold up in daily use", "Your team can review a trained version and use it in an app built around the actual job. That makes it possible to compare the new process with what people do today.", "/studio", "See what you can build"],
+          ]} />
           <Layout.Footer page="about" />
         </main>
       </div>

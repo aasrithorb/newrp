@@ -1,3 +1,4 @@
+import { BenefitSection, ResearchResults } from "./Benefits.jsx";
 import { Content } from "./Content.jsx";
 import { FontClasses } from "./FontClasses.jsx";
 import { Layout } from "./Layout.jsx";
@@ -59,6 +60,36 @@ const features = {
   },
 };
 
+const featureBenefits = {
+  data: {
+    title: "Make your standards teachable",
+    items: [
+      ["Use work your team has checked", "Pair the original work with the answer your team signed off on. If two reviewers would answer differently, settle the rule before teaching it to the model."],
+      ["Decide what you need to share", "Remove names, account numbers, or anything unrelated to the job. If you use a public dataset, check the license and review a sample before you add it.", "/legal/privacy", "How Hyperparameter handles data"],
+      ["Start without a labeled dataset", "Take a handful of real examples and write the answer you’d be comfortable sending to a colleague. Include difficult or incomplete cases before you build up a larger set."],
+      ["Save an honest test", "If you teach the model with notes from one outage, use a different outage for testing. That shows whether it learned how to do the work when the facts change.", "/training", "See how to test a model"],
+    ],
+  },
+  training: {
+    title: "Know when training is worth it",
+    items: [
+      ["Pick a task with a clear answer", "For a ledger review, define what counts as a discrepancy and when the model should ask someone to check. A broad goal like “do accounting” leaves you without a clear way to judge the result."],
+      ["Give your current process a fair shot", "Save the prompt or instructions you use today. Test it on exactly the same new work as the tuned model and score both with the same rules."],
+      ["Watch the mistakes that matter most", "If a model is better on average but misses a large discrepancy, keep a person in that step or wait for a better result. Record which version passed and why."],
+      ["Review the training spend first", "Your team can see the starting model, examples, and estimated cost before approving the run. If a general model already meets your quality and cost goals, you have a baseline to keep using.", "/pricing", "See what training costs"],
+    ],
+  },
+  deployment: {
+    title: "Make it available on your terms",
+    items: [
+      ["Choose what people open", "Give people a screen in Studio or connect the approved model to a tool they know. The team uses the same model version and instructions when it runs the task.", "/studio", "Explore Studio"],
+      ["Keep credentials on the server", "When connecting an existing app, keep the project key in its server settings. The browser shows the result without receiving the project key."],
+      ["Review the hosting setup", "Cerebellum Cloud is Hyperparameter’s sole hosted inference provider. Confirm who can access the deployment, where data can be processed, and which inputs are allowed before enabling it.", "/legal/privacy", "Read the privacy notice"],
+      ["Test changes before switching versions", "Run representative requests again when you train a new version. Look at errors, response time, and usage as part of deciding which version to serve."],
+    ],
+  },
+};
+
 export function FeaturePage({ feature }) {
   const { label, title, lead, example, steps, next, docs } = features[feature];
   return (
@@ -89,6 +120,8 @@ export function FeaturePage({ feature }) {
             ))}
           </ol>
         </section>
+        <BenefitSection {...featureBenefits[feature]} />
+        {feature === "training" && <ResearchResults id="public-model-results" />}
         <Layout.Close title="Bring a task your team repeats.">
           <Layout.Btn href={Content.links.meet}>Book a call</Layout.Btn>
           <Layout.Btn href="/docs" tone="grey">Browse the docs</Layout.Btn>
