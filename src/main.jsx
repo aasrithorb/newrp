@@ -1,3 +1,4 @@
+import { ComparisonPage } from "./ComparisonPage.jsx";
 import { FeaturePage } from "./FeaturePage.jsx";
 import { Studio } from "./Studio.jsx";
 import { SubpageWalkthrough } from "./SubpageWalkthrough.jsx";
@@ -47,6 +48,7 @@ const routes = {
   "/training": () => <FeaturePage feature="training" />,
   "/deployment": () => <FeaturePage feature="deployment" />,
   "/studio": Studio,
+  "/comparison": ComparisonPage,
   "/docs": () => <Guide slug="guides" />,
   "/guides/fluid-vs-modal": () => <Guide slug="model-workflows" />,
   "/guides/fluid-vs-runpod": () => <Guide slug="cerebellum-cloud" />,

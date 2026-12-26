@@ -2524,6 +2524,7 @@ Home = {
                   </h1>
                   <p className="hp-hero-sub">{Content.compute.hero.lead}</p>
                   <Layout.YcBadge />
+                  <div className="hp-home-comparison"><Layout.Btn href="/comparison" tone="grey">See comparison</Layout.Btn></div>
                   <div className="hp-hero-setup">
                     <SetupPrompt />
                   </div>

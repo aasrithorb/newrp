@@ -483,6 +483,20 @@
       "agent"
     ]
   },
+  "/comparison": {
+    "title": "Fine-tuned vs. General Models | Hyperparameter",
+    "styles": [
+      "fonts",
+      "utilities",
+      "theme",
+      "demo",
+      "global",
+      "site",
+      "mobile",
+      "geist",
+      "agent"
+    ]
+  },
   "/training": {
     "title": "Training & Testing | Hyperparameter",
     "styles": [

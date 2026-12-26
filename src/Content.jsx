@@ -334,7 +334,7 @@ Content = {
       primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
-      lead: "Fine-tune an AI model on your company’s data for a task you do every day. Compare it with the starting model before you deploy.",
+      lead: "For enterprises in any industry. Bring your data and define the task. Fine-tune a model to make everyday work more efficient, with workspace access controls and approval before deployment.",
     },
     jobs: {
       title: "Training & Testing",

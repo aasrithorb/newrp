@@ -1840,3 +1840,18 @@ a.hp-ev-cal-day:hover{transform:scale(1.08)}
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+.hp-home-comparison { margin-top: 14px; }
+.hp-comparison-card { margin-top: 20px; }
+.hp-comparison-card header { margin-bottom: 14px; }
+.hp-comparison-study { color: #4a535a; font-size: .875rem; margin-bottom: 6px; }
+.hp-comparison-card table { width: 100%; font-variant-numeric: tabular-nums; border-collapse: collapse; }
+.hp-comparison-card table :is(th, td) { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid #d4e2e5; overflow-wrap: anywhere; }
+.hp-comparison-card thead th { font-weight: 650; color: #111; }
+.hp-comparison-card tbody th { font-weight: 500; }
+.hp-comparison-card tbody tr:first-child { background: #e5f1f3; }
+.hp-comparison-takeaway { margin-top: 16px; }
+@media (max-width: 540px) {
+  .hp-comparison-card table { font-size: .875rem; }
+  .hp-comparison-card table :is(th, td) { padding: 8px 5px; }
+}
