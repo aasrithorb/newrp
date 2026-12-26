@@ -7,24 +7,24 @@ import { Layout } from "./Layout.jsx";
 
 const sections = [
   {
-    id: "spot", name: "Choose the work", title: "Show it what to look for.",
-    lead: "Use past inspection reports to teach the model which parts need a second look.",
-    check: "Start with reports you trust.",
-    detail: "Show it which defects are serious enough to stop a shipment.",
+    id: "spot", name: "Choose the work", title: "Teach it to read a lease.",
+    lead: "Use leases your lawyers have already reviewed. Show the model how to find when a lease renews and how much notice the client needs to give.",
+    check: "Show it when to ask for help.",
+    detail: "If the lease doesn’t give a clear date, teach the model to say so.",
     link: ["/data-hub", "Explore Data & Models"],
   },
   {
-    id: "sandboxes", name: "Compare the results", title: "Try it on a new batch.",
-    lead: "Give the model reports it hasn’t seen. See what it catches, what it misses, and how long the review takes.",
-    check: "Check the serious misses.",
-    detail: "A missed safety defect matters more than a typo.",
+    id: "sandboxes", name: "Compare the results", title: "Try it on leases it hasn’t seen.",
+    lead: "Have a lawyer check the dates it finds. Compare how long the review takes with the way your team works today.",
+    check: "Include a lease that changed.",
+    detail: "Check whether the model catches when an amendment changes the notice period.",
     link: ["/training", "Explore training and testing"],
   },
   {
-    id: "cloud", name: "Put it to work", title: "Give engineers a short list to check.",
-    lead: "Use Studio to build a simple screen that shows which parts need attention and why.",
-    check: "People make the final call.",
-    detail: "An engineer checks the original report and decides whether the batch can ship.",
+    id: "cloud", name: "Put it to work", title: "Give lawyers a short list to check.",
+    lead: "In Studio, build a small tool that shows the renewal date, the notice period, and the part of the lease they came from.",
+    check: "A lawyer makes the final call.",
+    detail: "The lawyer checks the original lease before advising the client.",
     link: ["/studio", "Explore Studio"],
   },
 ];
@@ -108,8 +108,8 @@ export const Enterprise = {
         <BenefitSection id="enterprise-advantages" title="Why build your own model?" items={decisions} />
         <section className="hypr-chapters hypr-enterprise-story" aria-labelledby="enterprise-story-title">
           <header>
-            <h2 className="hp-h2" id="enterprise-story-title">How a factory team could put it to work</h2>
-            <p>Follow one job from the inspection report to the engineer’s final check.</p>
+            <h2 className="hp-h2" id="enterprise-story-title">How a law firm could review lease renewals</h2>
+            <p>Train a model to find the dates and notice periods a lawyer needs to check.</p>
           </header>
           <div className="hypr-enterprise-story-grid">
           {sections.map(({ id, name, title, lead, check, detail, link }) => (
