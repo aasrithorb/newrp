@@ -334,7 +334,7 @@ Content = {
       primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
-      lead: "For enterprises in any industry. Bring your data and define the task. Fine-tune a model to make everyday work more efficient, with workspace access controls and approval before deployment.",
+      lead: "Fine-tune on your company’s data for one task you do at scale. A specialist can outperform a frontier model and cost less to run. Compare both in a controlled workspace before you approve deployment.",
     },
     jobs: {
       title: "Training & Testing",
