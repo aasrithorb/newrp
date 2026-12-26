@@ -1,67 +1,67 @@
 import { useState } from "react";
 import { CloudStack } from "./CloudStack.jsx";
-import { BenefitSection, CostOfWork, ResearchResults } from "./Benefits.jsx";
+import { BenefitSection } from "./Benefits.jsx";
 import { Content } from "./Content.jsx";
 import { FontClasses } from "./FontClasses.jsx";
 import { Layout } from "./Layout.jsx";
 
 const sections = [
   {
-    id: "spot", name: "Choose the work", title: "Start with a job your team knows well.",
-    lead: "Start with work that adds up. A factory team could teach a model to read inspection reports and flag parts outside its tolerances.",
-    check: "Who knows what a good answer looks like?",
-    detail: "Have the quality team choose reports it trusts and mark which mistakes would stop a batch from shipping.",
+    id: "spot", name: "Choose the work", title: "Show it what to look for.",
+    lead: "Use past inspection reports to teach the model which parts need a second look.",
+    check: "Start with reports you trust.",
+    detail: "Show it which defects are serious enough to stop a shipment.",
     link: ["/data-hub", "Explore Data & Models"],
   },
   {
-    id: "sandboxes", name: "Compare the results", title: "See how it does before committing.",
-    lead: "Give the trained model and your current process the same new work. Count the mistakes, time the review, and see which approach costs less.",
-    check: "What would make you keep using it?",
-    detail: "Pick a target before you start. Check rare, serious mistakes separately so they stay visible.",
+    id: "sandboxes", name: "Compare the results", title: "Try it on a new batch.",
+    lead: "Give the model reports it hasn’t seen. See what it catches, what it misses, and how long the review takes.",
+    check: "Check the serious misses.",
+    detail: "A missed safety defect matters more than a typo.",
     link: ["/training", "Explore training and testing"],
   },
   {
-    id: "cloud", name: "Put it to work", title: "Give your team a tool they can use.",
-    lead: "Put the version your team approved into a small Studio app or connect it to a tool your team already uses.",
-    check: "What should people verify themselves?",
-    detail: "Make it clear when the app needs a human decision. A quality engineer can review the model’s findings before signing off on a batch.",
+    id: "cloud", name: "Put it to work", title: "Give engineers a short list to check.",
+    lead: "Use Studio to build a simple screen that shows which parts need attention and why.",
+    check: "People make the final call.",
+    detail: "An engineer checks the original report and decides whether the batch can ship.",
     link: ["/studio", "Explore Studio"],
   },
 ];
 
 const decisions = [
-  ["Train for your standards", "Teach a model how your team checks a report, applies a rule, or handles a missing answer. Use work you’ve already reviewed."],
-  ["Prove it on your work", "Test the trained model and your current approach on the same new work. Keep the one that gets the answers right at the cost you need.", "/comparison", "See published comparisons"],
-  ["Know the cost before you scale", "Approve the training estimate before you spend. Then measure the full cost of each finished job, including the time people spend checking it.", "/pricing#cost-of-work", "Try the cost example"],
-  ["Keep control of the rollout", "Decide who approves training and which model goes live. Use that version in Studio or in an app your team already knows.", "/studio", "See what you can build"],
+  ["Teach it your way", "Use work your team has already checked to show the model what a good answer looks like."],
+  ["See if it does a better job", "Try both on the same new work. See which makes fewer mistakes and costs less.", "/comparison", "See published comparisons"],
+  ["Know what you’ll spend", "See the training price estimate up front. Count the time people spend checking the work as well as the cost of running the model.", "/pricing#cost-of-work", "Try the cost example"],
+  ["Decide who can use it", "Choose who can approve training and when the model is ready for your team.", "/studio", "See what you can build"],
 ];
 
 const safeguards = [
-  ["Limit access to the project", "Workspaces separate project access and billing. Use workspace roles to decide who can open the project and who can approve a paid training run or a model release."],
-  ["Know where data goes", "Training and storage depend on project setup. For hosted model requests, Hyperparameter uses Cerebellum Cloud. Review provider access, permitted data, retention, and processing region before sharing sensitive material.", "/legal/privacy", "Read the privacy notice"],
-  ["Keep app keys private", "If you connect an app directly, keep the project key on your server. People using the app should get the result they need without seeing the model’s credentials or the project files.", "/deployment", "See how apps connect"],
-  ["Keep people in the decision", "Design the app to flag missing answers and send consequential decisions for review. For example, an engineer can check the source measurements before releasing a flagged batch."],
+  ["Limit access to the project", "Decide who can see the project, approve spending, and let others use the model."],
+  ["Know where data goes", "Check where your files will be stored and who handles them before you share anything sensitive. If we run your model for you, it runs on Cerebellum Cloud.", "/legal/privacy", "Read the privacy notice"],
+  ["Keep access private", "People using your app can see the answer without getting access to your training files. Keep the key that connects your app to the model private.", "/deployment", "See how apps connect"],
+  ["Keep people in the decision", "Show people when the model isn’t sure. Let your team make decisions that need a person’s judgment."],
 ];
 
 const snapshots = [
   {
     label: "Quality",
     value: "67.2% vs 65.6%",
-    detail: "Correct database answers from a fine-tuned 7B system and a GPT-4o system in the 2026 OpenSQL study.",
+    detail: "In one published test, a smaller model trained for database questions got more answers right than a system using GPT-4o.",
     href: "/comparison",
-    link: "See the benchmark",
+    link: "See what they tested",
   },
   {
     label: "Cost",
     value: "$0.0035 vs $0.12",
-    detail: "Estimated cost per question in the same OpenSQL comparison. Training costs are separate.",
+    detail: "What each answer was estimated to cost in that test. Training was a separate cost.",
     href: "/pricing#cost-of-work",
     link: "Estimate the cost of your work",
   },
   {
     label: "Control",
     value: "Your team signs off",
-    detail: "Choose who can open a project and approve training or a release. Compatible models can run offline on your own machine.",
+    detail: "Your team decides who can see the data and when the model is ready to use. You can run models that work on your machine offline.",
     href: "#data-and-security",
     link: "See how access works",
   },
@@ -96,8 +96,8 @@ export const Enterprise = {
         <header className="hypr-enterprise-intro">
           <div>
             <Layout.Label>Hyperparameter for enterprise</Layout.Label>
-            <h1 className="hp-h1">A better model for the work you do at scale.</h1>
-            <p>Train on your own data. Beat your current process on quality or cost, then put the model into a tool your team can use. You decide what ships.</p>
+            <h1 className="hp-h1">Train AI for the work your team does every day.</h1>
+            <p>Use your company’s data to teach a model one job. See if it gets more right and costs less before you put it to work.</p>
             <div className="hp-hero-cta">
               <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
               <Layout.Btn href="/comparison" tone="grey">See the results</Layout.Btn>
@@ -105,7 +105,7 @@ export const Enterprise = {
           </div>
           <EnterpriseSnapshot />
         </header>
-        <BenefitSection id="enterprise-advantages" title="From your data to a model your team can trust" items={decisions} />
+        <BenefitSection id="enterprise-advantages" title="Why build your own model?" items={decisions} />
         <section className="hypr-chapters hypr-enterprise-story" aria-labelledby="enterprise-story-title">
           <header>
             <h2 className="hp-h2" id="enterprise-story-title">How a factory team could put it to work</h2>
@@ -128,26 +128,28 @@ export const Enterprise = {
           ))}
           </div>
         </section>
-        <ResearchResults id="benchmarks" />
-        <CostOfWork />
-        <BenefitSection id="data-and-security" title="Who can access your data and approve changes?" items={safeguards} />
+        <BenefitSection id="benchmarks" title="See what smaller models can do" items={[
+          ["See which model got more right", "Public studies have tested smaller models against GPT on jobs like checking train fares and answering database questions.", "/comparison", "See the results"],
+          ["Work out what you could save", "Compare what you spend today with what a trained model might cost, including the time your team spends checking answers.", "/pricing#cost-of-work", "Try the calculator"],
+        ]} />
+        <BenefitSection id="data-and-security" title="Your team decides who has access" items={safeguards} />
         <CloudStack />
         <section className="hp-feature-detail hypr-enterprise-faq" aria-labelledby="enterprise-pilot-title">
           <h2 className="hp-h2" id="enterprise-pilot-title">Before your first project</h2>
           <details>
             <summary>What should we bring?</summary>
-            <p>One job your team does often, data you have permission to use, and someone who knows what a good answer looks like. A redacted sample is enough to start a conversation.</p>
+            <p>One job your team does often, data you have permission to use, and someone who knows what a good answer looks like. A sample with private details removed is enough to get started.</p>
           </details>
           <details>
-            <summary>Can we try it before replacing our current workflow?</summary>
+            <summary>Can we try it before we switch?</summary>
             <p>Yes. Run both on the same new work, then compare errors, time spent checking the work, and cost. Check the rare mistakes separately before you decide whether to switch.</p>
           </details>
           <details>
             <summary>Can we run the model offline?</summary>
-            <p>Yes, if the model works with your local setup. Once you have the model files on your machine, it can answer requests offline. Hosted model runs use Cerebellum Cloud.</p>
+            <p>Yes. A model that works on your machine can run without the internet once you have the files.</p>
           </details>
         </section>
-        <Layout.Close title="Bring us the job your team wants to do better.">
+        <Layout.Close title="Tell us what you want to teach your model.">
           <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
           <Layout.Btn to={Content.links.contact} tone="grey">Contact us</Layout.Btn>
         </Layout.Close>
