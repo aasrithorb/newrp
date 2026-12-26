@@ -52,8 +52,8 @@ let links = {
     line: Setup.y,
     lead: "Copy an example brief",
     setup: {
-      title: "Example use case",
-      how: "Paste into the project assistant and adapt it to your task.",
+      title: "Fine-tuning prompt",
+      how: "Paste into the project assistant and tailor it to your data.",
       copy: "Copy prompt",
       copied: "Copied",
       next: "Copied. Paste it into the Hyperparameter project assistant.",
@@ -334,7 +334,7 @@ Content = {
       primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
-      lead: "For enterprises in any industry. Bring your data and define the task. We help you choose a model, train it on your examples, and check the results before it goes live.",
+      lead: "Fine-tune an AI model on your company’s data for a task you do every day. Compare it with the starting model before you deploy.",
     },
     jobs: {
       title: "Training & Testing",

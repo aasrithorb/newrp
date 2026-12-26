@@ -1610,19 +1610,19 @@ let manualCopyMessage = "Selected. Press ⌘C or Ctrl+C to copy the project brie
   eT = [
     {
       by: "agent",
-      text: "open a project draft",
+      text: "open a training project",
     },
     {
       by: "you",
-      text: "add your example data",
+      text: "add your training data",
     },
     {
       by: "you",
-      text: "review the proposed workflow",
+      text: "review the training plan",
     },
     {
-      by: "agent",
-      text: "approve the training package",
+      by: "you",
+      text: "approve the training run",
     },
   ],
   eH = [0.1, 0.18, 0.3],
