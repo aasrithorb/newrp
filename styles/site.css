@@ -1902,3 +1902,61 @@ a.hp-ev-cal-day:hover{transform:scale(1.08)}
     to { opacity: 1; transform: translateY(0); }
   }
 }
+
+.hypr-enterprise :is(.hypr-enterprise-story, .hp-benefit-section, .hypr-enterprise-faq) {
+  margin-block: clamp(54px, 7vw, 100px);
+}
+.hypr-enterprise :is(.hypr-enterprise-story, .hp-benefit-section, .hypr-enterprise-faq) .hp-h2 {
+  max-width: 24ch;
+  color: #152b30;
+  text-wrap: balance;
+  letter-spacing: -.035em;
+}
+.hypr-enterprise :is(.hypr-chapter, .hp-benefit-card, .hypr-enterprise-faq) p {
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.6;
+}
+.hypr-enterprise #enterprise-advantages .hp-benefit-grid {
+  gap: 0 clamp(20px, 4vw, 60px);
+}
+.hypr-enterprise :is(#enterprise-advantages, #data-and-security) .hp-benefit-card {
+  padding: 20px 0;
+  border: 0;
+  border-top: 1px solid #cadbdd;
+  border-radius: 0;
+  background: transparent;
+}
+.hypr-enterprise-story {
+  padding: clamp(18px, 3.6vw, 48px);
+  border-radius: 5px 22px 22px 22px;
+  background: #eaf5f5;
+}
+.hypr-enterprise-story > header { margin-bottom: 24px; }
+.hypr-enterprise-story > header p { margin-top: 10px; }
+.hypr-enterprise-story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.8vw, 24px); }
+.hypr-enterprise-story .hypr-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  margin: 0;
+  padding: clamp(16px, 2.1vw, 28px);
+  border: 1px solid #d4e2e5;
+  border-radius: 5px 15px 15px 15px;
+  background: #fff;
+}
+.hypr-enterprise-story .hypr-chapter h2 { margin-block: 12px; font-size: clamp(23px, 2.55vw, 34px); }
+.hypr-enterprise-story .hypr-enterprise-check {
+  margin-top: auto;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid #d4e2e5;
+  border-radius: 0;
+  background: transparent;
+}
+.hypr-enterprise-faq details { border-bottom: 1px solid #cadbdd; max-width: 54rem; }
+.hypr-enterprise-faq summary { cursor: pointer; padding: 16px 0; color: #142b30; font-weight: 650; }
+.hypr-enterprise-faq details p { margin: 0 0 18px; }
+@media (max-width: 860px) {
+  .hypr-enterprise-story-grid { grid-template-columns: minmax(0, 1fr); }
+}

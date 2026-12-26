@@ -105,9 +105,13 @@ export const Enterprise = {
           </div>
           <EnterpriseSnapshot />
         </header>
-        <BenefitSection title="Why teams choose Hyperparameter" items={decisions} />
-        <BenefitSection id="data-and-security" title="Who can access your data and approve changes?" items={safeguards} />
-        <div className="hypr-chapters">
+        <BenefitSection id="enterprise-advantages" title="From your data to a model your team can trust" items={decisions} />
+        <section className="hypr-chapters hypr-enterprise-story" aria-labelledby="enterprise-story-title">
+          <header>
+            <h2 className="hp-h2" id="enterprise-story-title">How a factory team could put it to work</h2>
+            <p>Follow one job from the inspection report to the engineer’s final check.</p>
+          </header>
+          <div className="hypr-enterprise-story-grid">
           {sections.map(({ id, name, title, lead, check, detail, link }) => (
             <section className="hypr-chapter" key={id} id={id} aria-labelledby={`enterprise-${id}`}>
               <div>
@@ -122,19 +126,27 @@ export const Enterprise = {
               </aside>
             </section>
           ))}
-        </div>
+          </div>
+        </section>
         <ResearchResults id="benchmarks" />
         <CostOfWork />
-        <section className="hp-feature-detail" aria-labelledby="enterprise-pilot-title">
-          <h2 className="hp-h2" id="enterprise-pilot-title">Try it on one project first</h2>
-          <p>Pick one job worth improving. Agree on who can share examples, who judges the answers, and where the finished tool will be used.</p>
-          <ol className="hp-feature-steps">
-            <li><h3>The person who knows the data</h3><p>Choose examples your team is allowed to use and save some for the final test.</p></li>
-            <li><h3>The person who knows the work</h3><p>Compare the answers and check the mistakes that could have real consequences.</p></li>
-            <li><h3>The person who’ll own the tool</h3><p>Try the app with the people who’ll use it and agree on when an answer needs a human review.</p></li>
-          </ol>
-        </section>
+        <BenefitSection id="data-and-security" title="Who can access your data and approve changes?" items={safeguards} />
         <CloudStack />
+        <section className="hp-feature-detail hypr-enterprise-faq" aria-labelledby="enterprise-pilot-title">
+          <h2 className="hp-h2" id="enterprise-pilot-title">Before your first project</h2>
+          <details>
+            <summary>What should we bring?</summary>
+            <p>One job your team does often, data you have permission to use, and someone who knows what a good answer looks like. A redacted sample is enough to start a conversation.</p>
+          </details>
+          <details>
+            <summary>Can we try it before replacing our current workflow?</summary>
+            <p>Yes. Run both on the same new work, then compare errors, time spent checking the work, and cost. Check the rare mistakes separately before you decide whether to switch.</p>
+          </details>
+          <details>
+            <summary>Can we run the model offline?</summary>
+            <p>Yes, if the model works with your local setup. Once you have the model files on your machine, it can answer requests offline. Hosted model runs use Cerebellum Cloud.</p>
+          </details>
+        </section>
         <Layout.Close title="Bring us the job your team wants to do better.">
           <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
           <Layout.Btn to={Content.links.contact} tone="grey">Contact us</Layout.Btn>
