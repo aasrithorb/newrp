@@ -7,24 +7,24 @@ import { Layout } from "./Layout.jsx";
 
 const sections = [
   {
-    id: "spot", name: "Choose the work", title: "Teach it how your firm reviews a lease.",
-    lead: "Fine-tune the model on past matters your lawyers reviewed. Use the lease, the amendments, and the lawyer’s written reasoning to teach it which terms apply and when the answer is unclear.",
-    check: "Teach it when to flag a conflict.",
-    detail: "One amendment might change the notice period for a single renewal while leaving later renewals alone. Teach the model to show which clauses it relied on and flag conflicts it can’t resolve.",
+    id: "spot", name: "Choose the work", title: "Train it on your firm’s past cases.",
+    lead: "Fine-tune an internal model on case files, briefs, and review notes your firm is allowed to use. Show it how your lawyers decide which facts matter, build an argument, and address the strongest point on the other side.",
+    check: "Teach it how your lawyers make the call.",
+    detail: "A partner’s notes can show why the firm dropped an argument that looked strong at first. Those decisions teach the model what your team looks for in a new case.",
     link: ["/data-hub", "Explore Data & Models"],
   },
   {
-    id: "sandboxes", name: "Compare the results", title: "Test it on cases it hasn’t seen.",
-    lead: "Give the trained model and the firm’s current approach the same unseen matters. Score whether each picked the right renewal term, cited the right clause, and caught exceptions.",
-    check: "Keep the hardest cases in the test.",
-    detail: "Keep whole matters out of training, including their amendments. Check missed deadlines and unsupported conclusions separately.",
+    id: "sandboxes", name: "Compare the results", title: "See how it handles a new case.",
+    lead: "Give the model a new case file and ask for an internal case memo. Have a lawyer check whether it found the facts that matter, supported its argument, and spotted what the other side might say.",
+    check: "Check more than writing style.",
+    detail: "Keep entire cases out of training for the test. Count missed issues, wrong citations, and claims the case file doesn’t support.",
     link: ["/training", "Explore training and testing"],
   },
   {
-    id: "cloud", name: "Put it to work", title: "Give lawyers a first draft to review.",
-    lead: "Build a small Studio app that shows the term the model thinks applies, the clauses behind it, and any questions it couldn’t settle.",
+    id: "cloud", name: "Put it to work", title: "Put it to work inside the firm.",
+    lead: "Build an internal Studio app where lawyers can add a case file and get a memo in the firm’s format. Show the supporting sources and the questions the team still needs to answer.",
     check: "A lawyer makes the final call.",
-    detail: "A lawyer checks the cited clauses and resolves open questions before advising the client.",
+    detail: "A lawyer checks the sources, resolves open questions, and decides what goes into the firm’s advice.",
     link: ["/studio", "Explore Studio"],
   },
 ];
@@ -108,8 +108,8 @@ export const Enterprise = {
         <BenefitSection id="enterprise-advantages" title="Why build your own model?" items={decisions} />
         <section className="hypr-chapters hypr-enterprise-story" aria-labelledby="enterprise-story-title">
           <header>
-            <h2 className="hp-h2" id="enterprise-story-title">When a lease and its amendments disagree</h2>
-            <p>Train a model on how the firm works out which renewal terms apply across a lease and its amendments.</p>
+            <h2 className="hp-h2" id="enterprise-story-title">Train an internal model that learns how your firm builds a case</h2>
+            <p>Say a litigation firm wants a head start on new cases. It trains a model on its own past work so the first case memo reflects how its lawyers review evidence, weigh arguments, and write for each other.</p>
           </header>
           <div className="hypr-enterprise-story-grid">
           {sections.map(({ id, name, title, lead, check, detail, link }) => (
