@@ -4,11 +4,6 @@ import { createPortal } from "react-dom";
 const tour = (anchor, title, explanation, steps, theme = "process") => ({ anchor, title, explanation, steps, theme });
 
 const pages = {
-  "/enterprise": tour(".hypr-enterprise-intro", "See how a factory team could use it", "A quality team prepares examples of past inspections, teaches a model what to flag, and checks how it handles a new batch.", [
-    ["Data", "Reviewed inspection reports", "Choose reports the quality team has checked. Save a few from a different batch for the test."],
-    ["Training", "Ready to teach the model", "Review what to teach and what the training run will cost."],
-    ["Release", "Ready for the team to try", "See which flags the model gets right and which it misses before using it on the shop floor."],
-  ], "evidence"),
   "/cases": tour(".hypr-cases-intro", "Follow a real-world example", "See how an inspection note could become a short finding a quality engineer can check against the report.", [
     ["Input", "Part V217 · bore +0.18 mm", "Start with what the inspector actually wrote."],
     ["Output", "Part V217 · defect DIM-07", "Keep the measurement and its unit. If a number is missing, say so."],

@@ -334,7 +334,7 @@ Content = {
       primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
-      lead: "Start with your company’s data. Train a model that can do one job better and cost less to run. Run supported models offline after local setup.",
+      lead: "Start with your company’s data. Train a model that can do one job better and cost less to run. Run your model securely offline on your own machine.",
     },
     jobs: {
       title: "Training & Testing",

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { CloudStack } from "./CloudStack.jsx";
 import { BenefitSection, CostOfWork, ResearchResults } from "./Benefits.jsx";
 import { Content } from "./Content.jsx";
@@ -7,21 +8,21 @@ import { Layout } from "./Layout.jsx";
 const sections = [
   {
     id: "spot", name: "Choose the work", title: "Start with a job your team knows well.",
-    lead: "Choose a job you do often and bring examples of work you’d be happy to hand over. A factory team might start with a daily review of inspection reports.",
+    lead: "Start with work that adds up. A factory team could teach a model to read inspection reports and flag parts outside its tolerances.",
     check: "Who knows what a good answer looks like?",
-    detail: "Ask the people who do the work to pick useful examples and point out mistakes that would need a second look.",
+    detail: "Have the quality team choose reports it trusts and mark which mistakes would stop a batch from shipping.",
     link: ["/data-hub", "Explore Data & Models"],
   },
   {
     id: "sandboxes", name: "Compare the results", title: "See how it does before committing.",
-    lead: "Try your current process and the trained model on the same new examples. Compare the mistakes, the time a person spends checking the work, and the cost to run it.",
+    lead: "Give the trained model and your current process the same new work. Count the mistakes, time the review, and see which approach costs less.",
     check: "What would make you keep using it?",
-    detail: "Decide what would count as a win upfront. An improvement on routine reports matters more if the model also handles the rare, serious cases.",
+    detail: "Pick a target before you start. Check rare, serious mistakes separately so they stay visible.",
     link: ["/training", "Explore training and testing"],
   },
   {
     id: "cloud", name: "Put it to work", title: "Give your team a tool they can use.",
-    lead: "Use the model your team approved in Studio or connect it to an existing app. Keep a record of the version you chose and the examples that helped you decide.",
+    lead: "Put the version your team approved into a small Studio app or connect it to a tool your team already uses.",
     check: "What should people verify themselves?",
     detail: "Make it clear when the app needs a human decision. A quality engineer can review the model’s findings before signing off on a batch.",
     link: ["/studio", "Explore Studio"],
@@ -29,10 +30,10 @@ const sections = [
 ];
 
 const decisions = [
-  ["Own the standard for one task", "A quality team can teach the model to apply its own measurement rules. A lending team can teach it how to check which reporting requirement applies after an amendment. The team supplies examples, sets the passing criteria, and decides which cases a person must review."],
-  ["Decide using side-by-side evidence", "Test the everyday cases and the expensive mistakes on the exact same new work. Hyperparameter can compare the trained model with its starting version. Your team can use the same cases to score its Claude, GPT, or manual process and decide what to keep.", "/training", "How model testing works"],
-  ["Approve spending before people run it", "A reviewer sees the training plan and estimate before allowing a paid run. Once you’ve tested the model, compare its running cost and the time people spend checking its work. Start with a volume that makes the potential savings measurable.", "/pricing", "See how pricing works"],
-  ["Ship the version you tested", "Keep the model version with its test results. Build a small tool in Studio or connect the approved version to an existing app. When you retrain, your team has a record of which version it was using and which one it should test next.", "/studio", "See how Studio uses your model"],
+  ["Train for your standards", "Teach a model how your team checks a report, applies a rule, or handles a missing answer. Use work you’ve already reviewed."],
+  ["Prove it on your work", "Test the trained model and your current approach on the same new work. Keep the one that gets the answers right at the cost you need.", "/comparison", "See published comparisons"],
+  ["Know the cost before you scale", "Approve the training estimate before you spend. Then measure the full cost of each finished job, including the time people spend checking it.", "/pricing#cost-of-work", "Try the cost example"],
+  ["Keep control of the rollout", "Decide who approves training and which model goes live. Use that version in Studio or in an app your team already knows.", "/studio", "See what you can build"],
 ];
 
 const safeguards = [
@@ -42,6 +43,51 @@ const safeguards = [
   ["Keep people in the decision", "Design the app to flag missing answers and send consequential decisions for review. For example, an engineer can check the source measurements before releasing a flagged batch."],
 ];
 
+const snapshots = [
+  {
+    label: "Quality",
+    value: "67.2% vs 65.6%",
+    detail: "Correct database answers from a fine-tuned 7B system and a GPT-4o system in the 2026 OpenSQL study.",
+    href: "/comparison",
+    link: "See the benchmark",
+  },
+  {
+    label: "Cost",
+    value: "$0.0035 vs $0.12",
+    detail: "Estimated cost per question in the same OpenSQL comparison. Training costs are separate.",
+    href: "/pricing#cost-of-work",
+    link: "Estimate the cost of your work",
+  },
+  {
+    label: "Control",
+    value: "Your team signs off",
+    detail: "Choose who can open a project and approve training or a release. Compatible models can run offline on your own machine.",
+    href: "#data-and-security",
+    link: "See how access works",
+  },
+];
+
+function EnterpriseSnapshot() {
+  const [active, setActive] = useState(0);
+  const snapshot = snapshots[active];
+  return (
+    <aside className="hypr-enterprise-summary hypr-enterprise-snapshot" aria-label="Quality, cost and control">
+      <div className="hypr-snapshot-options" role="group" aria-label="Compare by">
+        {snapshots.map(({ label }, index) => (
+          <button key={label} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>{label}</button>
+        ))}
+      </div>
+      <div className="hypr-snapshot-answer" aria-live="polite" aria-atomic="true">
+        <div key={snapshot.label}>
+          <strong>{snapshot.value}</strong>
+          <p>{snapshot.detail}</p>
+        </div>
+      </div>
+      <a className="hypr-snapshot-link" href={snapshot.href}>{snapshot.link} <span aria-hidden="true">→</span></a>
+    </aside>
+  );
+}
+
 export const Enterprise = {
   default: function EnterprisePage() {
     return <div className={`hp hypr-enterprise ${FontClasses.geist}`}>
@@ -49,27 +95,17 @@ export const Enterprise = {
       <main className="hp-main" id="content">
         <header className="hypr-enterprise-intro">
           <div>
-            <Layout.Label>Hyperparameter for teams</Layout.Label>
-            <h1 className="hp-h1">Build AI around the work your business knows best.</h1>
-            <p>Hyperparameter helps teams in any industry teach a model from their own examples, test whether it improves the work, and put it into a tool people can use.</p>
+            <Layout.Label>Hyperparameter for enterprise</Layout.Label>
+            <h1 className="hp-h1">A better model for the work you do at scale.</h1>
+            <p>Train on your own data. Beat your current process on quality or cost, then put the model into a tool your team can use. You decide what ships.</p>
             <div className="hp-hero-cta">
               <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
-              <Layout.Btn href="/cases" tone="grey">Explore practical examples</Layout.Btn>
+              <Layout.Btn href="/comparison" tone="grey">See the results</Layout.Btn>
             </div>
           </div>
-          <div className="hypr-enterprise-summary">
-            <p>What you should be able to decide before rolling out your first model.</p>
-            <ol className="hp-enterprise-lineage">
-              <li><b>Quality</b><small>Which mistakes can your team accept?</small></li>
-              <li><b>Cost</b><small>What will a completed job cost?</small></li>
-              <li><b>Access</b><small>Who can see the work and approve it?</small></li>
-            </ol>
-            <nav aria-label="Enterprise workflow">
-              {sections.map(({ id, name }) => <a href={`#${id}`} key={id}>{name}<span aria-hidden="true">↓</span></a>)}
-            </nav>
-          </div>
+          <EnterpriseSnapshot />
         </header>
-        <BenefitSection title="Why teams choose Hyperparameter" lead="Train a model for a job you can define clearly. Then decide what to spend, who can sign off, and how the result becomes part of the work." items={decisions} />
+        <BenefitSection title="Why teams choose Hyperparameter" items={decisions} />
         <BenefitSection id="data-and-security" title="Who can access your data and approve changes?" items={safeguards} />
         <div className="hypr-chapters">
           {sections.map(({ id, name, title, lead, check, detail, link }) => (
@@ -99,7 +135,7 @@ export const Enterprise = {
           </ol>
         </section>
         <CloudStack />
-        <Layout.Close title="Tell us what your team wants to build.">
+        <Layout.Close title="Bring us the job your team wants to do better.">
           <Layout.Btn href={Content.links.meet}>{Content.booking.label}</Layout.Btn>
           <Layout.Btn to={Content.links.contact} tone="grey">Contact us</Layout.Btn>
         </Layout.Close>
