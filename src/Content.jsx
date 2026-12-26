@@ -334,7 +334,7 @@ Content = {
       primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
-      lead: "Fine-tune on your company’s data for one task you do at scale. A specialist can outperform a frontier model and cost less to run. Compare both in a controlled workspace before you approve deployment.",
+      lead: "Fine-tune AI on your company’s data. Build a model that can do one job better and cost less to run.",
     },
     jobs: {
       title: "Training & Testing",
