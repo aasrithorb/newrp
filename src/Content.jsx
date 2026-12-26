@@ -251,31 +251,31 @@ let links = {
     sandboxes: { name: "Data & Models", items: [
   {
     "q": "What is Hyperparameter?",
-    "a": "A guided workspace for preparing data, choosing a base model, and fine-tuning a small language model for a task you define.",
+    "a": "Hyperparameter helps you teach an existing AI model one job using your own data. You can test how well it learned before your team starts using it.",
     "label": "Read the project brief guide",
     "href": "/guides/coding-agent-gpu-jobs"
   },
   {
-    "q": "Can I bring my own examples?",
-    "a": "Yes. Upload supported files or import a supported public dataset from Hugging Face or Kaggle. Review the source and your rights before training.",
+    "q": "Can I use my own data?",
+    "a": "Yes. Upload your files or bring in public data from Hugging Face or Kaggle. Use data you have permission to train on.",
     "label": "Read the data guide",
     "href": "/guides/llm-gpu-memory-calculator"
   },
   {
-    "q": "What does the dataset review check?",
-    "a": "The profile shows fields, duplicates, missing values and conflicting labels. Review the proposed split and any changes before applying them.",
+    "q": "How do I know if my data is ready?",
+    "a": "See what’s missing, repeated, or inconsistent. Review any changes and keep some data aside to test the model later.",
     "label": "Read the dataset review guide",
     "href": "/guides/llm-gpu-memory-calculator"
   },
   {
-    "q": "How does model selection work?",
-    "a": "The workspace filters candidates using task, license, budget and evidence constraints. Compare the shortlisted models before approving a recommendation.",
+    "q": "How do I choose a model?",
+    "a": "Get a shortlist based on the job, your budget, and what each model’s license allows. Compare the options before picking one.",
     "label": "Read the model selection guide",
     "href": "/guides/l4-vs-l40s-vs-a100"
   },
   {
     "q": "How do approvals work?",
-    "a": "Each approval applies to the artifact reviewed. A change to that artifact can require a fresh approval.",
+    "a": "You approve the version you reviewed. If the training plan changes, it may need your approval again.",
     "label": "Read the workspace guide",
     "href": "/guides/spot-gpu-cost-calculator"
   }
@@ -283,31 +283,31 @@ let links = {
     jobs: { name: "Training & Testing", items: [
   {
     "q": "Do I need to write the training script?",
-    "a": "Hyperparameter generates a package from the reviewed training specification, with scripts, configuration and pinned dependencies. Review the package before approving execution.",
+    "a": "Hyperparameter prepares the training code and settings for you. Review the plan before you start the run.",
     "label": "Read the training guide",
     "href": "/guides/a100-vs-h100-training-cost"
   },
   {
     "q": "How does prepaid training work?",
-    "a": "Paid runs need enough workspace credit for the approved hold. Billing records the final charge and releases unused credit when the run settles.",
+    "a": "Add credit before training. We set aside enough to cover the approved run and return any unused credit to your balance.",
     "label": "Read the billing guide",
     "href": "/guides/cloud-gpu-price-comparison"
   },
   {
     "q": "How can I tell if fine-tuning helped?",
-    "a": "Compare the baseline and tuned model on an approved holdout. Reports include task metrics and examples where the model got things wrong.",
+    "a": "Give the original and trained models the same work they haven’t seen. The report shows how each did and where it made mistakes.",
     "label": "Read the evaluation guide",
     "href": "/guides/gpu-migration-benchmarks"
   },
   {
-    "q": "Can I deploy the model as an API?",
-    "a": "An eligible registered version can be deployed to a project endpoint. Test it in the playground with the project API key.",
+    "q": "How can my team use the trained model?",
+    "a": "Connect an approved model to your app, or run a supported model offline once you’ve set it up on your own machine.",
     "label": "Read the deployment guide",
     "href": "/guides/move-python-job-between-clouds"
   },
   {
     "q": "What can I build in Studio?",
-    "a": "Configure a model workflow with preview and execution traces, or build a small browser app in the code workbench.",
+    "a": "Build a small app around your trained model. Try it in Studio and check how it handles the job before sharing it with your team.",
     "label": "Explore Studio",
     "href": links.studio
   }
@@ -334,31 +334,31 @@ Content = {
       primary: booking.label,
       signedIn: "Dashboard",
       secondary: "Read the docs",
-      lead: "Fine-tune AI on your company’s data. Build a model that can do one job better and cost less to run.",
+      lead: "Start with your company’s data. Train a model that can do one job better and cost less to run. Run supported models offline after local setup.",
     },
     jobs: {
       title: "Training & Testing",
-      sub: "From a training package to a deployed model",
-      lead: "Approve the training recipe, compare results with the base model, and deploy an eligible version to a project endpoint.",
+      sub: "Train your model. See how it does.",
+      lead: "Check the cost before you start. Then give both models the same new work and see which one does it better.",
     },
     spot: {
       title: "Review before you run",
-      body: "Inspect the generated scripts, runtime estimate and budget before approving a training run.",
+      body: "See what will run, how long it might take, and what it could cost before you give the go-ahead.",
       columns: ["Stage", "Review"],
       rows: [
         {
-          name: "Recipe",
+          name: "Plan",
           price: 1,
           priceText: "Draft",
           up: "broken",
-          upText: "Inspect package",
+          upText: "Review training",
         },
         {
           name: "Budget",
           price: 4,
           priceText: "Estimate",
           up: "whole",
-          upText: "Check workspace credit",
+          upText: "Check your balance",
         },
         {
           name: "Training",
@@ -371,32 +371,32 @@ Content = {
       ],
     },
     capacity: {
-      title: "Choose an execution provider",
-      body: "Run with the provider configured for your installation. Review the execution target in the training package.",
+      title: "Choose where training runs",
+      body: "Check which service will run the training before you approve it.",
     },
     support: {
       title: "What you can run",
-      body: "Use GPU reference rates to estimate what a fine-tuning run may cost.",
+      body: "See the hourly cost of renting a machine to train your model.",
       columns: ["GPU", "VRAM", "vCPUs", "RAM", "Per hour"],
-      note: "Reference rates are estimates. Review the training package before launch.",
+      note: "These are estimates. Check the cost of your run before you start.",
       more: "Full pricing",
     },
     byoc: {
-      title: "Local or cloud execution",
-      body: "The available providers depend on your installation.",
+      title: "Run it locally or in the cloud",
+      body: "Available options depend on how your project is set up.",
       sides: [
         {
           name: "Prepaid training",
-          line: "Add workspace credit to cover the approved training hold.",
+          line: "Set aside credit for a cloud training run before it starts.",
         },
         {
           name: "Local CPU",
-          line: "Develop and test with a configured local CPU runtime and no cloud compute charge.",
+          line: "With the right setup, train and test supported models on your own machine without paying for cloud compute.",
         },
       ],
       choice: {
         name: "Before you launch",
-        line: "Check the runtime estimate and approval for the exact package you reviewed.",
+        line: "Review the plan and cost for the run you’re about to start.",
       },
     },
     run: {

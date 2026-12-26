@@ -855,7 +855,7 @@ let ed = [
     },
     {
       id: "clouds",
-      name: "Execution providers",
+      name: "Cloud providers",
       title: Content.compute.capacity.title,
       body: Content.compute.capacity.body,
       Figure: Clouds.ProviderGrid,
@@ -869,7 +869,7 @@ let ed = [
     },
     {
       id: "byoc",
-      name: "Compute options",
+      name: "Where it runs",
       title: Content.compute.byoc.title,
       body: Content.compute.byoc.body,
       Figure: Clouds.OwnCloud,
@@ -877,16 +877,16 @@ let ed = [
   ],
   eu = [
     {
-      k: "GPUs",
-      v: "Configured runtime",
+      k: "Where",
+      v: "Cloud or local",
     },
     {
       k: "Runs",
-      v: "Supervised fine-tuning",
+      v: "Train on your data",
     },
     {
       k: "Price",
-      v: "Prepaid workspace credit",
+      v: "Pay with credit",
     },
   ],
   ef = {
@@ -1151,12 +1151,12 @@ function WhyHyperparameter({ headingId }) {
   return (
     <section className="hypr-home-why" id={headingId} aria-labelledby={comparisonTitle}>
       <h2 className="hp-h2" id={comparisonTitle}>Why Hyperparameter over Claude or GPT?</h2>
-      <p>Use a general model for open-ended work and test a specialist for a job your team does over and over. Hyperparameter brings the training, comparison, and app together.</p>
+      <p>Claude and GPT are good at many things. If your team repeats one job, train a model for it and see which one does it better.</p>
       <ul className="hypr-why-reasons" role="list">
-        <li><h3><strong className="hp-key-point">Teach the task your way.</strong></h3><p>An investment firm can teach a model how its analysts compare two filings. Show it the figures to check, how to handle an unknown, and what a useful brief looks like.</p></li>
-        <li><h3><strong className="hp-key-point">Measure what it costs to finish.</strong></h3><p>Count model calls, retries, and analyst time. If a smaller model produces a usable brief for less, the difference can add up with volume. Include the cost of preparing examples and training.</p><a href="/pricing#cost-of-work">Try a cost example</a></li>
-        <li><h3><strong className="hp-key-point">Use a fair test.</strong></h3><p>Give the trained model and your current Claude or GPT workflow the same new filings. Check wrong figures, missed risks, and the time it takes a person to review the brief. Keep the option that meets your standard.</p></li>
-        <li><h3><strong className="hp-key-point">Control who can put it to work.</strong></h3><p>Workspace roles and approvals govern paid runs and model releases. Review where files and requests go, then use the approved version in Studio or your own app.</p><a href="/enterprise#data-and-security">See data and access controls</a></li>
+        <li><h3><strong className="hp-key-point">Teach the task your way.</strong></h3><p>An investment firm can teach a model how its analysts compare two filings. Teach it which figures matter and what to say when information is missing.</p></li>
+        <li><h3><strong className="hp-key-point">Measure what it costs to finish.</strong></h3><p>Add up what you spend on AI, training, and people checking the work. Even a small saving per brief can add up.</p><a href="/pricing#cost-of-work">Try a cost example</a></li>
+        <li><h3><strong className="hp-key-point">Use a fair test.</strong></h3><p>Give both models the same new filings. Count wrong figures and missed risks, then see how long an analyst spends checking each brief.</p></li>
+        <li><h3><strong className="hp-key-point">Control who can put it to work.</strong></h3><p>Choose who can see the project, pay for training, and approve a model for your team to use. Check where your data goes before you start.</p><a href="/enterprise#data-and-security">See data and access controls</a></li>
       </ul>
     </section>
   );
@@ -2200,8 +2200,8 @@ function SandboxesSection() {
       <ProductHeader
         product="sandboxes"
         id="hp-sbxa-h"
-        title="Prepare your data and choose a base model"
-        lead="Start with your task and examples. Review dataset quality and model tradeoffs before you approve training."
+        title="Get your data ready for training"
+        lead="Bring the data your team already uses. Check what’s missing, then pick a model to teach."
         specs={ez}
         primary={e}
         docs={{
