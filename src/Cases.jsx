@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { BenefitSection } from "./Benefits.jsx";
 import { CaseData } from "./CaseData.jsx";
 import { Hooks } from "./Hooks.jsx";
@@ -8,6 +9,57 @@ const caseImages = {
   inspection: { src: "/industries/precision-inspection.webp", alt: "Inspection probe poised above a machined steel flange", caption: "Illustrative precision inspection station" },
   outages: { src: "/industries/distribution-substation.webp", alt: "Electrical distribution substation with transformer banks at dusk", caption: "Illustrative utility distribution site" },
 };
+
+const filingViews = [
+  {
+    label: "Filing excerpt",
+    rows: [
+      ["Operating cash flow", "Quarter ended September 30: $42M. Same quarter last year: $35M."],
+      ["Net debt", "September 30: $118M. Prior year-end: $105M."],
+      ["Outlook", "Management kept its guidance unchanged. Freight costs remain uncertain."],
+    ],
+  },
+  {
+    label: "Analyst brief",
+    rows: [
+      ["Cash flow", "Up $7M from the same quarter last year."],
+      ["Net debt", "Up $13M since the prior year-end."],
+      ["Next question", "How much could freight costs affect the outlook? The excerpt gives no estimate."],
+    ],
+  },
+];
+
+function FilingCaseStudy() {
+  const [view, setView] = useState(0);
+  return (
+    <section className="hp-filing-case" id="filing-review" aria-labelledby="filing-review-title">
+      <div className="hp-filing-case-copy">
+        <Layout.Label>Illustrative case study</Layout.Label>
+        <h2 className="hp-h2" id="filing-review-title">Turn an earnings filing into a brief an analyst can check.</h2>
+        <p>An investment team reads dozens of filings each quarter. Every brief needs to answer the same questions: what changed, compared with when, and what should we look into?</p>
+        <p><strong>Teach one job.</strong> Use past filings and approved briefs to show the model which figures to compare. In Studio, give analysts a screen that puts the draft beside the filing.</p>
+        <p><strong>Measure the result.</strong> On new filings, check the figures and dates against the source and time how long it takes to finish a brief.</p>
+        <Layout.TextLink href="/studio">See what you can build in Studio</Layout.TextLink>
+      </div>
+      <div className="hp-filing-case-demo">
+        <div className="hp-filing-case-controls" role="group" aria-label="Explore the filing example">
+          {filingViews.map(({ label }, index) => (
+            <button key={label} type="button" aria-pressed={view === index} onClick={() => setView(index)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="hp-filing-case-result" aria-live="polite" aria-atomic="true">
+          <dl key={view}>
+            {filingViews[view].rows.map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export const Cases = {
   default: function CasesPage() {
@@ -48,6 +100,7 @@ export const Cases = {
             </article>;
           })}
         </section>
+        <FilingCaseStudy />
         <section className="hp-feature-detail" aria-labelledby="cases-pilot-title">
           <h2 className="hp-h2" id="cases-pilot-title">Try an idea from your own work</h2>
           <p>Pick a task where the people doing it can tell you what a useful answer looks like. Write down how long it takes them today.</p>
