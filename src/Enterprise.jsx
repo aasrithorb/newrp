@@ -7,24 +7,24 @@ import { Layout } from "./Layout.jsx";
 
 const sections = [
   {
-    id: "spot", name: "Choose the work", title: "Teach it to read a lease.",
-    lead: "Use leases your lawyers have already reviewed. Show the model how to find when a lease renews and how much notice the client needs to give.",
-    check: "Show it when to ask for help.",
-    detail: "If the lease doesn’t give a clear date, teach the model to say so.",
+    id: "spot", name: "Choose the work", title: "Teach it how your firm reviews a lease.",
+    lead: "Fine-tune the model on past matters your lawyers reviewed. Use the lease, the amendments, and the lawyer’s written reasoning to teach it which terms apply and when the answer is unclear.",
+    check: "Teach it when to flag a conflict.",
+    detail: "One amendment might change the notice period for a single renewal while leaving later renewals alone. Teach the model to show which clauses it relied on and flag conflicts it can’t resolve.",
     link: ["/data-hub", "Explore Data & Models"],
   },
   {
-    id: "sandboxes", name: "Compare the results", title: "Try it on leases it hasn’t seen.",
-    lead: "Have a lawyer check the dates it finds. Compare how long the review takes with the way your team works today.",
-    check: "Include a lease that changed.",
-    detail: "Check whether the model catches when an amendment changes the notice period.",
+    id: "sandboxes", name: "Compare the results", title: "Test it on cases it hasn’t seen.",
+    lead: "Give the trained model and the firm’s current approach the same unseen matters. Score whether each picked the right renewal term, cited the right clause, and caught exceptions.",
+    check: "Keep the hardest cases in the test.",
+    detail: "Keep whole matters out of training, including their amendments. Check missed deadlines and unsupported conclusions separately.",
     link: ["/training", "Explore training and testing"],
   },
   {
-    id: "cloud", name: "Put it to work", title: "Give lawyers a short list to check.",
-    lead: "In Studio, build a small tool that shows the renewal date, the notice period, and the part of the lease they came from.",
+    id: "cloud", name: "Put it to work", title: "Give lawyers a first draft to review.",
+    lead: "Build a small Studio app that shows the term the model thinks applies, the clauses behind it, and any questions it couldn’t settle.",
     check: "A lawyer makes the final call.",
-    detail: "The lawyer checks the original lease before advising the client.",
+    detail: "A lawyer checks the cited clauses and resolves open questions before advising the client.",
     link: ["/studio", "Explore Studio"],
   },
 ];
@@ -108,8 +108,8 @@ export const Enterprise = {
         <BenefitSection id="enterprise-advantages" title="Why build your own model?" items={decisions} />
         <section className="hypr-chapters hypr-enterprise-story" aria-labelledby="enterprise-story-title">
           <header>
-            <h2 className="hp-h2" id="enterprise-story-title">How a law firm could review lease renewals</h2>
-            <p>Train a model to find the dates and notice periods a lawyer needs to check.</p>
+            <h2 className="hp-h2" id="enterprise-story-title">When a lease and its amendments disagree</h2>
+            <p>Train a model on how the firm works out which renewal terms apply across a lease and its amendments.</p>
           </header>
           <div className="hypr-enterprise-story-grid">
           {sections.map(({ id, name, title, lead, check, detail, link }) => (
